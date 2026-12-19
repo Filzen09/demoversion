@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>БРИТВА.LAB — Мужской груминг-клуб и барбершоп в Химках</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter&family=Syne:wght@700&family=Unbounded:wght@700&display=swap');
+  :root {
+    --bg-dark: #09090b;
+    --carbon: #121216;
+    --copper: #e08e55;
+    --copper-glass: rgba(224,142,85,0.28);
+    --cream: #f5f5f7;
+    --font-syne: 'Syne', serif;
+    --font-unbounded: 'Unbounded', cursive;
+    --font-inter: 'Inter', sans-serif;
+  }
+  /* RESET */
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+  body {
+    margin: 0; background: var(--bg-dark);
+    color: var(--cream);
+    font-family: var(--font-inter);
+    line-height: 1.5;
+    overflow-x: hidden;
+  }
+  a {
+    color: var(--copper);
+    text-decoration: none;
+  }
+  a:hover, a:focus {
+    text-decoration: underline;
+  }
+  img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+  }
+  button {
+    cursor: pointer;
+    border: none;
+    background: none;
+    font-family: var(--font-inter);
+    font-weight: 600;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+  button:focus-visible {
+    outline: 2px solid var(--copper);
+    outline-offset: 2px;
+  }
+  /* TYPOGRAPHY */
+  h1 {
+    font-family: var(--font-syne);
+    font-weight: 700;
+    font-size: clamp(26px, 5.5vw, 54px);
+    letter-spacing: 0.04em;
+    margin: 0 0 0.5em 0;
+    overflow-wrap: break-word;
+    color: var(--cream);
+  }
+  h2 {
+    font-family: var(--font-unbounded);
+    font-weight: 700;
+    font-size: 20px;
+    letter-spacing: 0.04em;
+    margin: 0 0 0.5em 0;
+    color: var(--copper);
+  }
+  h3 {
+    font-family: var(--font-unbounded);
+    font-weight: 700;
+    font-size: 18px;
+    margin: 0 0 0.25em 0;
+    color: var(--cream);
+  }
+  p, label, .text-base {
+    font-size: 14.5px;
+    color: var(--cream);
+    margin: 0 0 1em 0;
+  }
+  small {
+    font-size: 13px;
+    color: var(--copper);
+  }
+  /* LAYOUT CONTAINERS */
+  .container {
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+  /* HEADER */
+  header {
+    background: var(--carbon);
+    border-bottom: 1px solid var(--copper-glass);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+  }
+  .header-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 80px;
+    padding: 0 1rem;
+  }
+  .logo {
+    font-family: var(--font-syne);
+    font-weight: 700;
+    font-size: 24px;
+    color: var(--copper);
+    user-select: none;
+  }
+  nav.desktop-menu {
+    display: flex;
+    gap: 2rem;
+  }
+  nav.desktop-menu a {
+    font-weight: 600;
+    font-size: 14px;
+    padding: 0.25em 0;
+    color: var(--cream);
+    position: relative;
+  }
+  nav.desktop-menu a::after {
+    content: '';
+    position: absolute;
+    left: 0; bottom: -4px; right: 0;
+    height: 2px;
+    background: var(--copper);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    border-radius: 2px;
+  }
+  nav.desktop-menu a:hover::after,
+  nav.desktop-menu a:focus::after {
+    opacity: 1;
+  }
+  /* MOBILE HEADER */
+  header.mobile-header {
+    display: none;
+    background: var(--carbon);
+    border-bottom: 1px solid var(--copper-glass);
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: 60px;
+    z-index: 1100;
+    padding: 0 1rem;
+    align-items: center;
+    justify-content: space-between;
+  }
+  header.mobile-header .logo {
+    font-size: 20px;
+  }
+  header.mobile-header button.menu-toggle {
+    background: var(--copper);
+    border-radius: 12px;
+    padding: 0.25em 0.75em;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--carbon);
+    user-select: none;
+  }
+  /* RUNNING MARQUEE */
+  .marquee-wrapper {
+    position: relative;
+    overflow: hidden;
+    background:
+      radial-gradient(circle at center, rgba(224,142,85,0.15), transparent 70%);
+    border-bottom: 1px solid var(--copper-glass);
+    height: 36px;
+    margin-bottom: 1rem;
+  }
+  .marquee {
+    display: inline-block;
+    white-space: nowrap;
+    font-family: var(--font-unbounded);
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--copper);
+    padding-left: 100%;
+    animation: marquee 20s linear infinite;
+    letter-spacing: 0.12em;
+    user-select: none;
+  }
+  @keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-100%); }
+  }
+  /* HERO */
+  main.hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    max-width: 1200px;
+    margin: 0 auto 3rem auto;
+    gap: 2rem;
+    padding: 0 1rem;
+  }
+  .hero-text {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .hero-text h1 {
+    margin-bottom: 0.5rem;
+  }
+  .hero-text p {
+    font-size: 15px;
+    color: var(--cream);
+    margin-bottom: 1.5rem;
+  }
+  .hero-text .phone {
+    font-weight: 700;
+    font-size: 16px;
+    color: var(--copper);
+    user-select: text;
+  }
+  .hero-image-wrapper {
+    perspective: 1200px;
+    perspective-origin: center center;
+    overflow: visible;
+    position: relative;
+  }
+  .hero-image {
+    border-radius: 12px;
+    box-shadow:
+      inset 0 0 60px rgba(224,142,85,0.15),
+      0 0 20px rgba(224,142,85,0.4);
+    transform-style: preserve-3d;
+    will-change: transform;
+    transition: transform 0.3s ease-out;
+    user-select: none;
+  }
+  /* SERVICES CARDS */
+  section.services {
+    max-width: 1200px;
+    margin: 0 auto 3rem auto;
+    padding: 0 1rem;
+  }
+  .services-grid {
+    display: grid;
+    gap: 1.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  }
+  .service-card {
+    background: var(--carbon);
+    border: 1px solid var(--copper-glass);
+    border-radius: 12px;
+    box-shadow:
+      inset 0 0 12px rgba(224,142,85,0.12),
+      0 0 6px rgba(224,142,85,0.18);
+    padding: 1.5rem 1.5rem 2rem 1.5rem;
+    color: var(--cream);
+    display: flex;
+    flex-direction: column;
+    user-select: none;
+  }
+  .service-card h3 {
+    margin-bottom: 0.25em;
+  }
+  .service-price {
+    margin-top: auto;
+    font-weight: 700;
+    font-size: 16px;
+    color: var(--copper);
+  }
+  /* IMAGE PLACEHOLDER FOR MASTERS */
+  .master-photo {
+    width: 100%;
+    height: 160px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #3a2c1f 0%, #1b1a1a 100%);
+    box-shadow:
+      inset 0 0 15px rgba(224,142,85,0.3);
+    margin-bottom: 1rem;
+    background-size: cover;
+    background-position: center center;
+  }
+  /* MASTERS SECTION */
+  section.masters {
+    max-width: 1200px;
+    margin: 0 auto 3rem auto;
+    padding: 0 1rem;
+  }
+  .masters-grid {
+    display: grid;
+    gap: 1.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  }
+  .master-card {
+    background: var(--carbon);
+    border-radius: 12px;
+    border: 1px solid var(--copper-glass);
+    box-shadow:
+      inset 0 0 10px rgba(224,142,85,0.12);
+    padding: 1rem 1.25rem 1.5rem 1.25rem;
+    color: var(--cream);
+    display: flex;
+    flex-direction: column;
+    user-select: none;
+  }
+  .master-name {
+    font-family: var(--font-unbounded);
+    font-weight: 700;
+    font-size: 20px;
+    margin: 0 0 0.25em 0;
+  }
+  .master-exp {
+    font-size: 14px;
+    color: var(--copper);
+    margin-bottom: 0.5em;
+  }
+  .master-rating {
+    margin-top: auto;
+    font-size: 14px;
+    color: var(--copper);
+  }
+  /* REVIEWS */
+  section.reviews {
+    max-width: 1200px;
+    margin: 0 auto 3rem auto;
+    padding: 0 1rem;
+  }
+  .reviews-grid {
+    display: grid;
+    gap: 1.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  }
+  .review-card {
+    background: var(--carbon);
+    border-radius: 12px;
+    border: 1px solid var(--copper-glass);
+    box-shadow:
+      inset 0 0 10px rgba(224,142,85,0.12);
+    padding: 1rem 1.25rem 1.5rem 1.25rem;
+    color: var(--cream);
+    font-size: 14.5px;
+    user-select: none;
+    display: flex;
+    flex-direction: column;
+  }
+  .review-author {
+    margin-top: 1em;
+    font-weight: 700;
+    color: var(--copper);
+  }
+  /* FAQ */
+  section.faq {
+    max-width: 1200px;
+    margin: 0 auto 3rem auto;
+    padding: 0 1rem;
+  }
+  .faq-item {
+    background: var(--carbon);
+    border-radius: 12px;
+    border: 1px solid var(--copper-glass);
+    margin-bottom: 1rem;
+    overflow: hidden;
+    user-select: none;
+  }
+  .faq-question {
+    cursor: pointer;
+    padding: 1rem 1.5rem;
+    font-weight: 700;
+    font-family: var(--font-unbounded);
+    font-size: 16px;
+    color: var(--copper);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .faq-question svg {
+    fill: var(--copper);
+    width: 20px;
+    height: 20px;
+    transition: transform 0.3s ease;
+  }
+  .faq-question[aria-expanded="true"] svg {
+    transform: rotate(45deg);
+  }
+  .faq-answer {
+    max-height: 0;
+    padding: 0 1.5rem;
+    font-size: 14px;
+    color: var(--cream);
+    overflow: hidden;
+    transition: max-height 0.35s ease, padding 0.35s ease;
+  }
+  .faq-answer.open {
+    max-height: 250px;
+    padding: 0.75rem 1.5rem 1rem 1.5rem;
+  }
+  /* CUSTOM PILLS (buttons) */
+  .pill-group {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+  .pill-button {
+    font-size: 14px;
+    font-weight: 600;
+    padding: 0.5em 1.25em;
+    border-radius: 9999px;
+    border: 1.5px solid var(--copper);
+    background: transparent;
+    color: var(--copper);
+    user-select: none;
+    transition:
+      background-color 0.3s ease,
+      color 0.3s ease,
+      box-shadow 0.3s ease;
+    min-width: 140px;
+    text-align: center;
+  }
+  .pill-button.selected,
+  .pill-button:hover,
+  .pill-button:focus-visible {
+    background-color: var(--copper);
+    color: var(--bg-dark);
+    box-shadow:
+      0 0 10px var(--copper);
+  }
+  /* CARBON CARDS WITH CHECK */
+  .carbon-card-group {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  }
+  .carbon-card {
+    background: var(--carbon);
+    border-radius: 12px;
+    border: 1.5px solid var(--copper-glass);
+    box-shadow:
+      inset 0 0 15px rgba(224,142,85,0.1);
+    padding: 1rem 1.25rem;
+    color: var(--cream);
+    cursor: pointer;
+    user-select: none;
+    position: relative;
+    transition:
+      border-color 0.3s ease,
+      box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    min-height: 90px;
+  }
+  .carbon-card:hover,
+  .carbon-card:focus-visible {
+    border-color: var(--copper);
+    box-shadow:
+      0 0 12px var(--copper);
+    outline: none;
+  }
+  .carbon-card.selected {
+    border-color: var(--copper);
+    box-shadow:
+      0 0 15px var(--copper);
+  }
+  .carbon-card h4 {
+    font-family: var(--font-unbounded);
+    font-size: 18px;
+    margin: 0 0 0.25em 0;
+    color: var(--cream);
+  }
+  .carbon-card .desc {
+    font-size: 14px;
+    color: var(--copper);
+    margin-top: auto;
+  }
+  /* Custom gold checkmark */
+  .carbon-card .checkmark {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--bg-dark);
+    border: 2.5px solid var(--copper);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+  }
+  .carbon-card.selected .checkmark {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .carbon-card .checkmark svg {
+    fill: var(--copper);
+    width: 14px;
+    height: 14px;
+  }
+  /* CALCULATOR */
+  section.calculator {
+    max-width: 1200px;
+    margin: 0 auto 3rem auto;
+    padding: 0 1rem;
+  }
+  .calculator-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+  }
+  .calc-section {
+    background: var(--carbon);
+    border-radius: 12px;
+    border: 1.5px solid var(--copper-glass);
+    box-shadow:
+      inset 0 0 15px rgba(224,142,85,0.1);
+    padding: 1.5rem 1.75rem;
+    user-select: none;
+  }
+  .calc-section h2 {
+    margin-top: 0;
+    margin-bottom: 1rem;
+  }
+  .calc-section .pill-group {
+    margin-bottom: 1.5rem;
+  }
+  .calc-section .carbon-card-group {
+    margin-bottom: 1rem;
+  }
+  .calc-total {
+    font-family: var(--font-unbounded);
+    font-weight: 700;
+    font-size: 22px;
+    color: var(--copper);
+    user-select: text;
+  }
+  .calc-note {
+    font-size: 13px;
+    color: var(--copper);
+    margin-top: 0.25rem;
+  }
+  /* MODAL */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(9,9,11,0.85);
+    backdrop-filter: blur(6px);
+    z-index: 2000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+  }
+  .modal-overlay.active {
+    display: flex;
+  }
+  .modal {
+    background: var(--carbon);
+    border-radius: 16px;
+    border: 1.5px solid var(--copper-glass);
+    box-shadow:
+      0 0 30px var(--copper);
+    max-width: 400px;
+    width: 100%;
+    padding: 2rem 2.5rem;
+    position: relative;
+  }
+  .modal h2 {
+    margin-top: 0;
+    margin-bottom: 1rem;
+    color: var(--copper);
+  }
+  .modal label {
+    display: block;
+    margin-bottom: 0.75rem;
+    font-weight: 600;
+    color: var(--cream);
+    font-size: 14px;
+  }
+  .modal input[type="text"],
+  .modal input[type="tel"],
+  .modal input[type="email"] {
+    font-family: var(--font-inter);
+    font-size: 16px;
+    padding: 0.5em 0.75em;
+    border-radius: 8px;
+    border: 1.5px solid var(--copper-glass);
+    background: #1a191b;
+    color: var(--cream);
+    width: 100%;
+    box-sizing: border-box;
+    transition: border-color 0.3s ease;
+  }
+  .modal input[type="text"]:focus,
+  .modal input[type="tel"]:focus,
+  .modal input[type="email"]:focus {
+    outline: none;
+    border-color: var(--copper);
+    box-shadow: 0 0 12px var(--copper);
+  }
+  .modal button.submit-btn {
+    margin-top: 1.5rem;
+    background-color: var(--copper);
+    color: var(--bg-dark);
+    font-weight: 700;
+    font-size: 14px;
+    padding: 0.75em 1.5em;
+    border-radius: 9999px;
+    width: 100%;
+    user-select: none;
+    transition: background-color 0.3s ease;
+  }
+  .modal button.submit-btn:hover,
+  .modal button.submit-btn:focus-visible {
+    background-color: #c4712d;
+  }
+  .modal .modal-close {
+    position: absolute;
+    top: 12px;
+    right: 16px;
+    background: none;
+    border: none;
+    color: var(--copper);
+    font-size: 24px;
+    cursor: pointer;
+    user-select: none;
+    line-height: 1;
+  }
+  .modal .modal-close:focus-visible {
+    outline: 2px solid var(--copper);
+    outline-offset: 2px;
+  }
+  /* BUTTONS */
+  .btn-primary {
+    background-color: var(--copper);
+    color: var(--bg-dark);
+    font-weight: 700;
+    font-size: 14px;
+    padding: 0.6em 1.5em;
+    border-radius: 9999px;
+    user-select: none;
+    border: none;
+    box-shadow: 0 0 12px var(--copper);
+    transition: background-color 0.3s ease;
+  }
+  .btn-primary:hover,
+  .btn-primary:focus-visible {
+    background-color: #c4712d;
+  }
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 1.5rem 1rem;
+    font-size: 13px;
+    color: var(--copper);
+    user-select: none;
+  }
+  /* MEDIA QUERIES */
+  @media (max-width: 900px) {
+    main.hero {
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+    .hero-image-wrapper {
+      perspective: none;
+    }
+    .hero-image {
+      transform: none !important;
+      box-shadow:
+        inset 0 0 40px rgba(224,142,85,0.12),
+        0 0 12px rgba(224,142,85,0.3);
+    }
+    .calculator-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 768px) {
+    nav.desktop-menu {
+      display: none;
+    }
+    header.mobile-header {
+      display: flex;
+    }
+    header {
+      position: static;
+      border-bottom: none;
+    }
+    main.hero {
+      margin-top: 60px;
+    }
+  }
+</style>
+</head>
+<body>
+<header class="desktop-header" role="banner">
+  <div class="header-inner container">
+    <div class="logo" aria-label="БРИТВА.LAB логотип">БРИТВА.LAB</div>
+    <nav class="desktop-menu" role="navigation" aria-label="Главное меню">
+      <a href="#services" tabindex="0">Услуги</a>
+      <a href="#masters" tabindex="0">Мастера</a>
+      <a href="#reviews" tabindex="0">Отзывы</a>
+      <a href="#faq" tabindex="0">Вопросы</a>
+      <a href="#calculator" tabindex="0">Калькулятор</a>
+      <button id="openModalBtn" class="btn-primary" type="button" aria-haspopup="dialog" aria-controls="modalBooking">Записаться</button>
+    </nav>
+  </div>
+</header>
+<header class="mobile-header" role="banner" aria-label="Мобильное меню">
+  <div class="logo" aria-label="БРИТВА.LAB логотип">БРИТВА.LAB</div>
+  <button id="openModalBtnMobile" class="menu-toggle" type="button" aria-haspopup="dialog" aria-controls="modalBooking">Записаться</button>
+</header>
+
+<div class="marquee-wrapper" aria-hidden="true">
+  <div class="marquee" aria-label="Бегущая строка: ТОЧНЫЕ ФЕЙДЫ • ОПАСНОЕ БРИТЬЁ • МУЖСКОЙ УХОД • БЕЗ ОЧЕРЕДЕЙ">
+    ТОЧНЫЕ ФЕЙДЫ • ОПАСНОЕ БРИТЬЁ • МУЖСКОЙ УХОД • БЕЗ ОЧЕРЕДЕЙ • ТОЧНЫЕ ФЕЙДЫ • ОПАСНОЕ БРИТЬЁ • МУЖСКОЙ УХОД • БЕЗ ОЧЕРЕДЕЙ •
+  </div>
+</div>
+
+<main class="hero" role="main">
+  <section class="hero-text" aria-label="Основное предложение">
+    <h1>БРИТВА.LAB<br>Мужской груминг-клуб и барбершоп<br>в Химках</h1>
+    <p>ТОЧНЫЕ ФЕЙДЫ • ОПАСНОЕ БРИТЬЁ • МУЖСКОЙ УХОД БЕЗ ОЧЕРЕДЕЙ</p>
+    <p class="phone" aria-label="Телефон для записи">+7 999 555-35-35</p>
+    <button id="openModalBtnHero" class="btn-primary" type="button" aria-haspopup="dialog" aria-controls="modalBooking">Записаться онлайн</button>
+  </section>
+  <section class="hero-image-wrapper" aria-hidden="true">
+    <img src="https://images.unsplash.com/photo-1522337660859-02fbefca4702?auto=format&fit=crop&w=1600&q=85" alt="Атмосферный барбершоп" class="hero-image" />
+  </section>
+</main>
+
+<section id="services" class="services container" aria-label="Услуги и цены">
+  <h2>Наши услуги</h2>
+  <div class="services-grid">
+    <article class="service-card" tabindex="0" aria-label="Стрижка классика и бизнес — 1200 рублей">
+      <h3>Классика и бизнес</h3>
+      <p>Точная классическая мужская стрижка, аккуратный образ для деловых встреч.</p>
+      <div class="service-price">1200 ₽</div>
+    </article>
+    <article class="service-card" tabindex="0" aria-label="Дерзкий кроп и фейд — 1500 рублей">
+      <h3>Дерзкий кроп и фейд</h3>
+      <p>Современные тренды с плавным переходом, подчеркнутый стиль и индивидуальность.</p>
+      <div class="service-price">1500 ₽</div>
+    </article>
+    <article class="service-card" tabindex="0" aria-label="Борода и королевское бритьё — 2000 рублей">
+      <h3>Борода и королевское бритьё</h3>
+      <p>Профессиональный уход за бородой и классическое опасное бритьё с горячим полотенцем.</p>
+      <div class="service-price">2000 ₽</div>
+    </article>
+    <article class="service-card" tabindex="0" aria-label="Уход за кожей лица — 1000 рублей">
+      <h3>Уход за кожей лица</h3>
+      <p>Комплекс процедур для свежести и здоровья мужской кожи.</p>
+      <div class="service-price">1000 ₽</div>
+    </article>
+    <article class="service-card" tabindex="0" aria-label="Массаж головы и шеи — 800 рублей">
+      <h3>Массаж головы и шеи</h3>
+      <p>Расслабляющий массаж с медовыми маслами для снятия стресса.</p>
+      <div class="service-price">800 ₽</div>
+    </article>
+  </div>
+</section>
+
+<section id="masters" class="masters container" aria-label="Топ-мастера">
+  <h2>Наши топ-мастера</h2>
+  <div class="masters-grid">
+    <article class="master-card" tabindex="0" aria-label="Мастер Иван Петров, опыт 10 лет, рейтинг 4.9">
+      <div class="master-photo" style="background-image:url('https://images.unsplash.com/photo-1607746882042-944635dfe10e?auto=format&fit=crop&w=400&q=80')" aria-hidden="true"></div>
+      <h3 class="master-name">Иван Петров</h3>
+      <p class="master-exp">Опыт: 10 лет</p>
+      <p class="master-rating">Рейтинг: ★ 4.9</p>
+    </article>
+    <article class="master-card" tabindex="0" aria-label="Мастер Алексей Сидоров, опыт 7 лет, рейтинг 4.8">
+      <div class="master-photo" style="background-image:url('https://images.unsplash.com
+</script></body></html>
