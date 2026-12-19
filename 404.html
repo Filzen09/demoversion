@@ -1,63 +1,73 @@
-<!DOCTYPE html><html lang='ru'><head><meta charset='UTF-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Сервис</title><link href='https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700;800&family=Manrope:wght@400;500;600;700&display=swap' rel='stylesheet'><style>:root{--ac:#38BDF8;--ac2:#0284C7;--bg:#07090E;--card:#10141F;--card2:#161C2B;--txt:#F8FAFC;--mut:#94A3B8;--brd:rgba(255,255,255,0.08)}
-*{box-sizing:border-box;margin:0;padding:0}
+<!DOCTYPE html><html lang='ru'><head><meta charset='UTF-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Сервис</title><link href='https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700;800&family=Manrope:wght@400;500;600;700&display=swap' rel='stylesheet'><style>:root{--ac:#38BDF8;--ac2:#0284C7;--bg:#06080D;--card:#0F131E;--card2:#161C2C;--txt:#F8FAFC;--mut:#94A3B8;--brd:rgba(255,255,255,0.09)}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--txt);font-family:'Manrope',sans-serif;line-height:1.55;overflow-x:hidden}
-.glow{position:fixed;top:-140px;left:50%;transform:translateX(-50%);width:680px;height:380px;background:radial-gradient(circle,var(--ac) 0%,transparent 70%);opacity:.16;pointer-events:none;z-index:0}
-.wrap{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding:16px 16px 80px}
-.nav{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;background:rgba(16,20,31,.85);backdrop-filter:blur(12px);border:1px solid var(--brd);border-radius:20px;margin-bottom:26px;position:sticky;top:12px;z-index:20}
+.bg-grid{position:fixed;inset:0;background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);background-size:44px 44px;pointer-events:none;z-index:0}
+.orb{position:fixed;border-radius:50%;filter:blur(90px);opacity:.24;pointer-events:none;z-index:0;animation:flt 10s ease-in-out infinite alternate}
+.orb1{width:460px;height:460px;background:var(--ac);top:-120px;left:-100px}
+.orb2{width:420px;height:420px;background:var(--ac2);bottom:-120px;right:-80px;animation-delay:-5s}
+@keyframes flt{0%{transform:translate(0,0) scale(1)}100%{transform:translate(50px,40px) scale(1.15)}}
+.wrap{position:relative;z-index:1;max-width:1140px;margin:0 auto;padding:16px 16px 80px}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 18px;background:rgba(15,19,30,.85);backdrop-filter:blur(14px);border:1px solid var(--brd);border-radius:20px;margin-bottom:26px;position:sticky;top:12px;z-index:25}
 .logo{font-family:'Unbounded',sans-serif;font-size:15px;font-weight:800}
-.rate{font-size:12px;font-weight:700;color:var(--ac);background:rgba(255,255,255,.04);border:1px solid var(--brd);padding:6px 13px;border-radius:99px}
-.hero{display:grid;grid-template-columns:1fr;gap:24px;align-items:start}
-@media(min-width:880px){.hero{grid-template-columns:1.15fr .85fr}}
+.nav-links{display:none;gap:18px}@media(min-width:760px){.nav-links{display:flex}}
+.nav-links a{color:var(--mut);text-decoration:none;font-size:13px;font-weight:600}.nav-links a:hover{color:var(--txt)}
+.nav-btn{background:var(--ac);color:#06080D;text-decoration:none;font-size:12px;font-weight:800;padding:9px 15px;border-radius:12px;white-space:nowrap}
+.hero{display:grid;grid-template-columns:1fr;gap:24px;align-items:start}@media(min-width:900px){.hero{grid-template-columns:1.15fr .85fr}}
 .badge{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--ac);background:rgba(255,255,255,.04);border:1px solid var(--brd);padding:7px 14px;border-radius:99px;margin-bottom:14px}
 h1{font-family:'Unbounded',sans-serif;font-size:clamp(26px,4.5vw,44px);line-height:1.12;margin-bottom:14px}
-.sub{color:var(--mut);font-size:16px;margin-bottom:20px;max-width:560px}
-.trust{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:20px}
-.tr-i{background:var(--card);border:1px solid var(--brd);border-radius:16px;padding:14px 10px;text-align:center}
-.tr-n{font-family:'Unbounded',sans-serif;font-size:16px;font-weight:800;color:var(--ac);margin-bottom:4px}
-.tr-t{font-size:12px;color:var(--mut)}
-.card{background:var(--card);border:1px solid var(--brd);border-radius:22px;padding:22px;margin-bottom:18px;box-shadow:0 20px 40px rgba(0,0,0,.35)}
+.sub{color:var(--mut);font-size:16px;margin-bottom:18px;max-width:560px}
+.hero-btns{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px}
+.btn-p{background:linear-gradient(135deg,var(--ac),var(--ac2));color:#06080D;text-decoration:none;padding:13px 20px;border-radius:14px;font-family:'Unbounded',sans-serif;font-size:12px;font-weight:800}
+.btn-s{background:var(--card);border:1px solid var(--brd);color:var(--txt);text-decoration:none;padding:13px 18px;border-radius:14px;font-size:13px;font-weight:700}
+.hero-img{width:100%;height:220px;border-radius:20px;overflow:hidden;border:1px solid var(--brd);margin-bottom:18px;position:relative;background:var(--card2)}
+.hero-img img{width:100%;height:100%;object-fit:cover;display:block}
+.hero-cap{position:absolute;bottom:10px;left:10px;right:10px;background:rgba(6,8,13,.8);backdrop-filter:blur(8px);border:1px solid var(--brd);border-radius:12px;padding:8px 12px;font-size:12px;display:flex;justify-content:space-between}
+.trust{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px}
+.tr-i{background:var(--card);border:1px solid var(--brd);border-radius:16px;padding:13px 10px;text-align:center}
+.tr-n{font-family:'Unbounded',sans-serif;font-size:16px;font-weight:800;color:var(--ac);margin-bottom:3px}.tr-t{font-size:11px;color:var(--mut)}
+.card{background:rgba(15,19,30,.92);backdrop-filter:blur(10px);border:1px solid var(--brd);border-radius:22px;padding:22px;margin-bottom:18px;box-shadow:0 20px 45px rgba(0,0,0,.4)}
 h2{font-family:'Unbounded',sans-serif;font-size:18px;margin-bottom:14px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:12px}
+.tab{background:var(--card2);border:1px solid var(--brd);color:var(--mut);padding:8px 14px;border-radius:11px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap}
+.tab.a{background:var(--ac);color:#06080D;border-color:var(--ac)}
 .sb{width:100%;background:var(--card2);border:1px solid var(--brd);color:var(--txt);padding:14px 16px;border-radius:14px;margin-bottom:9px;display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:14px;cursor:pointer}
 .sb.a{border-color:var(--ac);box-shadow:0 0 0 1px var(--ac)}
 .chk{display:flex;justify-content:space-between;align-items:center;padding:11px 14px;background:var(--card2);border:1px solid var(--brd);border-radius:12px;margin-bottom:8px;font-size:13px;cursor:pointer}
 .chk input{accent-color:var(--ac);width:17px;height:17px;margin-right:10px}
-.tb{display:flex;justify-content:space-between;align-items:center;background:rgba(0,0,0,.35);border:1px solid var(--brd);padding:15px 16px;border-radius:14px;margin:16px 0}
+.tb{display:flex;justify-content:space-between;align-items:center;background:rgba(0,0,0,.4);border:1px solid var(--brd);padding:15px 16px;border-radius:14px;margin:16px 0}
 .tn{font-family:'Unbounded',sans-serif;font-size:23px;color:var(--ac)}
 input[type=text]{width:100%;padding:14px 16px;border-radius:14px;border:1px solid var(--brd);background:var(--card2);color:var(--txt);font-size:14px;margin-bottom:10px;outline:none}
 .cta{width:100%;padding:16px;border:none;border-radius:14px;background:linear-gradient(135deg,var(--ac),var(--ac2));color:#06080D;font-family:'Unbounded',sans-serif;font-size:14px;font-weight:800;cursor:pointer}
-.sec{margin-top:24px}
-.grid3{display:grid;grid-template-columns:1fr;gap:14px}
-@media(min-width:760px){.grid3{grid-template-columns:repeat(3,1fr)}}
-.rev{background:var(--card);border:1px solid var(--brd);border-radius:18px;padding:18px}
-.rev-h{display:flex;justify-content:space-between;margin-bottom:8px;font-weight:700;font-size:14px}
-.rev-p{font-size:13px;color:var(--mut)}
-.foot{margin-top:22px;padding:18px 20px;background:var(--card);border:1px solid var(--brd);border-radius:18px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:14px;color:var(--mut)}
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.75);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
+.sec{margin-top:26px}.grid3{display:grid;grid-template-columns:1fr;gap:14px}@media(min-width:760px){.grid3{grid-template-columns:repeat(3,1fr)}}
+.gal{background:var(--card);border:1px solid var(--brd);border-radius:18px;overflow:hidden}.gal img{width:100%;height:150px;object-fit:cover;display:block}
+.gal-b{padding:14px}.gal-b b{display:block;font-size:14px;margin-bottom:4px}.gal-b span{font-size:12px;color:var(--mut)}
+.rev{background:var(--card);border:1px solid var(--brd);border-radius:18px;padding:18px}.rev-h{display:flex;justify-content:space-between;margin-bottom:8px;font-weight:700;font-size:14px}.rev-p{font-size:13px;color:var(--mut)}
+.foot{margin-top:24px;padding:18px 20px;background:var(--card);border:1px solid var(--brd);border-radius:18px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;font-size:14px;color:var(--mut)}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.78);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
 .mbox{background:var(--card);border:1px solid var(--ac);border-radius:22px;padding:26px;max-width:380px;width:100%;text-align:center}
-</style></head><body><div class='glow'></div>
+</style></head><body><div class='bg-grid'></div><div class='orb orb1'></div><div class='orb orb2'></div>
 <div class='wrap'>
-  <div class='nav'><div class='logo' id='bn'>Сервис</div><div class='rate'>★ 4.9 • Проверено</div></div>
+  <div class='nav'>
+    <div class='logo' id='bn'>Сервис</div>
+    <div class='nav-links'><a href='#calc'>Калькулятор</a><a href='#gallery'>Примеры работ</a><a href='#reviews'>Отзывы</a></div>
+    <a href='#calc' class='nav-btn'>Рассчитать цену</a>
+  </div>
   <div class='hero'>
     <div>
       <div class='badge' id='bt'>● Онлайн-расчёт и запись</div>
       <h1 id='bh'>Профессиональный сервис</h1>
       <p class='sub'>Точный расчёт стоимости за 15 секунд без долгих переписок. Фиксируем цену до начала работ и даём гарантию.</p>
+      <div class='hero-btns'><a href='#calc' class='btn-p'>Рассчитать стоимость</a><a href='#gallery' class='btn-s'>Смотреть работы</a></div>
+      <div class='hero-img'><img id='himg' src='' alt='Фото'><div class='hero-cap'><span>★ 4.9 Рейтинг клиентов</span><span style='color:var(--ac);font-weight:700'>Свободные окна сегодня</span></div></div>
       <div class='trust'>
         <div class='tr-i'><div class='tr-n'>15 мин</div><div class='tr-t'>Быстрый отклик</div></div>
-        <div class='tr-i'><div class='tr-n'>4.9 ★</div><div class='tr-t'>Рейтинг клиентов</div></div>
+        <div class='tr-i'><div class='tr-n'>1 400+</div><div class='tr-t'>Заказов выполнено</div></div>
         <div class='tr-i'><div class='tr-n'>100%</div><div class='tr-t'>Фикс-прайс</div></div>
       </div>
-      <div class='card'>
-        <h2>Почему выбирают нас</h2>
-        <div style='display:grid;gap:10px;font-size:14px;color:var(--mut)'>
-          <div>✅ <b style='color:var(--txt)'>Прозрачная смета:</b> цена в калькуляторе не вырастет в процессе работы.</div>
-          <div>✅ <b style='color:var(--txt)'>Опытные мастера:</b> профессиональное оборудование и проверенные материалы.</div>
-          <div>✅ <b style='color:var(--txt)'>Удобная запись:</b> подберём свободное окно уже на сегодня.</div>
-        </div>
-      </div>
     </div>
-    <div class='card'>
-      <h2>Калькулятор стоимости</h2>
+    <div class='card' id='calc'>
+      <h2>Калькулятор и категории</h2>
+      <div class='tabs' id='cat-tabs'></div>
       <div id='srv-list'></div>
       <div style='margin:12px 0 6px;font-size:12px;color:var(--mut);font-weight:600'>Дополнительные опции:</div>
       <label class='chk'><span><input type='checkbox' value='500' onchange='upd()'>Приоритетный выезд сегодня</span><b>+500 ₽</b></label>
@@ -69,7 +79,8 @@ input[type=text]{width:100%;padding:14px 16px;border-radius:14px;border:1px soli
       <button class='cta' onclick='sendLead()'>Зафиксировать цену</button>
     </div>
   </div>
-  <div class='sec'>
+  <div class='sec' id='gallery'><h2>Примеры работ и атмосфера</h2><div class='grid3' id='gal-grid'></div></div>
+  <div class='sec' id='reviews'>
     <h2>Отзывы клиентов</h2>
     <div class='grid3'>
       <div class='rev'><div class='rev-h'><span>Алексей М.</span><span style='color:var(--ac)'>★★★★★</span></div><p class='rev-p'>Рассчитал цену прямо на сайте за полминуты, всё сделали чётко в срок и ровно по сумме из калькулятора.</p></div>
@@ -77,7 +88,7 @@ input[type=text]{width:100%;padding:14px 16px;border-radius:14px;border:1px soli
       <div class='rev'><div class='rev-h'><span>Дмитрий К.</span><span style='color:var(--ac)'>★★★★★</span></div><p class='rev-p'>Обращаюсь второй раз. Приятно, когда заранее видишь понятный прайс и не нужно гадать с ценой.</p></div>
     </div>
   </div>
-  <div class='foot'><span id='bc'>📍 Работаем ежедневно с 09:00 до 21:00</span><span>Официальный прототип сайта</span></div>
+  <div class='foot'><span id='bc'>📍 Работаем ежедневно с 09:00 до 21:00</span><a href='#calc' class='nav-btn'>Оставить заявку</a></div>
 </div>
 <div class='modal' id='mod' onclick='this.style.display="none"'>
   <div class='mbox' onclick='event.stopPropagation()'>
@@ -102,13 +113,38 @@ if(n.length<2)n=rawN;
 n=n[0].toUpperCase()+n.slice(1);
 let low=(rawN+' '+(t||'')).toLowerCase();
 
-let theme={ac:'#38BDF8',ac2:'#0284C7',srvs:[['Базовый пакет',2000],['Стандарт Комплекс',4500],['Премиум под ключ',8500]]};
-if(/клининг|уборк|химчист/.test(low)) theme={ac:'#10B981',ac2:'#059669',srvs:[['Поддерживающая уборка',2900],['Генеральная уборка',5900],['Химчистка мягкой мебели',3200]]};
-else if(/авто|детейлинг|оклейк|мойк|шино/.test(low)) theme={ac:'#F59E0B',ac2:'#D97706',srvs:[['Комплексная химчистка',6500],['Полировка + керамика',14000],['Оклейка зон риска',9000]]};
-else if(/бан|саун|спа|массаж/.test(low)) theme={ac:'#FB923C',ac2:'#EA580C',srvs:[['Аренда комплекса (1 час)',2500],['Банный чан на дровах',3500],['Парение с банщиком',4500]]};
-else if(/груминг|собак|стрижк|барбер|красот/.test(low)) theme={ac:'#A855F7',ac2:'#7E22CE',srvs:[['Базовый уход / стрижка',1800],['Полный комплекс',2900],['Экспресс-линька / укладка',2400]]};
-else if(/звук|студи|фото|лофт/.test(low)) theme={ac:'#EC4899',ac2:'#DB2777',srvs:[['Аренда / запись (1 час)',1500],['Пакет 3 часа + свет/звук',4200],['Проект под ключ',7500]]};
-else if(/ремонт|потолк|отделк/.test(low)) theme={ac:'#38BDF8',ac2:'#2563EB',srvs:[['Выезд и точный замер',0],['Базовый монтаж / работы',6500],['Комплекс под ключ',14500]]};
+const IB="https://images."+"https://unsplash.com";
+let theme={
+  ac:'#38BDF8',ac2:'#0284C7',
+  hero:IB+"1497366216548-37526070297c?auto=format&fit=crop&w=900&q=80",
+  gal:[
+    [IB+"1497366811353-6870744d04b2?auto=format&fit=crop&w=600&q=80","Комфортный сервис","Современное оборудование и контроль качества"],
+    [IB+"1521737604893-d14cc237f11d?auto=format&fit=crop&w=600&q=80","Команда профи","Опытные специалисты с подтверждённым стажем"],
+    [IB+"1556761175-5973dc0f32e7?auto=format&fit=crop&w=600&q=80","Точный расчёт","Фиксированная смета без скрытых доплат"]
+  ],
+  cats:{"Популярное":[["Базовый пакет",2000],["Стандарт Комплекс",4500],["Премиум под ключ",8500]],"Расширенные":[["Индивидуальный заказ",6000],["Абонемент на месяц",14000],["VIP-сопровождение",19500]]}
+};
+if(/клининг|уборк|химчист/.test(low)){
+  theme={ac:'#10B981',ac2:'#059669',hero:IB+"1581578731548-c64695cc6952?auto=format&fit=crop&w=900&q=80",
+    gal:[[IB+"1584622650111-993a426fbf0a?auto=format&fit=crop&w=600&q=80","Генеральная уборка","Идеальная чистота кухни и жилых комнат"],[IB+"1527515637462-cff94eecc1ac?auto=format&fit=crop&w=600&q=80","Химчистка мебели","Удаление пятен гипоаллергенной химией"],[IB+"1600585154340-be6161a56a0c?auto=format&fit=crop&w=600&q=80","После ремонта","Обеспыливание и мойка окон"]],
+    cats:{"Квартиры и дома":[["Поддерживающая уборка",2900],["Генеральная уборка",5900],["После ремонта",7900]],"Химчистка и окна":[["Химчистка дивана",3200],["Химчистка матраса",2500],["Мойка окон и балкона",2800]]}};
+}else if(/авто|детейлинг|оклейк|мойк|шино/.test(low)){
+  theme={ac:'#F59E0B',ac2:'#D97706',hero:IB+"1601362840469-51e4d8d58785?auto=format&fit=crop&w=900&q=80",
+    gal:[[IB+"1607860108855-64acf2078ed9?auto=format&fit=crop&w=600&q=80","Полировка и керамика","Зеркальный блеск кузова"],[IB+"1507136566006-cfc505b114fc?auto=format&fit=crop&w=600&q=80","Детейлинг салона","Химчистка кожи и алькантары"],[IB+"1492144534655-ae79c964c9d7?auto=format&fit=crop&w=600&q=80","Бронеплёнка","Оклейка зон риска полиуретаном"]],
+    cats:{"Детейлинг и кузов":[["Комплексная химчистка",6500],["Полировка + керамика",14000],["Оклейка зон риска",9000]],"Сервис и уход":[["Детейлинг-мойка 3 фазы",2200],["Защита кожи и стёкол",3800],["Предпродажная подготовка",11500]]}};
+}else if(/бан|саун|спа|массаж/.test(low)){
+  theme={ac:'#FB923C',ac2:'#EA580C',hero:IB+"1544161515-4ab6ce6db874?auto=format&fit=crop&w=900&q=80",
+    gal:[[IB+"1515377905703-c4788e51af15?auto=format&fit=crop&w=600&q=80","Парная на дровах","Мягкий пар и дубовые веники"],[IB+"1540555700478-4be289fbecef?auto=format&fit=crop&w=600&q=80","Зона отдыха и чан","Тёплый банный чан под открытым небом"],[IB+"1600334089648-b0d9d3028eb2?auto=format&fit=crop&w=600&q=80","Спа-программы","Авторское парение и массаж"]],
+    cats:{"Аренда и парная":[["Аренда комплекса (1 час)",2500],["Пакет 3 часа + чан",8900],["Безлимит на компанию",14000]],"Парение и СПА":[["Парение с банщиком",4000],["Спа-программа релакс",5500],["Набор веников и травы",1500]]}};
+}else if(/груминг|собак|стрижк|барбер|красот/.test(low)){
+  theme={ac:'#A855F7',ac2:'#7E22CE',hero:IB+"1516734212186-a967f81ad0d7?auto=format&fit=crop&w=900&q=80",
+    gal:[[IB+"1583511655857-d19b40a7a54e?auto=format&fit=crop&w=600&q=80","Бережный груминг","Работаем без стресса с заботой"],[IB+"1503951914875-452162b0f3f1?auto=format&fit=crop&w=600&q=80","Стильные стрижки","Подбор образа и премиум-косметика"],[IB+"1560066984-138dadb4c035?auto=format&fit=crop&w=600&q=80","Уход и SPA","Профессиональный уход и маски"]],
+    cats:{"Основные услуги":[["Базовый уход / стрижка",1800],["Полный комплекс",2900],["Экспресс-линька / укладка",2400]],"Доп. уход":[["Гигиенический комплекс",1400],["SPA-уход и маска",1600],["Подготовка к выставке",4500]]}};
+}else if(/звук|студи|фото|лофт/.test(low)){
+  theme={ac:'#EC4899',ac2:'#DB2777',hero:IB+"1598488035139-bdbb2231ce04?auto=format&fit=crop&w=900&q=80",
+    gal:[[IB+"1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=600&q=80","Топовое оборудование","Профессиональный звук и свет"],[IB+"1519167758481-83f550bb49b3?auto=format&fit=crop&w=600&q=80","Стильные залы","Пространства для съёмок и записи"],[IB+"1470225620780-dba8ba36b745?auto=format&fit=crop&w=600&q=80","Работа под ключ","От идеи до готового релиза"]],
+    cats:{"Аренда и запись":[["Аренда / запись (1 час)",1500],["Пакет 3 часа выгодно",4000],["Ночной безлимит",6500]],"Под ключ":[["Сведение и мастеринг",4500],["Фотосессия / клип",7500],["Мероприятие под ключ",12000]]}};
+}
 
 document.documentElement.style.setProperty('--ac',theme.ac);
 document.documentElement.style.setProperty('--ac2',theme.ac2);
@@ -117,28 +153,37 @@ document.getElementById('bn').innerText=n;
 document.getElementById('bt').innerText='● '+(t||'Официальный сервис')+(c?' • '+c:'');
 document.getElementById('bh').innerText=n+(c?' — профессиональный сервис в г. '+c:'');
 document.getElementById('bc').innerText='📍 г. '+(c||'Ваш город')+(p?'  |  📞 '+p:'');
+document.getElementById('himg').src=theme.hero;
 
-let cur=theme.srvs[0][1];
-const sl=document.getElementById('srv-list');
-theme.srvs.forEach((s,i)=>{
-  let b=document.createElement('button');
-  b.className='sb'+(i===0?' a':'');
-  b.innerHTML=`<span>${s[0]}</span><span>${s[1].toLocaleString('ru-RU')} ₽</span>`;
-  b.onclick=()=>{document.querySelectorAll('.sb').forEach(x=>x.classList.remove('a'));b.classList.add('a');cur=s[1];upd();};
-  sl.appendChild(b);
+const gg=document.getElementById('gal-grid');
+theme.gal.forEach(g=>{gg.innerHTML+=`<div class='gal'><img src='${g[0]}' alt='${g[1]}'><div class='gal-b'><b>${g[1]}</b><span>${g[2]}</span></div></div>`;});
+
+let cur=0;
+const tabsEl=document.getElementById('cat-tabs'),sl=document.getElementById('srv-list');
+function renderCat(cn){
+  sl.innerHTML='';const items=theme.cats[cn];cur=items[0][1];
+  items.forEach((s,i)=>{
+    let b=document.createElement('button');b.className='sb'+(i===0?' a':'');
+    b.innerHTML=`<span>${s[0]}</span><span>${s[1].toLocaleString('ru-RU')} ₽</span>`;
+    b.onclick=()=>{document.querySelectorAll('.sb').forEach(x=>x.classList.remove('a'));b.classList.add('a');cur=s[1];upd();};
+    sl.appendChild(b);
+  });upd();
+}
+Object.keys(theme.cats).forEach((cn,idx)=>{
+  let tb=document.createElement('button');tb.className='tab'+(idx===0?' a':'');tb.innerText=cn;
+  tb.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('a'));tb.classList.add('a');renderCat(cn);};
+  tabsEl.appendChild(tb);
 });
+renderCat(Object.keys(theme.cats)[0]);
+
 function upd(){
-  let q=parseInt(document.getElementById('qr').value);
-  let add=0;
+  let q=parseInt(document.getElementById('qr').value),add=0;
   document.querySelectorAll('.chk input:checked').forEach(x=>add+=parseInt(x.value));
-  document.getElementById('qv').innerText=q;
-  document.getElementById('tp').innerText=(cur*q+add).toLocaleString('ru-RU')+' ₽';
+  document.getElementById('qv').innerText=q;document.getElementById('tp').innerText=(cur*q+add).toLocaleString('ru-RU')+' ₽';
 }
 function sendLead(){
-  let v=document.getElementById('inp-p').value.trim();
-  if(!v){document.getElementById('inp-p').focus();return;}
+  let v=document.getElementById('inp-p').value.trim();if(!v){document.getElementById('inp-p').focus();return;}
   document.getElementById('mtxt').innerText='Заявка для «'+n+'» на сумму '+document.getElementById('tp').innerText+' принята. Свяжемся: '+v;
   document.getElementById('mod').style.display='flex';
 }
-upd();
 </script></body></html>
