@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Детейлинг Люкс — Премиум уход за авто, Химки</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    *,*::before,*::after{box-sizing:border-box}
+    html,body{max-width:100%;overflow-x:hidden;margin:0;padding:0}
+    body {
+      background:#09090b;
+      color:#e2be79;
+      font-family:'Inter',Arial,sans-serif;
+      font-size:18px;
+      line-height:1.6;
+      min-height:100vh;
+      letter-spacing:0.01em;
+    }
+    a { color:inherit; text-decoration:none }
+    h1 {
+      font-family:'Cormorant Garamond',serif;
+      font-size:clamp(26px,6vw,52px);
+      font-weight:700;
+      margin:0 0 20px 0;
+      word-wrap:break-word;
+      line-height:1.1;
+      letter-spacing:0.01em;
+      color:#e2be79;
+      text-shadow:0 2px 16px #0008;
+    }
+    h2 {
+      font-size:clamp(22px,4vw,36px);
+      font-family:'Cormorant Garamond',serif;
+      font-weight:700;
+      color:#e2be79;
+      margin:40px 0 16px 0;
+      letter-spacing:0.01em;
+    }
+    .container {
+      max-width:1200px;
+      margin:0 auto;
+      padding:0 24px;
+    }
+    /* Header */
+    .header {
+      height:60px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:0 32px;
+      background:rgba(9,9,11,0.92);
+      border-bottom:1px solid #1a1a1e;
+      position:sticky;
+      top:0;z-index:30;
+      transition:background 0.2s;
+    }
+    .logo {
+      font-family:'Cormorant Garamond',serif;
+      font-size:2rem;
+      font-weight:700;
+      letter-spacing:0.04em;
+      color:#e2be79;
+      text-shadow:0 2px 12px #0006;
+      display:flex;
+      align-items:center;
+    }
+    .header-contact {
+      font-size:1rem;
+      font-family:'Inter',sans-serif;
+      color:#e2be79;
+      background:rgba(34,22,7,0.17);
+      border-radius:18px;
+      padding:7px 18px 7px 18px;
+      font-weight:600;
+      letter-spacing:0.01em;
+      border:1px solid #e2be7922;
+      box-shadow:0 1px 8px #0002;
+      transition:background 0.2s;
+    }
+    /* Marquee */
+    .marquee-wrap {
+      overflow:hidden;
+      width:100vw;
+      border-bottom:1px solid #1a1a1e;
+      background:linear-gradient(90deg,#09090b 95%,#e2be7909 100%);
+      height:36px;
+      display:flex;
+      align-items:center;
+    }
+    .marquee {
+      white-space:nowrap;
+      display:inline-block;
+      animation:marquee 24s linear infinite;
+      font-size:1.1rem;
+      color:#e2be79;
+      letter-spacing:0.1em;
+      font-family:'Inter',sans-serif;
+      padding-left:100vw;
+      opacity:0.93;
+      text-shadow:0 1px 6px #0005;
+    }
+    @keyframes marquee {
+      0% { transform:translateX(0) }
+      100% { transform:translateX(-100%) }
+    }
+    /* HERO */
+    .hero {
+      min-height:calc(100vh - 96px);
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      align-items:center;
+      position:relative;
+      z-index:5;
+      padding:48px 0 0 0;
+      overflow:visible;
+    }
+    .hero-globe-perspective {
+      perspective:1200px;
+      width:100%;
+      max-width:900px;
+      margin:0 auto 0 auto;
+      height:420px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      position:relative;
+      z-index:2;
+      pointer-events:none;
+      will-change:transform;
+    }
+    .hero-img-wrap {
+      width:90vw;
+      max-width:900px;
+      height:420px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      position:relative;
+      border-radius:32px;
+      box-shadow:0 16px 90px #0008,0 1px 24px #e2be7922;
+      background:linear-gradient(120deg,#111112 70%,#e2be790c 100%);
+      overflow:hidden;
+    }
+    .hero-img-wrap img {
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      border-radius:32px;
+      filter:brightness(0.96) contrast(1.1) saturate(1.05) drop-shadow(0 8px 48px #000e);
+      transition:filter 0.2s;
+      display:block;
+      box-shadow:0 2px 32px #0007;
+      will-change:transform;
+    }
+    .hero-content {
+      width:100%;
+      max-width:700px;
+      margin:0 auto;
+      text-align:center;
+      margin-top:40px;
+      z-index:8;
+      position:relative;
+    }
+    .hero-sub {
+      font-family:'Inter',sans-serif;
+      font-size:1.15rem;
+      color:#e2be79cc;
+      margin-bottom:12px;
+      letter-spacing:0.07em;
+      font-weight:600;
+      text-shadow:0 1px 8px #0007;
+    }
+    .hero-cta-btn {
+      margin-top:30px;
+      padding:16px 38px;
+      font-size:1.2rem;
+      border-radius:26px;
+      background:linear-gradient(90deg,#e2be79 70%,#b99a5b 100%);
+      color:#09090b;
+      font-family:'Inter',sans-serif;
+      font-weight:700;
+      border:none;
+      cursor:pointer;
+      box-shadow:0 3px 24px #e2be792a,0 1px 8px #0007;
+      transition:background 0.18s,box-shadow 0.18s;
+      letter-spacing:0.06em;
+      outline:none;
+    }
+    .hero-cta-btn:active {
+      background:linear-gradient(90deg,#b99a5b 70%,#e2be79 100%);
+      box-shadow:0 1px 12px #e2be7922;
+    }
+    /* SERVICES */
+    .services {
+      margin:60px 0 0 0;
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:32px;
+      width:100%;
+      max-width:1200px;
+      z-index:2;
+      position:relative;
+      will-change:transform;
+    }
+    .service-card {
+      background:linear-gradient(120deg,#18171b 70%,#e2be7909 100%);
+      border-radius:22px;
+      box-shadow:0 2px 24px #0007;
+      padding:30px 22px 26px 22px;
+      display:flex;
+      flex-direction:column;
+      align-items:flex-start;
+      min-height:220px;
+      border:1.5px solid #e2be7920;
+      transition:transform 0.22s cubic-bezier(.77,.25,.29,1.01);
+      position:relative;
+      overflow:hidden;
+      will-change:transform;
+    }
+    .service-title {
+      font-family:'Cormorant Garamond',serif;
+      font-size:1.25rem;
+      font-weight:700;
+      margin-bottom:10px;
+      color:#e2be79;
+      letter-spacing:0.02em;
+      text-shadow:0 1px 8px #0005;
+    }
+    .service-desc {
+      font-size:1rem;
+      color:#e2be79bb;
+      margin-bottom:12px;
+      font-family:'Inter',sans-serif;
+      min-height:40px;
+    }
+    .service-meta {
+      margin-top:auto;
+      display:flex;
+      align-items:center;
+      gap:18px;
+      font-size:1.08rem;
+      font-family:'Inter',sans-serif;
+      color:#e2be79;
+      font-weight:600;
+    }
+    .service-price {
+      font-size:1.25rem;
+      font-family:'Cormorant Garamond',serif;
+      color:#e2be79;
+      font-weight:700;
+    }
+    .service-time {
+      font-size:1rem;
+      color:#e2be7999;
+      font-family:'Inter',sans-serif;
+      font-weight:500;
+    }
+    /* CALCULATOR */
+    .calc-section {
+      margin:80px 0 0 0;
+      background:linear-gradient(120deg,#18171b 70%,#e2be7909 100%);
+      border-radius:28px;
+      box-shadow:0 2px 32px #0007;
+      padding:40px 24px 32px 24px;
+      max-width:900px;
+      margin-left:auto;
+      margin-right:auto;
+      position:relative;
+      z-index:2;
+      will-change:transform;
+    }
+    .calc-title {
+      font-family:'Cormorant Garamond',serif;
+      font-size:2rem;
+      font-weight:700;
+      margin-bottom:18px;
+      color:#e2be79;
+    }
+    .calc-steps {
+      display:flex;
+      flex-wrap:wrap;
+      gap:32px;
+      align-items:flex-start;
+      margin-bottom:28px;
+    }
+    .calc-group {
+      display:flex;
+      flex-direction:column;
+      gap:14px;
+      min-width:170px;
+    }
+    .calc-label {
+      font-family:'Inter',sans-serif;
+      font-size:1.08rem;
+      font-weight:600;
+      color:#e2be79bb;
+      margin-bottom:7px;
+    }
+    .car-class-btns {
+      display:flex;
+      gap:12px;
+      margin-bottom:4px;
+    }
+    .car-class-btn {
+      padding:10px 22px;
+      border-radius:22px;
+      background:#141414;
+      color:#e2be79;
+      border:2px solid #e2be7920;
+      font-family:'Inter',sans-serif;
+      font-size:1rem;
+      font-weight:600;
+      cursor:pointer;
+      transition:background 0.2s,border 0.2s,color 0.2s;
+      outline:none;
+      box-shadow:0 1px 8px #0003;
+    }
+    .car-class-btn.active {
+      background:linear-gradient(90deg,#e2be79 80%,#b99a5b 100%);
+      color:#09090b;
+      border:2px solid #e2be79;
+      box-shadow:0 1px 12px #e2be7929;
+    }
+    .addons-list {
+      display:flex;
+      flex-wrap:wrap;
+      gap:18px;
+      margin-top:6px;
+    }
+    .addon-card {
+      display:flex;
+      align-items:center;
+      gap:10px;
+      background:#131215;
+      border:2px solid #e2be7920;
+      border-radius:18px;
+      padding:10px 18px;
+      font-size:1rem;
+      font-weight:500;
+      color:#e2be79bb;
+      cursor:pointer;
+      transition:background 0.18s,border 0.18s,color 0.18s;
+      user-select:none;
+      position:relative;
+      min-width:170px;
+      min-height:46px;
+      box-shadow:0 1px 8px #0004;
+    }
+    .addon-card.selected {
+      background:linear-gradient(90deg,#e2be79 70%,#b99a5b 100%);
+      color:#09090b;
+      border:2px solid #e2be79;
+      box-shadow:0 1px 12px #e2be7929;
+    }
+    .addon-check {
+      width:22px;height:22px;
+      border-radius:50%;
+      border:2px solid #e2be79;
+      background:#09090b;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:1.2rem;
+      font-weight:700;
+      color:#e2be79;
+      transition:background 0.18s,color 0.18s;
+      margin-right:2px;
+    }
+    .addon-card.selected .addon-check {
+      background:#e2be79;
+      color:#09090b;
+    }
+    .addon-discount {
+      font-size:0.95rem;
+      font-weight:600;
+      color:#e2be79;
+      background:#b99a5b;
+      border-radius:9px;
+      padding:1px 7px;
+      margin-left:8px;
+      letter-spacing:0.02em;
+      opacity:0.85;
+    }
+    .calc-summary {
+      margin-top:24px;
+      font-size:1.12rem;
+      font-family:'Inter',sans-serif;
+      color:#e2be79;
+      background:#18171b;
+      border-radius:18px;
+      padding:18px 24px;
+      display:flex;
+      align-items:center;
+      gap:30px;
+      justify-content:space-between;
+      box-shadow:0 1px 8px #0002;
+      font-weight:600;
+    }
+    .calc-summary-value {
+      font-size:1.35rem;
+      font-family:'Cormorant Garamond',serif;
+      color:#e2be79;
+      font-weight:700;
+    }
+    .calc-order-btn {
+      padding:12px 32px;
+      border-radius:24px;
+      background:linear-gradient(90deg,#e2be79 80%,#b99a5b 100%);
+      color:#09090b;
+      font-family:'Inter',sans-serif;
+      font-weight:700;
+      font-size:1.1rem;
+      border:none;
+      cursor:pointer;
+      box-shadow:0 2px 16px #e2be7922;
+      margin-left:auto;
+      transition:background 0.18s;
+      outline:none;
+    }
+    .calc-order-btn:active {
+      background:linear-gradient(90deg,#b99a5b 70%,#e2be79 100%);
+    }
+    /* REVIEWS */
+    .reviews-section {
+      margin:80px 0 0 0;
+      max-width:900px;
+      margin-left:auto;
+      margin-right:auto;
+      z-index:2;
+      position:relative;
+      will-change:transform;
+    }
+    .reviews-list {
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:32px;
+    }
+    .review-card {
+      background:linear-gradient(120deg,#18171b 70%,#e2be7909 100%);
+      border-radius:22px;
+      box-shadow:0 1px 8px #0007;
+      padding:26px 22px 22px 22px;
+      font-size:1.05rem;
+      color:#e2be79cc;
+      font-family:'Inter',sans-serif;
+      min-height:160px;
+      display:flex;
+      flex-direction:column;
+      gap:14px;
+      border:1.5px solid #e2be7920;
+      position:relative;
+    }
+    .review-author {
+      margin-top:auto;
+      font-family:'Cormorant Garamond',serif;
+      font-size:1.15rem;
+      color:#e2be79;
+      font-weight:700;
+      letter-spacing:0.01em;
+    }
+    .review-rating {
+      position:absolute;
+      top:18px;right:20px;
+      color:#e2be79;
+      font-size:1.15rem;
+      background:#b99a5b;
+      border-radius:9px;
+      padding:1px 8px;
+      font-weight:600;
+      opacity:0.82;
+      letter-spacing:0.01em;
+      box-shadow:0 1px 4px #0002;
+    }
+    /* FAQ */
+    .faq-section {
+      margin:80px 0 0 0;
+      max-width:900px;
+      margin-left:auto;
+      margin-right:auto;
+      z-index:2;
+      position:relative;
+      will-change:transform;
+    }
+    .faq-list {
+      display:flex;
+      flex-direction:column;
+      gap:22px;
+      margin-top:18px;
+    }
+    .faq-card {
+      background:#18171b;
+      border-radius:18px;
+      box-shadow:0 1px 8px #0004;
+      padding:18px 22px;
+      font-size:1.07rem;
+      color:#e2be79bb;
+      font-family:'Inter',sans-serif;
+      position:relative;
+      border:1.5px solid #e2be7920;
+      transition:background 0.16s;
+    }
+    .faq-q {
+      font-weight:600;
+      color:#e2be79;
+      margin-bottom:7px;
+      font-family:'Cormorant Garamond',serif;
+      font-size:1.08rem;
+    }
+    /* MODAL */
+    .modal-bg {
+      position:fixed;
+      top:0;left:0;right:0;bottom:0;
+      background:rgba(9,9,11,0.85);
+      z-index:1000;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      transition:background 0.18s;
+      pointer-events:auto;
+    }
+    .modal {
+      background:linear-gradient(120deg,#18171b 70%,#e2be7909 100%);
+      border-radius:24px;
+      box-shadow:0 8px 48px #000b,0 1px 14px #e2be7922;
+      padding:38px 32px 32px 32px;
+      min-width:320px;
+      max-width:95vw;
+      width:400px;
+      position:relative;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:18px;
+      z-index:1001;
+      border:1.5px solid #e2be7920;
+    }
+    .modal-close {
+      position:absolute;
+      top:14px;right:18px;
+      font-size:2rem;
+      background:none;
+      border:none;
+      color:#e2be79;
+      cursor:pointer;
+      opacity:0.75;
+      transition:opacity 0.18s;
+      z-index:1003;
+      font-family:'Inter',sans-serif;
+      line-height:1;
+    }
+    .modal-close:hover { opacity:1 }
+    .modal-title {
+      font-family:'Cormorant Garamond',serif;
+      font-size:1.5rem;
+      color:#e2be79;
+      font-weight:700;
+      margin-bottom:6px;
+      margin-top:12px;
+      text-align:center;
+    }
+    .modal-form {
+      width:100%;
+      display:flex;
+      flex-direction:column;
+      gap:14px;
+      margin-top:8px;
+    }
+    .modal-form input[type="text"],.modal-form input[type="tel"] {
+      width:100%;
+      padding:12px 14px;
+      border-radius:12px;
+      border:1.5px solid #e2be7920;
+      font-size:16px;
+      font-family:'Inter',sans-serif;
+      color:#e2be79;
+      background:#131215;
+      margin-bottom:4px;
+      outline:none;
+      transition:border 0.18s;
+    }
+    .modal-form input:focus {
+      border:1.5px solid #e2be79;
+      background:#18171b;
+    }
+    .modal-form button {
+      padding:12px 0;
+      border-radius:14px;
+      background:linear-gradient(90deg,#e2be79 80%,#b99a5b 100%);
+      color:#09090b;
+      font-family:'Inter',sans-serif;
+      font-weight:700;
+      font-size:1.05rem;
+      border:none;
+      cursor:pointer;
+      box-shadow:0 1px 8px #e2be7922;
+      margin-top:8px;
+      transition:background 0.18s;
+      outline:none;
+    }
+    .modal-form button:active {
+      background:linear-gradient(90deg,#b99a5b 70%,#e2be79 100%);
+    }
+    .modal-success {
+      color:#e2be79;
+      font-size:1.12rem;
+      font-family:'Inter',sans-serif;
+      background:#18171b;
+      border-radius:12px;
+      padding:14px;
+      text-align:center;
+      margin-top:6px;
+    }
+    /* RESPONSIVE */
+    @media (max-width:1200px) {
+      .container {padding:0 12px;}
+      .services {gap:18px;}
+      .reviews-list {gap:18px;}
+    }
+    @media (max-width:900px) {
+      .container {max-width:98vw;}
+      .services {grid-template-columns:repeat(2,1fr);}
+      .reviews-list {grid-template-columns:1fr;}
+      .faq-section,.reviews-section,.calc-section {max-width:98vw;}
+    }
+    @media (max-width:768px) {
+      .header {height:60px;padding:0 12px;}
+      .header-contact {font-size:0.97rem;padding:6px 12px;}
+      .marquee {font-size:0.95rem;}
+      .hero {padding:24px 0 0 0;}
+      .hero-globe-perspective,.hero-img-wrap {height:220px;max-width:97vw;}
+      .hero-img-wrap img {border-radius:18px;}
+      .hero-content {margin-top:22px;}
+      .services {grid-template-columns:1fr;gap:14px;}
+      .service-card {padding:18px 12px 16px 12px;}
+      .calc-section {padding:22px 8px 20px 8px;}
+      .calc-steps {flex-direction:column;gap:18px;}
+      .reviews-section {margin:48px 0 0 0;}
+      .reviews-list {grid-template-columns:1fr;}
+      .review-card {padding:16px 10px 14px 10px;}
+      .faq-section {margin:48px 0 0 0;}
+      .faq-list {gap:14px;}
+      .faq-card {padding:12px 10px;}
+      .modal {padding:18px 8px 18px 8px;width:97vw;}
+    }
+    @media (max-width:480px) {
+      .hero-globe-perspective,.hero-img-wrap {height:128px;}
+      .hero-content {margin-top:8px;}
+      .calc-summary {padding:10px 8px;gap:8px;}
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="logo">Детейлинг Люкс</div>
+    <div class="header-contact"><span style="vertical-align:middle">&#128222;</span> +7 999 123-45-67</div>
+  </header>
+  <div class="marquee-wrap">
+    <div class="marquee">Премиум детейлинг в Химках &nbsp;•&nbsp; Авторские технологии •&nbsp; Гарантия результата •&nbsp; Запишитесь на детейлинг-уход — +7 999 123-45-67 &nbsp;•&nbsp;</div>
+  </div>
+  <section class="hero">
+    <div class="hero-globe-perspective">
+      <div class="hero-img-wrap" id="heroGlobe">
+        <img src="https://images.unsplash.com/photo-1503736334956-4c8f8e92946d?auto=format&fit=crop&w=1600&q=85" alt="Porsche Premium Detailing">
+      </div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-sub">Премиум-уход за автомобилями в Химках</div>
+      <h1>Эксклюзивный детейлинг<br>для ценителей совершенства</h1>
+      <div style="font-size:1.18rem;color:#e2be79b0;margin-top:12px;">
+        Полировка, защита, уход и&nbsp;реставрация премиальных авто — <span style="color:#e2be79;">ваш автомобиль всегда в идеале</span>
+      </div>
+      <button class="hero-cta-btn" id="openModalBtn">Записаться онлайн</button>
+    </div>
+  </section>
+
+  <div class="container">
+    <section class="services" id="services">
+      <div class="service-card orb-card" data-orbit="1">
+        <div class="service-title">Комплексная полировка</div>
+        <div class="service-desc">Удаление царапин, восстановление блеска и глубины цвета кузова.</div>
+        <div class="service-meta">
+          <span class="service-price">от 12 000 ₽</span>
+          <span class="service-time">&#128337; 1-2 дня</span>
+        </div>
+      </div>
+      <div class="service-card orb-card" data-orbit="2">
+        <div class="service-title">Керамическая защита</div>
+        <div class="service-desc">Долговременная защита лакокрасочного покрытия от внешних воздействий.</div>
+        <div class="service-meta">
+          <span class="service-price">от 18 000 ₽</span>
+          <span class="service-time">&#128337; 1 день</span>
+        </div>
+      </div>
+      <div class="service-card orb-card" data-orbit="3">
+        <div class="service-title">Детейлинг салона</div>
+        <div class="service-desc">Глубокая очистка, уход и&nbsp;реставрация всех поверхностей интерьера.</div>
+        <div class="service-meta">
+          <span class="service-price">от 8 000 ₽</span>
+          <span class="service-time">&#128337; 6-8 ч</span>
+        </div>
+      </div>
+      <div class="service-card orb-card" data-orbit="4">
+        <div class="service-title">Защита плёнкой</div>
+        <div class="service-desc">Оклейка полиуретановой плёнкой для максимальной защиты кузова.</div>
+        <div class="service-meta">
+          <span class="service-price">от 55 000 ₽</span>
+          <span class="service-time">&#128337; 2-3 дня</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="calc-section orb-card" id="calcSection" data-orbit="5">
+      <div class="calc-title">Рассчитайте стоимость онлайн</div>
+      <div class="calc-steps">
+        <div class="calc-group">
+          <div class="calc-label">Класс автомобиля:</div>
+          <div class="car-class-btns" id="carClassBtns">
+            <button class="car-class-btn active" data-class="sedan">Седан</button>
+            <button class="car-class-btn" data-class="crossover">Кроссовер</button>
+            <button class="car-class-btn" data-class="sport">Спорткар</button>
+          </div>
+        </div>
+        <div class="calc-group" style="flex:2;">
+          <div class="calc-label">Дополнительные услуги:</div>
+          <div class="addons-list" id="addonsList">
+            <div class="addon-card" data-addon="engine" data-price="3000">
+              <span class="addon-check" aria-hidden="true"></span>
+              Мойка двигателя <span class="addon-discount">-10%</span>
+            </div>
+            <div class="addon-card" data-addon="leather" data-price="4000">
+              <span class="addon-check" aria-hidden="true"></span>
+              Чистка кожи <span class="addon-discount">-10%</span>
+            </div>
+            <div class="addon-card" data-addon="nano" data-price="3500">
+              <span class="addon-check" aria-hidden="true"></span>
+              Нанесение нанозащ
+</script></body></html>
