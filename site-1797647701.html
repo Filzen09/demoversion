@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Детейлинг люкс · Химки</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#09090b;--card:#121216;--gold:#e2be79;--gold-line:rgba(216,184,120,.32);--text:#ece8df;--muted:#8d8a84}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden;
+background-image:radial-gradient(900px 600px at 80% -10%,rgba(226,190,121,.16),transparent 60%),radial-gradient(700px 500px at 0% 40%,rgba(226,190,121,.08),transparent 60%)}
+img{width:100%;display:block;object-fit:cover}
+h1,h2,h3{font-family:'Cormorant Garamond',serif;font-weight:500;line-height:1.05}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+.eyebrow{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);margin-bottom:14px;display:flex;align-items:center;gap:12px}
+.eyebrow::after{content:"";width:48px;height:1px;background:var(--gold-line)}
+section{padding:110px 0;position:relative}
+.card{background:linear-gradient(160deg,rgba(255,255,255,.05),transparent 40%),var(--card);border:1px solid var(--gold-line);border-radius:18px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 30px 80px -30px rgba(0,0,0,.8)}
+.btn{display:inline-flex;align-items:center;gap:14px;padding:16px 28px;border:1px solid var(--gold);background:linear-gradient(135deg,#f0d493,#c9a460);color:#14110a;font:600 12px/1 Inter;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;border-radius:4px;transition:box-shadow .35s,transform .25s}
+.btn:hover,.btn:active{box-shadow:0 0 0 1px var(--gold),0 0 36px rgba(226,190,121,.55);transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--text);border-color:rgba(255,255,255,.25)}
+.btn.ghost:hover{border-color:var(--gold);color:var(--gold)}
+.arrow{color:var(--gold);font-size:18px}
+
+/* header */
+header{position:fixed;top:0;left:0;right:0;z-index:50;padding:20px 0;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);background:rgba(9,9,11,.55);border-bottom:1px solid rgba(216,184,120,.12)}
+.nav{display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:'Cormorant Garamond';font-size:26px;letter-spacing:.12em;font-weight:600}
+.logo small{display:block;font:400 9px Inter;letter-spacing:.4em;color:var(--muted)}
+.logo span{color:var(--gold)}
+nav ul{display:flex;gap:34px;list-style:none;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#bdb8ae}
+nav a:hover{color:var(--gold)}
+.burger{display:none;background:none;border:0;color:var(--gold);font-size:26px;cursor:pointer}
+
+/* hero */
+.hero{min-height:100vh;padding:150px 0 90px;display:flex;align-items:center;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(48px,7vw,104px);will-change:transform}
+.hero h1 em{color:var(--gold);font-style:italic}
+.hero p.lead{margin:28px 0 36px;color:#b7b2a8;max-width:440px;font-weight:300}
+.hero-visual{position:relative;height:520px;border-radius:22px;overflow:hidden;border:1px solid var(--gold-line);box-shadow:0 60px 120px -40px rgba(0,0,0,.9)}
+.hero-visual .car{position:absolute;inset:-6% -10%;width:120%;height:112%;object-fit:cover;will-change:transform}
+.hero-visual::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 0%,transparent 40%),radial-gradient(circle at 70% 20%,rgba(226,190,121,.22),transparent 45%)}
+.hero-tag{position:absolute;left:24px;bottom:24px;z-index:2;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.stats{display:flex;gap:44px;margin-top:56px;font-size:13px;color:var(--muted)}
+.stats b{display:block;font:500 40px 'Cormorant Garamond';color:var(--text)}
+
+/* marquee */
+.marquee{overflow:hidden;border-block:1px solid var(--gold-line);background:#0d0d10;padding:22px 0}
+.track{display:flex;width:max-content;animation:marq 32s linear infinite}
+.track span{font:500 30px 'Cormorant Garamond';white-space:nowrap;padding:0 34px;color:#d9d4c9}
+.track span i{color:var(--gold);font-style:normal;margin-left:34px}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+/* services */
+.svc{display:grid;grid-template-columns:1fr 1.2fr;gap:56px;align-items:stretch}
+.svc h2,.calc h2,.guar h2,.rev h2,.faq h2{font-size:clamp(40px,5vw,68px);margin-bottom:40px}
+.tabs{display:flex;flex-direction:column;border-top:1px solid var(--gold-line)}
+.tab{display:flex;justify-content:space-between;align-items:center;padding:26px 4px;border-bottom:1px solid var(--gold-line);font:400 26px 'Cormorant Garamond';color:var(--muted);background:none;border-left:0;border-right:0;border-top:0;cursor:pointer;text-align:left;transition:color .3s,padding .3s}
+.tab:hover{color:#fff}
+.tab.active{color:var(--text);padding-left:18px}
+.tab.active .arrow,.tab:hover .arrow{transform:translateX(6px)}
+.arrow{transition:transform .3s}
+.preview{padding:0;overflow:hidden;display:flex;flex-direction:column}
+.preview .pic{height:340px;position:relative;overflow:hidden}
+.preview .pic img{height:100%;transition:transform 1s ease}
+.preview .pic::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,var(--card),transparent 60%)}
+.pbody{padding:30px 34px 36px;display:flex;flex-direction:column;flex:1}
+.pbody h3{font-size:38px;margin-bottom:12px}
+.pbody p{color:#b3ada2;font-weight:300}
+.works{margin:18px 0;display:flex;flex-wrap:wrap;gap:8px}
+.works span{font-size:12px;border:1px solid var(--gold-line);padding:6px 12px;border-radius:40px;color:#d8d2c4}
+.meta{display:flex;justify-content:space-between;align-items:flex-end;margin-top:auto;padding-top:22px;border-top:1px solid var(--gold-line);gap:16px;flex-wrap:wrap}
+.meta .price{font:600 38px 'Cormorant Garamond';color:var(--gold)}
+.meta small{display:block;font-size:12px;color:var(--muted);letter-spacing:.1em}
+
+/* calc */
+.calc{background:linear-gradient(180deg,transparent,rgba(226,190,121,.05),transparent)}
+.calc-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:30px}
+.panel{padding:40px}
+.panel h4{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin:28px 0 14px}
+.panel h4:first-child{margin-top:0}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{padding:12px 18px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.02);color:#cfc9bd;border-radius:40px;cursor:pointer;font:400 14px Inter;transition:.3s}
+.chip:hover{border-color:var(--gold)}
+.chip.on{background:var(--gold);color:#14110a;border-color:var(--gold);font-weight:600}
+.addon{display:flex;justify-content:space-between;align-items:center;padding:15px 0;border-bottom:1px solid rgba(255,255,255,.07);cursor:pointer;font-size:15px}
+.addon input{display:none}
+.box{width:22px;height:22px;border:1px solid var(--gold-line);border-radius:6px;display:grid;place-items:center;transition:.25s}
+.addon input:checked+span .box,.addon.on .box{background:var(--gold);border-color:var(--gold)}
+.addon.on .box::after{content:"✓";color:#14110a;font-size:13px;font-weight:700}
+.addon .pr{color:var(--gold);margin-left:auto;margin-right:16px;font-size:14px}
+.sum{position:sticky;top:110px;text-align:left}
+.sum .row{display:flex;justify-content:space-between;padding:12px 0;color:#bdb8ae;font-size:15px}
+.sum .total{font:600 64px/1 'Cormorant Garamond';color:var(--text);margin:20px 0 8px}
+.sum .total span{color:var(--gold)}
+.disc{display:none;color:#8fd19e;font-size:14px;margin-bottom:22px}
+.disc.show{display:block}
+.sum .btn{width:100%;justify-content:center}
+.sum small{display:block;margin-top:14px;color:var(--muted);font-size:12px}
+
+/* guarantee */
+.guar-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:30px;align-items:stretch}
+.badge{padding:56px 40px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.badge svg{width:150px;height:150px;margin-bottom:22px;filter:drop-shadow(0 0 24px rgba(226,190,121,.45))}
+.badge h3{font-size:60px;color:var(--gold)}
+.badge p{color:var(--muted);letter-spacing:.14em;text-transform:uppercase;font-size:12px}
+.guar-list{padding:48px;display:grid;gap:28px;align-content:center}
+.guar-list div{display:flex;gap:20px}
+.guar-list b{font:600 30px 'Cormorant Garamond';color:var(--gold);min-width:44px}
+.guar-list p{color:#b3ada2;font-weight:300}
+.guar-list strong{color:var(--text);font-weight:500;display:block;margin-bottom:4px}
+
+/* reviews */
+.rev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.rev{padding:34px}
+.stars{color:var(--gold);letter-spacing:4px;margin-bottom:18px}
+.rev p{color:#c4bfb4;font-weight:300;font-size:15px;min-height:120px}
+.who{display:flex;align-items:center;gap:14px;margin-top:24px;padding-top:20px;border-top:1px solid var(--gold-line)}
+.av{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#f0d493,#5a4520);display:grid;place-items:center;color:#14110a;font-weight:600}
+.who small{display:block;color:var(--muted);font-size:12px}
+
+/* faq */
+.faq-grid{display:grid;grid-template-columns:.7fr 1.3fr;gap:60px}
+.acc{border-top:1px solid var(--gold-line)}
+.q{border-bottom:1px solid var(--gold-line)}
+.q button{width:100%;text-align:left;background:none;border:0;color:var(--text);padding:26px 4px;font:400 24px 'Cormorant Garamond';cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.q button i{font-style:normal;color:var(--gold);font-size:26px;transition:transform .4s}
+.q.open button i{transform:rotate(45deg)}
+.q .ans{max-height:0;overflow:hidden;transition:max-height .45s ease}
+.q .ans div{padding:0 4px 26px;color:#b3ada2;font-weight:300}
+
+/* contact & footer */
+.cta{text-align:center;padding:120px 0}
+.cta h2{font-size:clamp(44px,6vw,90px);margin-bottom:24px}
+.cta h2 em{color:var(--gold)}
+.cta p{color:#b3ada2;margin-bottom:38px}
+.cta .phone{display:block;font:500 46px 'Cormorant Garamond';color:var(--gold);margin-bottom:30px}
+footer{border-top:1px solid var(--gold-line);padding:40px 0;font-size:13px;color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
+
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(4,4,6,.78);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);z-index:100;display:none;align-items:center;justify-content:center;padding:20px}
+.modal.open{display:flex}
+.mbox{width:100%;max-width:520px;padding:42px;position:relative;max-height:92vh;overflow:auto}
+.x{position:absolute;top:16px;right:18px;background:none;border:0;color:var(--muted);font-size:30px;cursor:pointer}
+.mbox h3{font-size:44px;margin-bottom:6px}
+.mbox>p{color:var(--muted);font-size:14px;margin-bottom:26px}
+.field{margin-bottom:18px}
+.field label{display:block;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+input.in,select.in{width:100%;background:#0a0a0d;border:1px solid rgba(255,255,255,.12);color:var(--text);padding:14px 16px;border-radius:8px;font:400 16px Inter;outline:none;transition:border .3s}
+input.in:focus,select.in:focus{border-color:var(--gold)}
+.times{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.times .chip{text-align:center;padding:11px 0;font-size:14px}
+.ok{text-align:center;padding:20px 0}
+.ok .check{width:80px;height:80px;border-radius:50%;background:var(--gold);color:#14110a;display:grid;place-items:center;font-size:40px;margin:0 auto 22px;box-shadow:0 0 50px rgba(226,190,121,.5)}
+.ok p{color:#b3ada2;margin-top:12px}
+.err{color:#e88a7a;font-size:13px;min-height:18px;margin-bottom:10px}
+
+.fab{position:fixed;right:20px;bottom:20px;z-index:40;background:linear-gradient(135deg,#f0d493,#c9a460);color:#14110a;padding:14px 22px;border-radius:40px;font:600 12px Inter;letter-spacing:.14em;text-transform:uppercase;border:0;cursor:pointer;box-shadow:0 10px 40px rgba(226,190,121,.35);transition:.3s}
+.fab:hover{box-shadow:0 0 40px rgba(226,190,121,.8)}
+
+/* responsive */
+@media(max-width:960px){
+ nav ul{display:none}nav ul.open{display:flex;flex-direction:column;position:absolute;top:70px;left:0;right:0;background:#0d0d10;padding:24px;gap:20px}
+ .burger{display:block}
+ .hero-grid,.svc,.calc-grid,.guar-grid,.faq-grid{grid-template-columns:1fr}
+ .hero-visual{height:380px}
+ .sum{position:static}
+ .rev-grid{grid-template-columns:1fr}
+ .stats{gap:26px}
+}
+@media(max-width:600px){
+ section{padding:80px 0}
+ .panel,.mbox{padding:26px}
+ .times{grid-template-columns:repeat(3,1fr)}
+ .tab{font-size:21px}
+ .preview .pic{height:230px}
+ .stats b{font-size:30px}
+ .hero-visual{height:300px}
+ .sum .total{font-size:52px}
+ .fab{right:12px;bottom:12px;padding:12px 16px}
+ .guar-list{padding:30px}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="wrap nav">
+  <a href="#top" class="logo">DETAIL <span>LUXE</span><small>ХИМКИ · DETAILING STUDIO</small></a>
+  <ul id="menu">
+   <li><a href="#services">Услуги</a></li>
+   <li><a href="#calc">Расчёт</a></li>
+   <li><a href="#guar">Гарантия</a></li>
+   <li><a href="#reviews">Отзывы</a></li>
+   <li><a href="#faq">FAQ</a></li>
+  </ul>
+  <div style="display:flex;gap:18px;align-items:center">
+   <a href="tel:+79991234567" class="btn ghost" style="padding:12px 18px">+7 999 123-45-67</a>
+   <button class="burger" id="burger" aria-label="Меню">☰</button>
+  </div>
+ </div>
+</header>
+
+<main id="top">
+<section class="hero">
+ <div class="wrap hero-grid">
+  <div>
+   <div class="eyebrow">Премиум детейлинг · Химки</div>
+   <h1 id="heroTitle">Детейлинг <em>без</em> компромиссов</h1>
+   <p class="lead">Профессиональный уход, защита и сохранение ценности вашего автомобиля. Работаем с Porsche, Mercedes-AMG, BMW M и Range Rover.</p>
+   <div style="display:flex;gap:16px;flex-wrap:wrap">
+    <button class="btn" data-open>Записаться <span class="arrow">→</span></button>
+    <a href="#services" class="btn ghost">Наши услуги</a>
+   </div>
+   <div class="stats">
+    <div><b>8+</b>лет работы</div>
+    <div><b>2400+</b>автомобилей</div>
+    <div><b>3 года</b>гарантии</div>
+   </div>
+  </div>
+  <div class="hero-visual" id="heroVisual">
+   <img class="car" id="heroCar" alt="Спорткар после детейлинга"
+    src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=2400&q=95"
+    onerror="this.style.background='radial-gradient(circle,#2a2a30,#09090b)';this.src=''">
+   <div class="hero-tag">Studio light · Porsche 911</div>
+  </div>
+ </div>
+</section>
+
+<div class="marquee" aria-hidden="true">
+ <div class="track" id="marq"></div>
+</div>
+
+<section id="services">
+ <div class="wrap svc">
+  <div>
+   <div class="eyebrow">Наши услуги</div>
+   <h2>Четыре направления</h2>
+   <div class="tabs" id="tabs"></div>
+  </div>
+  <div class="card preview" id="preview">
+   <div class="pic"><img id="pImg" alt=""></div>
+   <div class="pbody">
+    <h3 id="pTitle"></h3>
+    <p id="pDesc"></p>
+    <div class="works" id="pWorks"></div>
+    <div class="meta">
+     <div><small>Срок выполнения</small><span id="pTime" style="font-size:16px"></span><br><small id="pFrom"></small></div>
+     <div class="price" id="pPrice"></div>
+    </div>
+    <button class="btn" id="pAdd" style="margin-top:22px;justify-content:center">Добавить в расчёт <span class="arrow">→</span></button>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="calc" class="calc">
+ <div class="wrap">
+  <div class="eyebrow">Калькулятор</div>
+  <h2>Рассчитайте стоимость</h2>
+  <div class="calc-grid">
+   <div class="card panel">
+    <h4>1. Класс автомобиля</h4>
+    <div class="chips" id="classes"></div>
+    <h4>2. Основная услуга</h4>
+    <div class="chips" id="mains"></div>
+    <h4>3. Допуслуги</h4>
+    <div id="addons"></div>
+   </div>
+   <div class="card panel sum">
+    <div class="row"><span id="sumMain"></span><span id="sumMainP"></span></div>
+    <div class="row"><span>Класс · <span id="sumCls"></span></span><span id="sumMul"></span></div>
+    <div class="row"><span>Допуслуги</span><span id="sumAdd">0 ₽</span></div>
+    <div class="row"><span>Скидка 10% (от 40 000 ₽)</span><span id="sumDisc">—</span></div>
+    <div class="total"><span id="sumTotal">0</span> ₽</div>
+    <div class="disc" id="discNote">Скидка 10% применена</div>
+    <button class="btn" data-open style="justify-content:center">Забронировать <span class="arrow">→</span></button>
+    <small>Точную стоимость подтвердит мастер после осмотра. Цены указаны в рублях, включая НДС.</small>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="guar">
+ <div class="wrap">
+  <div class="eyebrow">Гарантия качества</div>
+  <h2>Гарантия 3 года</h2>
+  <div class="guar-grid">
+   <div class="card badge">
+    <svg viewBox="0 0 120 120" fill="none">
+     <path d="M60 6 L104 22 V58 C104 84 86 104 60 114 C34 104 16 84 16 58 V22 Z" stroke="#e2be79" stroke-width="2.5" fill="rgba(226,190,121,.06)"/>
+     <path d="M60 18 L94 30 V58 C94 78 80 94 60 102 C40 94 26 78 26 58 V30 Z" stroke="rgba(226,190,121,.4)" stroke-width="1"/>
+     <path d="M42 60 L55 73 L80 46" stroke="#e2be79" stroke-width="5" stroke-linecap="round" stroke-linejoin="round
+</script></body></html>
