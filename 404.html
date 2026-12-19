@@ -1,1 +1,144 @@
-<!DOCTYPE html><html lang='ru'><head><meta charset='UTF-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Сервис</title><link href='https://fonts.googleapis.com/css2?family=Unbounded:wght@700;800&family=Manrope:wght@400;600;700&display=swap' rel='stylesheet'><style>:root{--ac:#38BDF8;--bg:#090B10;--card:#131722;--txt:#F8FAFC;--mut:#94A3B8;--brd:rgba(255,255,255,0.09)}*{box-sizing:border-box;margin:0;padding:0}body{background:var(--bg);color:var(--txt);font-family:'Manrope',sans-serif;line-height:1.55;padding:16px}.wrap{max-width:1100px;margin:0 auto}.nav{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;background:var(--card);border:1px solid var(--brd);border-radius:18px;margin-bottom:28px}.logo{font-family:'Unbounded',sans-serif;font-size:16px;font-weight:800}.rate{font-size:13px;font-weight:700;color:var(--ac);background:#090B10;padding:6px 14px;border-radius:99px}.gm{display:grid;grid-template-columns:1fr;gap:24px}@media(min-width:860px){.gm{grid-template-columns:1.15fr .85fr}}.tag{font-size:12px;font-weight:700;text-transform:uppercase;color:var(--ac);margin-bottom:10px}h1{font-family:'Unbounded',sans-serif;font-size:clamp(24px,4.5vw,40px);line-height:1.15;margin-bottom:14px}.sub{color:var(--mut);font-size:16px;margin-bottom:22px}.card{background:var(--card);border:1px solid var(--brd);border-radius:18px;padding:22px;margin-bottom:18px}h2{font-family:'Unbounded',sans-serif;font-size:18px;margin-bottom:14px}.sb{width:100%;background:#090B10;border:1px solid var(--brd);color:var(--txt);padding:14px;border-radius:12px;margin-bottom:8px;display:flex;justify-content:space-between;font-weight:700;cursor:pointer}.sb.a{border-color:var(--ac)}.tb{display:flex;justify-content:space-between;align-items:center;background:#090B10;padding:14px;border-radius:12px;margin:14px 0}.tn{font-family:'Unbounded',sans-serif;font-size:22px;color:var(--ac)}input[type=text]{width:100%;padding:14px;border-radius:12px;border:1px solid var(--brd);background:#090B10;color:var(--txt);margin-bottom:10px}.cta{width:100%;padding:16px;border:none;border-radius:12px;background:var(--ac);color:#090B10;font-family:'Unbounded',sans-serif;font-weight:800;cursor:pointer}</style></head><body><div class='wrap'><div class='nav'><div class='logo' id='bn'>Сервис</div><div class='rate'>★ 4.9 (94 отзыва)</div></div><div class='gm'><div><div class='tag' id='bt'>Онлайн-запись</div><h1 id='bh'>Профессиональный сервис</h1><p class='sub'>Прозрачный расчёт стоимости за 15 секунд, фиксация цены и быстрая запись без долгих переписок.</p><div class='card' style='color:var(--mut)'><h2 style='color:var(--txt)'>Контакты</h2><span id='bc'>📍 Работаем ежедневно</span></div></div><div><div class='card'><h2>Калькулятор и запись</h2><button class='sb a' onclick='sel(this,2000)'><span>Базовый пакет</span><span>2 000 ₽</span></button><button class='sb' onclick='sel(this,4500)'><span>Стандарт Комплекс</span><span>4 500 ₽</span></button><button class='sb' onclick='sel(this,8500)'><span>Премиум под ключ</span><span>8 500 ₽</span></button><input type='range' id='qr' min='1' max='8' value='1' style='width:100%;accent-color:var(--ac);margin-top:10px' oninput='upd()'><div class='tb'><span>Итого (<b id='qv'>1</b> ед.):</span><span class='tn' id='tp'>2 000 ₽</span></div><input type='text' placeholder='Телефон или @Telegram'><button class='cta' onclick='alert("Заявка принята! Администратор свяжется с вами.")'>Забронировать</button></div></div></div></div><script>const u=new URLSearchParams(location.search);let n=u.get('n'),c=u.get('c'),p=u.get('p'),t=u.get('t');if(!n){let slug=location.pathname.split('/').pop().replace('.html','');if(slug&&slug!=='index'&&slug!=='404'){let parts=slug.split('-');c=parts[0]?parts[0][0].toUpperCase()+parts[0].slice(1):'Ваш город';n=parts.slice(1).join(' ').toUpperCase()||'Ваш Сервис';}else{n='Ваш Бизнес';c='Россия';}}document.title=n;document.getElementById('bn').innerText=n;document.getElementById('bt').innerText=(t||'Официальный сайт')+(c?' • '+c:'');document.getElementById('bh').innerText=n+(c?' — сервис в г. '+c:'');document.getElementById('bc').innerText='📍 '+(c||'Ваш город')+(p?' | 📞 '+p:'');let cur=2000;function sel(b,pr){document.querySelectorAll('.sb').forEach(x=>x.classList.remove('a'));b.classList.add('a');cur=pr;upd()}function upd(){let q=document.getElementById('qr').value;document.getElementById('qv').innerText=q;document.getElementById('tp').innerText=(cur*q).toLocaleString('ru-RU')+' ₽'}</script></body></html>
+<!DOCTYPE html><html lang='ru'><head><meta charset='UTF-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Сервис</title><link href='https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700;800&family=Manrope:wght@400;500;600;700&display=swap' rel='stylesheet'><style>:root{--ac:#38BDF8;--ac2:#0284C7;--bg:#07090E;--card:#10141F;--card2:#161C2B;--txt:#F8FAFC;--mut:#94A3B8;--brd:rgba(255,255,255,0.08)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--txt);font-family:'Manrope',sans-serif;line-height:1.55;overflow-x:hidden}
+.glow{position:fixed;top:-140px;left:50%;transform:translateX(-50%);width:680px;height:380px;background:radial-gradient(circle,var(--ac) 0%,transparent 70%);opacity:.16;pointer-events:none;z-index:0}
+.wrap{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding:16px 16px 80px}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;background:rgba(16,20,31,.85);backdrop-filter:blur(12px);border:1px solid var(--brd);border-radius:20px;margin-bottom:26px;position:sticky;top:12px;z-index:20}
+.logo{font-family:'Unbounded',sans-serif;font-size:15px;font-weight:800}
+.rate{font-size:12px;font-weight:700;color:var(--ac);background:rgba(255,255,255,.04);border:1px solid var(--brd);padding:6px 13px;border-radius:99px}
+.hero{display:grid;grid-template-columns:1fr;gap:24px;align-items:start}
+@media(min-width:880px){.hero{grid-template-columns:1.15fr .85fr}}
+.badge{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--ac);background:rgba(255,255,255,.04);border:1px solid var(--brd);padding:7px 14px;border-radius:99px;margin-bottom:14px}
+h1{font-family:'Unbounded',sans-serif;font-size:clamp(26px,4.5vw,44px);line-height:1.12;margin-bottom:14px}
+.sub{color:var(--mut);font-size:16px;margin-bottom:20px;max-width:560px}
+.trust{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:20px}
+.tr-i{background:var(--card);border:1px solid var(--brd);border-radius:16px;padding:14px 10px;text-align:center}
+.tr-n{font-family:'Unbounded',sans-serif;font-size:16px;font-weight:800;color:var(--ac);margin-bottom:4px}
+.tr-t{font-size:12px;color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--brd);border-radius:22px;padding:22px;margin-bottom:18px;box-shadow:0 20px 40px rgba(0,0,0,.35)}
+h2{font-family:'Unbounded',sans-serif;font-size:18px;margin-bottom:14px}
+.sb{width:100%;background:var(--card2);border:1px solid var(--brd);color:var(--txt);padding:14px 16px;border-radius:14px;margin-bottom:9px;display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:14px;cursor:pointer}
+.sb.a{border-color:var(--ac);box-shadow:0 0 0 1px var(--ac)}
+.chk{display:flex;justify-content:space-between;align-items:center;padding:11px 14px;background:var(--card2);border:1px solid var(--brd);border-radius:12px;margin-bottom:8px;font-size:13px;cursor:pointer}
+.chk input{accent-color:var(--ac);width:17px;height:17px;margin-right:10px}
+.tb{display:flex;justify-content:space-between;align-items:center;background:rgba(0,0,0,.35);border:1px solid var(--brd);padding:15px 16px;border-radius:14px;margin:16px 0}
+.tn{font-family:'Unbounded',sans-serif;font-size:23px;color:var(--ac)}
+input[type=text]{width:100%;padding:14px 16px;border-radius:14px;border:1px solid var(--brd);background:var(--card2);color:var(--txt);font-size:14px;margin-bottom:10px;outline:none}
+.cta{width:100%;padding:16px;border:none;border-radius:14px;background:linear-gradient(135deg,var(--ac),var(--ac2));color:#06080D;font-family:'Unbounded',sans-serif;font-size:14px;font-weight:800;cursor:pointer}
+.sec{margin-top:24px}
+.grid3{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:760px){.grid3{grid-template-columns:repeat(3,1fr)}}
+.rev{background:var(--card);border:1px solid var(--brd);border-radius:18px;padding:18px}
+.rev-h{display:flex;justify-content:space-between;margin-bottom:8px;font-weight:700;font-size:14px}
+.rev-p{font-size:13px;color:var(--mut)}
+.foot{margin-top:22px;padding:18px 20px;background:var(--card);border:1px solid var(--brd);border-radius:18px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:14px;color:var(--mut)}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.75);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
+.mbox{background:var(--card);border:1px solid var(--ac);border-radius:22px;padding:26px;max-width:380px;width:100%;text-align:center}
+</style></head><body><div class='glow'></div>
+<div class='wrap'>
+  <div class='nav'><div class='logo' id='bn'>Сервис</div><div class='rate'>★ 4.9 • Проверено</div></div>
+  <div class='hero'>
+    <div>
+      <div class='badge' id='bt'>● Онлайн-расчёт и запись</div>
+      <h1 id='bh'>Профессиональный сервис</h1>
+      <p class='sub'>Точный расчёт стоимости за 15 секунд без долгих переписок. Фиксируем цену до начала работ и даём гарантию.</p>
+      <div class='trust'>
+        <div class='tr-i'><div class='tr-n'>15 мин</div><div class='tr-t'>Быстрый отклик</div></div>
+        <div class='tr-i'><div class='tr-n'>4.9 ★</div><div class='tr-t'>Рейтинг клиентов</div></div>
+        <div class='tr-i'><div class='tr-n'>100%</div><div class='tr-t'>Фикс-прайс</div></div>
+      </div>
+      <div class='card'>
+        <h2>Почему выбирают нас</h2>
+        <div style='display:grid;gap:10px;font-size:14px;color:var(--mut)'>
+          <div>✅ <b style='color:var(--txt)'>Прозрачная смета:</b> цена в калькуляторе не вырастет в процессе работы.</div>
+          <div>✅ <b style='color:var(--txt)'>Опытные мастера:</b> профессиональное оборудование и проверенные материалы.</div>
+          <div>✅ <b style='color:var(--txt)'>Удобная запись:</b> подберём свободное окно уже на сегодня.</div>
+        </div>
+      </div>
+    </div>
+    <div class='card'>
+      <h2>Калькулятор стоимости</h2>
+      <div id='srv-list'></div>
+      <div style='margin:12px 0 6px;font-size:12px;color:var(--mut);font-weight:600'>Дополнительные опции:</div>
+      <label class='chk'><span><input type='checkbox' value='500' onchange='upd()'>Приоритетный выезд сегодня</span><b>+500 ₽</b></label>
+      <label class='chk'><span><input type='checkbox' value='900' onchange='upd()'>Расширенная гарантия</span><b>+900 ₽</b></label>
+      <div style='display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin-top:12px'><span>Объём / кол-во:</span><b style='color:var(--txt)' id='qv'>1</b></div>
+      <input type='range' id='qr' min='1' max='8' value='1' style='width:100%;accent-color:var(--ac);margin:8px 0' oninput='upd()'>
+      <div class='tb'><span>Итоговый расчёт:</span><span class='tn' id='tp'>0 ₽</span></div>
+      <input type='text' id='inp-p' placeholder='Ваш телефон или @Telegram'>
+      <button class='cta' onclick='sendLead()'>Зафиксировать цену</button>
+    </div>
+  </div>
+  <div class='sec'>
+    <h2>Отзывы клиентов</h2>
+    <div class='grid3'>
+      <div class='rev'><div class='rev-h'><span>Алексей М.</span><span style='color:var(--ac)'>★★★★★</span></div><p class='rev-p'>Рассчитал цену прямо на сайте за полминуты, всё сделали чётко в срок и ровно по сумме из калькулятора.</p></div>
+      <div class='rev'><div class='rev-h'><span>Екатерина В.</span><span style='color:var(--ac)'>★★★★★</span></div><p class='rev-p'>Очень вежливый администратор, записали на удобное время без лишних звонков. Качество на высоте!</p></div>
+      <div class='rev'><div class='rev-h'><span>Дмитрий К.</span><span style='color:var(--ac)'>★★★★★</span></div><p class='rev-p'>Обращаюсь второй раз. Приятно, когда заранее видишь понятный прайс и не нужно гадать с ценой.</p></div>
+    </div>
+  </div>
+  <div class='foot'><span id='bc'>📍 Работаем ежедневно с 09:00 до 21:00</span><span>Официальный прототип сайта</span></div>
+</div>
+<div class='modal' id='mod' onclick='this.style.display="none"'>
+  <div class='mbox' onclick='event.stopPropagation()'>
+    <div style='font-size:38px;margin-bottom:10px'>✅</div>
+    <h2 style='margin-bottom:8px'>Заявка зафиксирована!</h2>
+    <p style='color:var(--mut);font-size:14px;margin-bottom:18px' id='mtxt'>Свяжемся с вами в течение 10 минут.</p>
+    <button class='cta' onclick='document.getElementById("mod").style.display="none"'>Отлично</button>
+  </div>
+</div>
+<script>const u=new URLSearchParams(location.search);
+let rawN=u.get('n'),c=u.get('c'),p=u.get('p'),t=u.get('t');
+if(!rawN){
+  let slug=location.pathname.split('/').pop().replace('.html','');
+  if(slug&&slug!=='index'&&slug!=='404'){
+    let parts=slug.split('-');
+    c=parts[0]?parts[0][0].toUpperCase()+parts[0].slice(1):'Ваш город';
+    rawN=parts.slice(1).join(' ')||'Сервис';
+  }else{rawN='Ваш Бизнес';c='Россия';}
+}
+let n=rawN.split(/[|\/—–]/)[0].trim();
+if(n.length<2)n=rawN;
+n=n[0].toUpperCase()+n.slice(1);
+let low=(rawN+' '+(t||'')).toLowerCase();
+
+let theme={ac:'#38BDF8',ac2:'#0284C7',srvs:[['Базовый пакет',2000],['Стандарт Комплекс',4500],['Премиум под ключ',8500]]};
+if(/клининг|уборк|химчист/.test(low)) theme={ac:'#10B981',ac2:'#059669',srvs:[['Поддерживающая уборка',2900],['Генеральная уборка',5900],['Химчистка мягкой мебели',3200]]};
+else if(/авто|детейлинг|оклейк|мойк|шино/.test(low)) theme={ac:'#F59E0B',ac2:'#D97706',srvs:[['Комплексная химчистка',6500],['Полировка + керамика',14000],['Оклейка зон риска',9000]]};
+else if(/бан|саун|спа|массаж/.test(low)) theme={ac:'#FB923C',ac2:'#EA580C',srvs:[['Аренда комплекса (1 час)',2500],['Банный чан на дровах',3500],['Парение с банщиком',4500]]};
+else if(/груминг|собак|стрижк|барбер|красот/.test(low)) theme={ac:'#A855F7',ac2:'#7E22CE',srvs:[['Базовый уход / стрижка',1800],['Полный комплекс',2900],['Экспресс-линька / укладка',2400]]};
+else if(/звук|студи|фото|лофт/.test(low)) theme={ac:'#EC4899',ac2:'#DB2777',srvs:[['Аренда / запись (1 час)',1500],['Пакет 3 часа + свет/звук',4200],['Проект под ключ',7500]]};
+else if(/ремонт|потолк|отделк/.test(low)) theme={ac:'#38BDF8',ac2:'#2563EB',srvs:[['Выезд и точный замер',0],['Базовый монтаж / работы',6500],['Комплекс под ключ',14500]]};
+
+document.documentElement.style.setProperty('--ac',theme.ac);
+document.documentElement.style.setProperty('--ac2',theme.ac2);
+document.title=n+(c?' — '+c:'');
+document.getElementById('bn').innerText=n;
+document.getElementById('bt').innerText='● '+(t||'Официальный сервис')+(c?' • '+c:'');
+document.getElementById('bh').innerText=n+(c?' — профессиональный сервис в г. '+c:'');
+document.getElementById('bc').innerText='📍 г. '+(c||'Ваш город')+(p?'  |  📞 '+p:'');
+
+let cur=theme.srvs[0][1];
+const sl=document.getElementById('srv-list');
+theme.srvs.forEach((s,i)=>{
+  let b=document.createElement('button');
+  b.className='sb'+(i===0?' a':'');
+  b.innerHTML=`<span>${s[0]}</span><span>${s[1].toLocaleString('ru-RU')} ₽</span>`;
+  b.onclick=()=>{document.querySelectorAll('.sb').forEach(x=>x.classList.remove('a'));b.classList.add('a');cur=s[1];upd();};
+  sl.appendChild(b);
+});
+function upd(){
+  let q=parseInt(document.getElementById('qr').value);
+  let add=0;
+  document.querySelectorAll('.chk input:checked').forEach(x=>add+=parseInt(x.value));
+  document.getElementById('qv').innerText=q;
+  document.getElementById('tp').innerText=(cur*q+add).toLocaleString('ru-RU')+' ₽';
+}
+function sendLead(){
+  let v=document.getElementById('inp-p').value.trim();
+  if(!v){document.getElementById('inp-p').focus();return;}
+  document.getElementById('mtxt').innerText='Заявка для «'+n+'» на сумму '+document.getElementById('tp').innerText+' принята. Свяжемся: '+v;
+  document.getElementById('mod').style.display='flex';
+}
+upd();
+</script></body></html>
