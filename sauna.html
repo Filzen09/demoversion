@@ -41,13 +41,13 @@ input[type=text]{width:100%;padding:14px;border-radius:12px;border:1px solid var
       <p class="sub">Приватные кедровые срубы, закрытая каменка с мягким паром, ледяная купель и горячий чан с пихтой под открытым небом.</p>
       <div class="hbtns"><a href="#book" class="bp">Рассчитать и забронировать</a><a href="#sruby" class="bs">Смотреть срубы</a></div>
     </div>
-    <img class="himg" id="im0" src="" alt="Баня на дровах">
+    <img class="himg" id="im0" src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=1000&q=80" alt="Баня на дровах">
   </div>
   <h2 id="sruby">Наши срубы и зоны отдыха</h2>
   <div class="grid3">
     <div class="srub"><img id="im1" src="" alt="Сруб"><div class="srub-b"><h3>Сруб «Кедровый»</h3><p>Парная на берёзовых дровах, обливное ведро, гостиная до 8 гостей и своя терраса.</p><span class="tag-p">от 3 500 ₽ / час</span></div></div>
-    <div class="srub"><img id="im2" src="" alt="Чан"><div class="srub-b"><h3>Усадьба с горячим чаном</h3><p>Большой сруб до 12 гостей + банный чан на дровах с пихтой и грейпфрутом.</p><span class="tag-p">от 5 500 ₽ / час</span></div></div>
-    <div class="srub"><img id="im3" src="" alt="СПА"><div class="srub-b"><h3>VIP-терем с купелью</h3><p>Двухэтажный комплекс, ледяная купель, сеновал и индивидуальное парение.</p><span class="tag-p">от 7 500 ₽ / час</span></div></div>
+    <div class="srub"><img id="im2" src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=800&q=80" alt="Чан"><div class="srub-b"><h3>Усадьба с горячим чаном</h3><p>Большой сруб до 12 гостей + банный чан на дровах с пихтой и грейпфрутом.</p><span class="tag-p">от 5 500 ₽ / час</span></div></div>
+    <div class="srub"><img id="im3" src="https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?auto=format&fit=crop&w=800&q=80" alt="СПА"><div class="srub-b"><h3>VIP-терем с купелью</h3><p>Двухэтажный комплекс, ледяная купель, сеновал и индивидуальное парение.</p><span class="tag-p">от 7 500 ₽ / час</span></div></div>
   </div>
   <div class="calc" id="book">
     <div>
@@ -83,27 +83,27 @@ input[type=text]{width:100%;padding:14px;border-radius:12px;border:1px solid var
   <div class="foot"><span id="bc">📍 Работаем ежедневно с 10:00 до 02:00</span><span>Официальный сайт комплекса</span></div>
 </div>
 <div class="modal" id="mod" onclick="this.style.display='none'"><div class="mbox" onclick="event.stopPropagation()"><h3 style="font-size:20px;font-weight:800;margin-bottom:6px">Так заявка прилетит владельцу</h3><div class="tg-card" id="tg-prev"></div><button class="cta" onclick="document.getElementById('mod').style.display='none'">Закрыть превью</button></div></div>
-<script>const S=chr(47),D=chr(46),U="https:"+S+S+"images"+D+"unsplash"+D+"com"+S+"photo-",Q="?auto=format&fit=crop&w=1000&q=80";
-document.getElementById('im0').src=U+"1544161515-4ab6ce6db874"+Q;
-document.getElementById('im1').src=U+"1515377905703-c4788e51af15"+Q;
-document.getElementById('im2').src=U+"1540555700478-4be289fbecef"+Q;
-document.getElementById('im3').src=U+"1600334089648-b0d9d3028eb2"+Q;
-
+<script>
 const u=new URLSearchParams(location.search);
 let rawN=u.get('n')||'',c=u.get('c')||'',p=u.get('p')||'';
 let cleanN=rawN.split(/[|\/—–]/)[0].trim();
 if(cleanN.length<2)cleanN='Таёжный Пар';
 cleanN=cleanN[0].toUpperCase()+cleanN.slice(1);
 let city=c?c[0].toUpperCase()+c.slice(1):'Москва';
-document.title=cleanN+' — Банный комплекс ('+city+')';
+document.title=cleanN+' — Банный комплекс';
 document.getElementById('bn').innerText=cleanN;
 document.getElementById('bt').innerText='★ 4.9 • Банный комплекс в г. '+city;
-document.getElementById('bh').innerText=cleanN+' — бани на дровах и горячий чан в г. '+city;
-document.getElementById('bc').innerText='📍 г. '+city+(p?'  |  📞 '+p:'  |  Ежедневно 10:00–02:00');
-
+document.getElementById('bh').innerText=cleanN+' — бани на дровах и чан в г. '+city;
+document.getElementById('bc').innerText='📍 г. '+city+(p?'  |  📞 '+p:'  |  10:00–02:00');
 let v1=3500,v2=0,n1='Сруб Кедровый',n2='Без пармастера';
-function s1(el,val,nm){document.querySelectorAll('#g1 .ob').forEach(x=>x.classList.remove('a'));el.classList.add('a');v1=val;n1=nm;upd();}
-function s2(el,val,nm){document.querySelectorAll('#g2 .ob').forEach(x=>x.classList.remove('a'));el.classList.add('a');v2=val;n2=nm;upd();}
+function s1(el,val,nm){
+  document.querySelectorAll('#g1 .ob').forEach(x=>x.classList.remove('a'));
+  el.classList.add('a');v1=val;n1=nm;upd();
+}
+function s2(el,val,nm){
+  document.querySelectorAll('#g2 .ob').forEach(x=>x.classList.remove('a'));
+  el.classList.add('a');v2=val;n2=nm;upd();
+}
 function upd(){
   let q=parseInt(document.getElementById('qr').value),add=0;
   document.querySelectorAll('.chk input:checked').forEach(x=>add+=parseInt(x.value));
@@ -114,7 +114,7 @@ function sendLead(){
   let nm=document.getElementById('inp-n').value.trim()||'Гость';
   let ph=document.getElementById('inp-p').value.trim();
   if(!ph){document.getElementById('inp-p').focus();return;}
-  document.getElementById('tg-prev').innerHTML='<b>🔥 Новая бронь — '+cleanN+'</b><br>👤 Гость: '+nm+' ('+ph+')<br>🪵 Сруб: '+n1+' ('+document.getElementById('qr').value+' ч.)<br>🌿 Парение: '+n2+'<br>💰 Сумма: '+document.getElementById('tp').innerText;
+  document.getElementById('tg-prev').innerHTML='<b>🔥 Бронь — '+cleanN+'</b><br>👤 '+nm+' ('+ph+')<br>🪵 '+n1+' ('+document.getElementById('qr').value+' ч.)<br>🌿 '+n2+'<br>💰 '+document.getElementById('tp').innerText;
   document.getElementById('mod').style.display='flex';
 }
 let actx=null,on=false;
@@ -130,7 +130,11 @@ function startAudio(){
     on=true;document.getElementById('snd-btn').innerText='🔊 Звук вкл';
   }catch(e){}
 }
-function toggleAudio(){if(!on)startAudio();else{if(actx)actx.close();on=false;document.getElementById('snd-btn').innerText='🔈 Звук выкл';}}
+function toggleAudio(){
+  if(!on)startAudio();
+  else{if(actx)actx.close();on=false;document.getElementById('snd-btn').innerText='🔈 Звук выкл';}
+}
 document.addEventListener('touchstart',startAudio,{once:true});
 document.addEventListener('click',startAudio,{once:true});
+
 </script></body></html>
