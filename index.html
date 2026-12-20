@@ -2203,28 +2203,51 @@ style="position:fixed;left:50%;bottom:max(24px,env(safe-area-inset-bottom));tran
 
 <script>
 (function(){
-  const p = new URLSearchParams(location.search);
-  const brand = p.get('n') || 'APEX STUDIO';
-  const city = p.get('c') || 'Москва';
-  document.querySelectorAll('.brand-name,#brand-name,.brand strong').forEach(e=>e.textContent=brand);
-  document.querySelectorAll('.brand-city,#brand-city,.brand small').forEach(e=>e.textContent=city);
-  document.querySelectorAll('.trust-item svg,.guarantee svg').forEach(s=>{s.style.width='24px';s.style.height='24px';});
-  const svg = '<svg viewBox="0 0 600 380" width="100%" height="100%"><rect width="600" height="380" rx="20" fill="#0f172a"/><circle cx="450" cy="110" r="110" fill="#8b5cf6" opacity=".25"/><circle cx="150" cy="290" r="95" fill="#06b6d4" opacity=".22"/><path d="M50 250 Q200 120 340 210 T550 140" fill="none" stroke="#8b5cf6" stroke-width="5"/><text x="300" y="340" fill="#fff" font-family="sans-serif" font-size="18" font-weight="700" text-anchor="middle">'+brand+' • '+city+'</text></svg>';
-  document.querySelectorAll('.dynamic-art,.work-art').forEach(b=>b.innerHTML=svg);
-  const opts = document.querySelectorAll('.options');
-  const data = [[['Базовый пакет',4900],['Стандарт + защита',9900],['Премиум под ключ',18900]],[['Стандарт',1],['Комфорт',1.25],['Бизнес / VIP',1.5]]];
-  let s=[0,0];
-  function upd(){
-    const tot = Math.round(data[0][s[0]][1]*data[1][s[1]][1]);
-    document.querySelectorAll('#total-price,.total strong,.total span:last-child').forEach(e=>e.textContent=tot.toLocaleString('ru-RU')+' ₽');
+  var DB = {"detailing": ["Детейлинг", "#8b5cf6", "#06b6d4", "Детейлинг-центр", "Ваш автомобиль.<br>В идеальной форме.", "Полировка кузова, керамика 9H и детейлинг-химчистка салона с гарантией.", [["Полировка + Керамика 9H", 24900], ["Бронеплёнка (зоны риска)", 32000], ["Химчистка салона", 11500]], [["Седан", 1], ["Кроссовер", 1.15], ["Внедорожник", 1.3]]], "sauna": ["Баня / Сауна", "#f59e0b", "#ef4444", "Банный комплекс", "Настоящий пар.<br>И перезагрузка тела.", "Дровяные парные из алтайского кедра, горячий чан на травах и купель.", [["Малый сруб (до 6 чел.)", 3500], ["Большой терем с чаном", 5900], ["VIP с бассейном", 7500]], [["3 часа", 3], ["4 часа", 4], ["5 часов (+1 в подарок)", 5]]], "auto": ["Автосервис", "#3b82f6", "#10b981", "Техцентр и сервис", "Точный ремонт.<br>Без лишних замен.", "Компьютерная диагностика, обслуживание ДВС и ходовой части с гарантией.", [["Комплексное ТО", 6500], ["Ремонт ходовой", 8900], ["Диагностика ДВС", 3500]], [["Корея / РФ", 1], ["Европа / Япония", 1.2], ["Премиум", 1.45]]], "cleaning": ["Клининг", "#06b6d4", "#10b981", "Клининговая служба", "Идеальная чистота.<br>Без ваших усилий.", "Генеральная уборка квартир, уборка после ремонта и химчистка мебели.", [["Поддерживающая", 4200], ["Генеральная уборка", 7900], ["После ремонта", 10500]], [["1 комната", 1], ["2 комнаты", 1.3], ["3+ комнаты", 1.75]]], "barber": ["Барбершоп", "#eab308", "#f97316", "Мужская парикмахерская", "Характер и стиль.<br>В каждой линии.", "Мужские стрижки, моделирование бороды и королевское бритьё.", [["Мужская стрижка", 1800], ["Стрижка + Борода", 2900], ["Королевское бритьё", 1600]], [["Барбер", 1], ["Топ-барбер", 1.25], ["Бренд-барбер", 1.5]]], "grooming": ["Груминг", "#ec4899", "#8b5cf6", "Зоосалон и груминг", "Бережный уход.<br>Без стресса для питомца.", "Комплексная стрижка собак и кошек, экспресс-линька и гигиена.", [["Комплексный уход", 2800], ["Экспресс-линька", 3200], ["Гигиена + когти", 1700]], [["До 5 кг", 1], ["5–15 кг", 1.3], ["Крупная / Кошка", 1.5]]], "studio": ["Звукозапись", "#a855f7", "#ec4899", "Студия звукозаписи", "Звук уровня.<br>Топ-чартов.", "Запись вокала, сведение, мастеринг и трек под ключ на топовом оборудовании.", [["Запись вокала", 2000], ["Сведение + Мастеринг", 6500], ["Песня под ключ", 19900]], [["1 трек", 1], ["3 трека", 2.2], ["EP-релиз", 3.5]]], "loft": ["Лофт", "#f97316", "#eab308", "Лофт для событий", "Твой праздник.<br>Без ограничений.", "Стильные лофты для вечеринок и дней рождения: можно со своей едой.", [["Камерный (до 15 чел.)", 3200], ["Панорамный (до 35 чел.)", 5500], ["Большой зал (до 70 чел.)", 8900]], [["4 часа", 4], ["6 часов", 6], ["Вся ночь", 8]]], "repair": ["Ремонт техники", "#0ea5e9", "#6366f1", "Сервисный центр", "Вернём к жизни.<br>За 30 минут.", "Замена дисплеев, аккумуляторов и разъёмов на iPhone и Android при вас.", [["Замена батареи", 2900], ["Замена дисплея", 5900], ["Ремонт разъёма", 2200]], [["iPhone", 1], ["Android", 0.9], ["iPad / Mac", 1.6]]], "ceilings": ["Потолки", "#14b8a6", "#3b82f6", "Натяжные потолки", "Идеальный потолок.<br>За 1 день без пыли.", "Матовые, теневые EuroKRAAB и световые линии по договору с гарантией 15 лет.", [["Матовый (за м²)", 690], ["EuroKRAAB (за м²)", 1290], ["Парящий LED (за м²)", 1590]], [["15 м²", 15], ["30 м²", 30], ["55 м²", 55]]]};
+
+  var p = new URLSearchParams(location.search);
+  var t = (p.get('t') && DB[p.get('t')]) ? p.get('t') : 'detailing';
+  var brand = p.get('n') || 'APEX STUDIO';
+  var city = p.get('c') || 'Москва';
+  var s =;
+
+  function draw() {
+    var d = DB[t];
+    document.documentElement.style.setProperty('--accent', d[1]);
+    document.documentElement.style.setProperty('--accent-dark', d[2]);
+    document.title = brand + ' — ' + d[0] + ' (' + city + ')';
+    document.querySelectorAll('.brand-name,#brand-name,.brand strong').forEach(function(e){ e.textContent = brand; });
+    document.querySelectorAll('.brand-city,#brand-city,.brand small').forEach(function(e){ e.textContent = city; });
+    var tag = document.querySelector('.hero-tag,.eyebrow,.badge');
+    if (tag) tag.textContent = '• ' + d[3] + ' • ' + city;
+    var h1 = document.querySelector('h1');
+    if (h1) h1.innerHTML = d[4];
+    var sub = document.querySelector('.hero-sub,.hero p');
+    if (sub) sub.textContent = d[5];
+    document.querySelectorAll('.trust-item svg,.guarantee svg').forEach(function(ic){ ic.style.width='24px'; ic.style.height='24px'; });
+
+    var svg = '<svg viewBox="0 0 600 380" width="100%" height="100%"><rect width="600" height="380" rx="20" fill="#0f172a"/><circle cx="450" cy="110" r="115" fill="'+d[1]+'" opacity=".26"/><circle cx="150" cy="290" r="95" fill="'+d[2]+'" opacity=".22"/><path d="M50 250 Q200 120 340 210 T550 140" fill="none" stroke="'+d[1]+'" stroke-width="5"/><text x="300" y="335" fill="#fff" font-family="sans-serif" font-size="18" font-weight="700" text-anchor="middle">'+brand+' • '+d[0]+'</text></svg>';
+    document.querySelectorAll('.dynamic-art,.work-art').forEach(function(b){ b.innerHTML = svg; });
+
+    var opts = document.querySelectorAll('.options');
+    [0, 1].forEach(function(idx){
+      if (!opts[idx]) return;
+      opts[idx].innerHTML = d[6+idx].map(function(x, i){
+        var act = s[idx] === i;
+        return '<div onclick="window._pick('+idx+','+i+')" style="padding:12px 16px;margin:6px 0;border-radius:12px;border:1px solid '+(act?d[1]:'rgba(255,255,255,.12)')+';background:'+(act?'rgba(255,255,255,.1)':'rgba(255,255,255,.03)')+';cursor:pointer;display:flex;justify-content:space-between"><span>'+x[0]+'</span><b>'+(idx===0?x[1]+' ₽':'×'+x[1])+'</b></div>';
+      }).join('');
+    });
+    var tot = Math.round(d[6][s[0]][1] * d[7][s[1]][1]);
+    document.querySelectorAll('#total-price,.total strong,.total span:last-child').forEach(function(e){ e.textContent = tot.toLocaleString('ru-RU') + ' ₽'; });
   }
-  [0,1].forEach(idx=>{
-    if(!opts[idx]) return;
-    opts[idx].innerHTML = data[idx].map((x,i)=>'<div onclick="window._sel('+idx+','+i+')" style="padding:12px 16px;margin:6px 0;border-radius:12px;border:1px solid '+(s[idx]===i?'#8b5cf6':'rgba(255,255,255,.12)')+';background:'+(s[idx]===i?'rgba(139,92,246,.2)':'rgba(255,255,255,.04)')+';cursor:pointer;display:flex;justify-content:space-between"><span>'+x[0]+'</span><b>'+(idx===0?x[1]+' ₽':'×'+x[1])+'</b></div>').join('');
+
+  window._pick = function(a, b){ s[a] = b; draw(); };
+  document.addEventListener('submit', function(e){
+    e.preventDefault();
+    alert('✅ Заявка отправлена в ' + brand + '! Менеджер свяжется с вами в течение 3 минут.');
+    e.target.reset();
   });
-  window._sel = (a,b)=>{s[a]=b; upd(); document.querySelectorAll('.options')[a].querySelectorAll('div').forEach((d,i)=>{d.style.borderColor=i===b?'#8b5cf6':'rgba(255,255,255,.12)';d.style.background=i===b?'rgba(139,92,246,.2)':'rgba(255,255,255,.04)';});};
-  upd();
-  document.addEventListener('submit',e=>{e.preventDefault();alert('✅ Заявка отправлена в '+brand+'! Менеджер свяжется с вами в течение 3 минут.');e.target.reset();});
+  draw();
 })();
 </script>
 
