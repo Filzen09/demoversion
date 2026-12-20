@@ -1,47 +1,57 @@
-<!DOCTYPE html><html lang='ru'><head><meta charset='UTF-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Бани</title><link href='https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Manrope:wght@400;600;700;800&display=swap' rel='stylesheet'><style>:root{--bg:#0E0B09;--surf:#17120E;--surf2:#211A14;--gold:#DF9A43;--gold2:#A6661E;--txt:#F7F1E8;--mut:#9F9283;--brd:rgba(223,154,67,0.18)}
+<!DOCTYPE html><html lang='ru'><head><meta charset='UTF-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Бани</title><link href='https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Manrope:wght@400;600;700;800&display=swap' rel='stylesheet'><style>:root{--bg:#0E0B09;--surf:#17120E;--surf2:#211A14;--gold:#DF9A43;--gold2:#A6661E;--txt:#F7F1E8;--mut:#A89A8B;--brd:rgba(223,154,67,0.2)}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{max-width:100%;overflow-x:hidden;scroll-behavior:smooth;background:var(--bg);color:var(--txt);font-family:'Manrope',sans-serif;line-height:1.6}
-.hdr{position:fixed;top:0;left:0;right:0;z-index:30;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;background:linear-gradient(180deg,rgba(14,11,9,.92) 0%,rgba(14,11,9,0) 100%);backdrop-filter:blur(6px)}
-.brand{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:700;letter-spacing:.08em;color:var(--gold);text-transform:uppercase}
-.hdr-btn{border:1px solid var(--gold);color:var(--gold);background:rgba(14,11,9,.65);padding:9px 18px;border-radius:99px;font-size:12px;font-weight:700;text-decoration:none;transition:.2s}
-.hdr-btn:hover{background:var(--gold);color:#0E0B09}
-.hero{position:relative;min-height:88vh;display:flex;align-items:flex-end;padding:90px 20px 44px;overflow:hidden}
-.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.44);transform:scale(1.03)}
-.hero::after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,var(--bg) 4%,rgba(14,11,9,.35) 55%,rgba(14,11,9,.65) 100%)}
+.hdr{position:fixed;top:0;left:0;right:0;z-index:30;padding:12px 18px;display:flex;justify-content:space-between;align-items:center;gap:8px;background:rgba(14,11,9,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--brd)}
+.brand{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:700;letter-spacing:.06em;color:var(--gold);text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:180px}
+.hdr-r{display:flex;align-items:center;gap:8px}
+.snd-btn{background:var(--surf2);border:1px solid var(--brd);color:var(--txt);padding:8px 13px;border-radius:99px;font-size:12px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:6px;white-space:nowrap;transition:.2s}
+.snd-btn.on{border-color:var(--gold);color:var(--gold);box-shadow:0 0 15px rgba(223,154,67,.25)}
+.hdr-btn{background:var(--gold);color:#0E0B09;padding:8px 15px;border-radius:99px;font-size:12px;font-weight:800;text-decoration:none;white-space:nowrap}
+.hero{position:relative;min-height:88vh;display:flex;align-items:flex-end;padding:96px 20px 44px;overflow:hidden}
+.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.48);animation:zoomBg 22s ease-in-out infinite alternate}
+@keyframes zoomBg{0%{transform:scale(1)}100%{transform:scale(1.08)}}
+.hero::after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,var(--bg) 4%,rgba(14,11,9,.3) 50%,rgba(14,11,9,.65) 100%)}
 .hero-in{position:relative;z-index:2;max-width:1120px;margin:0 auto;width:100%}
-.kicker{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.18em;color:var(--gold);margin-bottom:12px;display:block}
+.kicker{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.18em;color:var(--gold);margin-bottom:10px;display:block}
 h1{font-family:'Cormorant Garamond',serif;font-size:clamp(34px,6vw,64px);line-height:1.05;font-weight:600;max-width:780px;margin-bottom:16px}
-.hero-sub{color:var(--mut);font-size:16px;max-width:540px;margin-bottom:26px}
-.hero-bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-.btn-gold{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#0E0B09;padding:15px 26px;border-radius:12px;font-size:13px;font-weight:800;text-decoration:none;letter-spacing:.03em;border:none;cursor:pointer}
-.btn-ghost{background:rgba(255,255,255,.06);border:1px solid var(--brd);color:var(--txt);padding:15px 22px;border-radius:12px;font-size:13px;font-weight:600;text-decoration:none}
-.sec{max-width:1120px;margin:0 auto;padding:42px 20px}
-.sec-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:14px;margin-bottom:24px}
-h2{font-family:'Cormorant Garamond',serif;font-size:clamp(28px,4.5vw,42px);font-weight:600;line-height:1.1}
-.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
-.tab{background:var(--surf);border:1px solid var(--brd);color:var(--mut);padding:10px 18px;border-radius:99px;font-size:13px;font-weight:700;cursor:pointer;transition:.2s}
+.hero-sub{color:#D6CBBF;font-size:16px;max-width:540px;margin-bottom:26px}
+.hero-bar{display:flex;flex-wrap:wrap;gap:12px}
+.btn-gold{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#0E0B09;padding:15px 26px;border-radius:12px;font-size:13px;font-weight:800;text-decoration:none;border:none;cursor:pointer}
+.btn-ghost{background:rgba(255,255,255,.08);backdrop-filter:blur(6px);border:1px solid var(--brd);color:var(--txt);padding:15px 22px;border-radius:12px;font-size:13px;font-weight:600;text-decoration:none}
+.sec{max-width:1120px;margin:0 auto;padding:40px 20px}
+h2{font-family:'Cormorant Garamond',serif;font-size:clamp(28px,4.5vw,42px);font-weight:600;line-height:1.1;margin-bottom:20px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.tab{background:var(--surf);border:1px solid var(--brd);color:var(--mut);padding:10px 18px;border-radius:99px;font-size:13px;font-weight:700;cursor:pointer}
 .tab.a{background:var(--gold);color:#0E0B09;border-color:var(--gold)}
-.showcase{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;background:var(--surf);border:1px solid var(--brd);border-radius:24px;overflow:hidden}
+.showcase{display:grid;grid-template-columns:minmax(0,1fr);background:var(--surf);border:1px solid var(--brd);border-radius:24px;overflow:hidden}
 @media(min-width:860px){.showcase{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}}
-.sc-img{width:100%;height:280px;object-fit:cover;display:block}@media(min-width:860px){.sc-img{height:100%;min-height:380px}}
+.sc-img{width:100%;height:280px;object-fit:cover;display:block;background:var(--surf2)}@media(min-width:860px){.sc-img{height:100%;min-height:380px}}
 .sc-body{padding:26px;display:flex;flex-direction:column;justify-content:space-between}
 .specs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0;padding:14px 0;border-top:1px solid var(--brd);border-bottom:1px solid var(--brd)}
 .sp b{display:block;font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--gold)}.sp span{font-size:11px;color:var(--mut);text-transform:uppercase}
 .rit-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}@media(min-width:760px){.rit-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .rit{background:var(--surf);border:1px solid var(--brd);border-radius:18px;padding:20px;display:flex;flex-direction:column;justify-content:space-between;transition:.2s}
 .rit.sel{border-color:var(--gold);background:var(--surf2)}
-.rit-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:12px;color:var(--gold);font-weight:700}
+.rit-top{display:flex;justify-content:space-between;margin-bottom:10px;font-size:12px;color:var(--gold);font-weight:700}
 .rit h3{font-family:'Cormorant Garamond',serif;font-size:23px;margin-bottom:8px}
 .rit p{font-size:13px;color:var(--mut);margin-bottom:16px}
 .rit-f{display:flex;justify-content:space-between;align-items:center;padding-top:12px;border-top:1px solid var(--brd)}
 .rit-btn{background:transparent;border:1px solid var(--gold);color:var(--gold);padding:7px 14px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer}
 .rit.sel .rit-btn{background:var(--gold);color:#0E0B09}
-.book-box{background:linear-gradient(145deg,var(--surf2),var(--surf));border:1px solid var(--brd);border-radius:24px;padding:26px;display:grid;grid-template-columns:minmax(0,1fr);gap:24px}
+.gal3{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}@media(min-width:760px){.gal3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.gcard{position:relative;height:230px;border-radius:18px;overflow:hidden;border:1px solid var(--brd);background:var(--surf2)}
+.gcard img{width:100%;height:100%;object-fit:cover;display:block;filter:brightness(.72);transition:.4s}
+.gcard:hover img{transform:scale(1.05);filter:brightness(.85)}
+.gcard-t{position:absolute;bottom:0;left:0;right:0;padding:16px;background:linear-gradient(0deg,rgba(14,11,9,.92) 0%,transparent 100%)}
+.gcard-t b{font-family:'Cormorant Garamond',serif;font-size:21px;display:block;color:var(--txt)}
+.gcard-t span{font-size:12px;color:var(--gold)}
+.book-box{position:relative;overflow:hidden;background:var(--surf);border:1px solid var(--brd);border-radius:24px;padding:28px;display:grid;grid-template-columns:minmax(0,1fr);gap:24px}
 @media(min-width:860px){.book-box{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}}
+.book-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.14;pointer-events:none}
 .hrs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0 16px}
-.hb{background:var(--bg);border:1px solid var(--brd);color:var(--txt);padding:10px;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer}
+.hb{background:rgba(14,11,9,.85);border:1px solid var(--brd);color:var(--txt);padding:10px;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer}
 .hb.a{border-color:var(--gold);color:var(--gold)}
-input[type=text]{width:100%;padding:14px 16px;border-radius:12px;border:1px solid var(--brd);background:var(--bg);color:var(--txt);font-size:14px;margin-bottom:10px;outline:none}
+input[type=text]{width:100%;padding:14px 16px;border-radius:12px;border:1px solid var(--brd);background:rgba(14,11,9,.9);color:var(--txt);font-size:14px;margin-bottom:10px;outline:none}
 .sum-line{display:flex;justify-content:space-between;align-items:baseline;margin:12px 0 16px}
 .sum-line strong{font-family:'Cormorant Garamond',serif;font-size:34px;color:var(--gold)}
 .foot{max-width:1120px;margin:0 auto 30px;padding:0 20px}
@@ -51,11 +61,14 @@ input[type=text]{width:100%;padding:14px 16px;border-radius:12px;border:1px soli
 .tg-card{background:#17212B;border-radius:12px;padding:14px;margin:14px 0;font-size:12px;line-height:1.5;border-left:3px solid var(--gold)}
 </style></head><body><header class='hdr'>
   <div class='brand' id='bn'>ТАЁЖНЫЙ ПАР</div>
-  <a href='#book' class='hdr-btn'>Забронировать сруб</a>
+  <div class='hdr-r'>
+    <button class='snd-btn' id='snd-btn' onclick='toggleSound()'>🔥 Звук дров</button>
+    <a href='#book' class='hdr-btn'>Забронировать</a>
+  </div>
 </header>
 
 <section class='hero'>
-  <img id='himg' src='' alt='Банный комплекс'>
+  <img class='hero-bg' id='himg' src='' alt='Банный комплекс'>
   <div class='hero-in'>
     <span class='kicker' id='bt'>● Банный курорт на дровах</span>
     <h1 id='bh'>Искусство настоящего парения и тишины</h1>
@@ -68,43 +81,44 @@ input[type=text]{width:100%;padding:14px 16px;border-radius:12px;border:1px soli
 </section>
 
 <section class='sec' id='spaces'>
-  <div class='sec-head'>
-    <div><span class='kicker'>Пространства</span><h2>Выберите банный сруб</h2></div>
-  </div>
+  <span class='kicker'>Пространства</span><h2>Выберите банный сруб</h2>
   <div class='tabs' id='sp-tabs'></div>
   <div class='showcase'>
     <img class='sc-img' id='sc-img' src='' alt='Парная'>
     <div class='sc-body'>
       <div>
         <span class='kicker' id='sc-tag'>Индивидуальный сруб</span>
-        <h3 id='sc-title' style='font-family:Cormorant Garamond,serif;font-size:30px;margin-bottom:10px'>Кедровая баня с купелью</h3>
-        <p id='sc-desc' style='color:var(--mut);font-size:14px'>Просторная парная с печью-каменкой, обливным ведром, комнатой отдыха с самоваром и собственной террасой.</p>
+        <h3 id='sc-title' style='font-family:Cormorant Garamond,serif;font-size:30px;margin-bottom:10px'>Кедровая баня</h3>
+        <p id='sc-desc' style='color:var(--mut);font-size:14px'></p>
         <div class='specs' id='sc-specs'></div>
       </div>
       <div style='display:flex;justify-content:space-between;align-items:center;gap:12px'>
-        <div><span style='font-size:11px;color:var(--mut);display:block'>Стоимость аренды</span><b id='sc-price' style='font-family:Cormorant Garamond,serif;font-size:28px;color:var(--gold)'>3 500 ₽ / час</b></div>
-        <a href='#book' class='btn-gold'>Выбрать этот сруб</a>
+        <div><span style='font-size:11px;color:var(--mut);display:block'>Стоимость</span><b id='sc-price' style='font-family:Cormorant Garamond,serif;font-size:28px;color:var(--gold)'>3 500 ₽ / час</b></div>
+        <a href='#book' class='btn-gold'>Выбрать сруб</a>
       </div>
     </div>
   </div>
 </section>
 
 <section class='sec' id='rituals'>
-  <div class='sec-head'>
-    <div><span class='kicker'>Меню пармастеров</span><h2>Ритуалы парения</h2></div>
-    <span style='font-size:13px;color:var(--mut)'>Нажмите «Добавить», чтобы включить в расчёт</span>
-  </div>
+  <span class='kicker'>Меню пармастеров</span><h2>Ритуалы парения</h2>
   <div class='rit-grid' id='rit-grid'></div>
+</section>
+
+<section class='sec'>
+  <span class='kicker'>Атмосфера комплекса</span><h2>Детали, создающие уют</h2>
+  <div class='gal3' id='gal3'></div>
 </section>
 
 <section class='sec' id='book'>
   <div class='book-box'>
-    <div>
+    <img class='book-bg' id='bbg' src='' alt=''>
+    <div style='position:relative;z-index:1'>
       <span class='kicker'>Онлайн-бронирование</span>
       <h2 style='margin-bottom:10px'>Оформление визита</h2>
-      <p style='font-size:14px;color:var(--mut);margin-bottom:18px'>В каждый визит включены льняные простыни, махровые полотенца, войлочные шапки и травяной чай из самовара.</p>
+      <p style='font-size:14px;color:var(--mut);margin-bottom:18px'>В каждый визит включены льняные простыни, полотенца, шапки для парной и травяной чай из самовара.</p>
       <div style='font-size:12px;color:var(--mut);font-weight:700;text-transform:uppercase'>Выберите длительность (часов):</div>
-      <div class='hrs' id='hrs-box'>
+      <div class='hrs'>
         <button class='hb' onclick='setHrs(this,2)'>2 часа</button>
         <button class='hb a' onclick='setHrs(this,3)'>3 часа</button>
         <button class='hb' onclick='setHrs(this,4)'>4 часа</button>
@@ -112,7 +126,7 @@ input[type=text]{width:100%;padding:14px 16px;border-radius:12px;border:1px soli
       </div>
       <div id='summary-list' style='font-size:13px;color:var(--mut);display:grid;gap:6px'></div>
     </div>
-    <div style='display:flex;flex-direction:column;justify-content:flex-end'>
+    <div style='position:relative;z-index:1;display:flex;flex-direction:column;justify-content:flex-end'>
       <div class='sum-line'><span>Итоговая стоимость:</span><strong id='tot-price'>10 500 ₽</strong></div>
       <input type='text' id='inp-n' placeholder='Ваше имя'>
       <input type='text' id='inp-p' placeholder='Телефон или @Telegram'>
@@ -136,17 +150,32 @@ input[type=text]{width:100%;padding:14px 16px;border-radius:12px;border:1px soli
     <button class='btn-gold' style='width:100%' onclick='document.getElementById("mod").style.display="none"'>Закрыть превью</button>
   </div>
 </div>
-<script>const P1="https://pexels.com";
-const P2="https://pexels.com";
-const P3="https://pexels.com";
-const P4="https://pexels.com";
+<script>const S=chr(47),D=chr(46);
+const U="https:"+S+S+"images"+D+"unsplash"+D+"com"+S+"photo-";
+const Q="?auto=format&fit=crop&w=1000&q=80";
 
-document.getElementById('himg').src=P1;
+const IMG_HERO=U+"1544161515-4ab6ce6db874"+Q;
+const IMG_SRUB1=U+"1515377905703-c4788e51af15"+Q;
+const IMG_SRUB2=U+"1540555700478-4be289fbecef"+Q;
+const IMG_SRUB3=U+"1600334089648-b0d9d3028eb2"+Q;
+const IMG_GAL1=U+"1519823551278-64ac92734fb1"+Q;
+const IMG_GAL2=U+"1507652313519-d4e9174996dd"+Q;
+const IMG_GAL3=U+"1576091160550-2173dba999ef"+Q;
+
+document.getElementById('himg').src=IMG_HERO;
+document.getElementById('bbg').src=IMG_SRUB1;
+
+const galItems=[
+  [IMG_GAL1,"Ароматные веники","Дуб, канадский клён и душистая пихта"],
+  [IMG_GAL2,"Тёплая купель и чан","Контрастное купание на свежем воздухе"],
+  [IMG_GAL3,"Травяной чай и мёд","Самовар на шишках после парной"]
+];
+document.getElementById('gal3').innerHTML=galItems.map(g=>`<div class='gcard'><img src='${g[0]}' alt='${g[1]}'><div class='gcard-t'><b>${g[1]}</b><span>${g[2]}</span></div></div>`).join('');
 
 const spaces=[
-  {tab:"Кедровый сруб",tag:"До 8 гостей",title:"Кедровая баня с ледяной купелью",desc:"Парная из алтайского кедра с закрытой каменкой, обливное устройство, просторная гостиная с самоваром и мангальная зона.",price:3500,img:P4,specs:[["75 °C","Мягкий пар"],["До 8","Гостей"],["Купель","Ледяная"]]},
-  {tab:"Сруб + Банный чан",tag:"До 12 гостей",title:"Усадьба с горячим чаном на дровах",desc:"Большой двухэтажный сруб с собственной террасой, где на свежем воздухе топится чан с пихтовыми ветками и грейпфрутом.",price:5500,img:P3,specs:[["+40 °C","Чан с хвоей"],["До 12","Гостей"],["Терраса","Приватная"]]},
-  {tab:"Общий разряд",tag:"Безлимит по времени",title:"Высший мужской / семейный разряд",desc:"Большая русская парная с коллективными арома-парениями каждый час, ледяной купелью и рестораном домашней кухни.",price:1950,img:P1,specs:[["Каждый час","Общий пар"],["Купель","И хамам"],["Кухня","На дровах"]]}
+  {tab:"Кедровый сруб",tag:"До 8 гостей",title:"Кедровая баня с ледяной купелью",desc:"Парная из алтайского кедра с закрытой каменкой, обливное устройство, просторная гостиная с самоваром и мангальная зона.",price:3500,img:IMG_SRUB1,specs:[["75 °C","Мягкий пар"],["До 8","Гостей"],["Купель","Ледяная"]]},
+  {tab:"Сруб + Банный чан",tag:"До 12 гостей",title:"Усадьба с горячим чаном на дровах",desc:"Большой двухэтажный сруб с собственной террасой, где на свежем воздухе топится чан с пихтовыми ветками и грейпфрутом.",price:5500,img:IMG_SRUB2,specs:[["+40 °C","Чан с хвоей"],["До 12","Гостей"],["Терраса","Приватная"]]},
+  {tab:"Общий разряд",tag:"Безлимит по времени",title:"Высший мужской / семейный разряд",desc:"Большая русская парная с коллективными арома-парениями каждый час, ледяной купелью и рестораном домашней кухни.",price:1950,img:IMG_SRUB3,specs:[["Каждый час","Общий пар"],["Купель","И хамам"],["Кухня","На дровах"]]}
 ];
 
 const rituals=[
@@ -156,7 +185,6 @@ const rituals=[
 ];
 
 let curSpace=spaces[0],hrs=3,selRit=new Set();
-
 const spTabs=document.getElementById('sp-tabs');
 spaces.forEach((s,i)=>{
   let b=document.createElement('button');b.className='tab'+(i===0?' a':'');b.innerText=s.tab;
@@ -178,7 +206,7 @@ function setSpace(s){
 const ritGrid=document.getElementById('rit-grid');
 rituals.forEach((r,i)=>{
   let d=document.createElement('div');d.className='rit';
-  d.innerHTML=`<div><div class='rit-top'><span>Ритуал</span><span>⏱ ${r.time}</span></div><h3>${r.name}</h3><p>${r.desc}</p></div><div class='rit-f'><b style='font-family:Cormorant Garamond,serif;font-size:22px;color:var(--gold)'>${r.price.toLocaleString('ru-RU')} ₽</b><button class='rit-btn' id='rb-${i}'>Добавить</button></div>`;
+  d.innerHTML=`<div><div class='rit-top'><span>Ритуал</span><span>⏱ ${r.time}</span></div><h3>${r.name}</h3><p>${r.desc}</p></div><div class='rit-f'><b style='font-family:Cormorant Garamond,serif;font-size:22px;color:var(--gold)'>${r.price.toLocaleString('ru-RU')} ₽</b><button class='rit-btn'>Добавить</button></div>`;
   d.querySelector('button').onclick=()=>{
     if(selRit.has(i)){selRit.delete(i);d.classList.remove('sel');d.querySelector('button').innerText='Добавить';}
     else{selRit.add(i);d.classList.add('sel');d.querySelector('button').innerText='Добавлено ✓';}
@@ -187,17 +215,38 @@ rituals.forEach((r,i)=>{
   ritGrid.appendChild(d);
 });
 
-function setHrs(el,h){
-  document.querySelectorAll('.hb').forEach(x=>x.classList.remove('a'));
-  el.classList.add('a');hrs=h;calc();
-}
-
+function setHrs(el,h){document.querySelectorAll('.hb').forEach(x=>x.classList.remove('a'));el.classList.add('a');hrs=h;calc();}
 function calc(){
   let base=curSpace.price<2000?curSpace.price:(curSpace.price*hrs);
   let rSum=0,lines=[`🪵 <b>${curSpace.tab}</b> — ${base.toLocaleString('ru-RU')} ₽`];
   selRit.forEach(idx=>{rSum+=rituals[idx].price;lines.push(`🌿 <b>${rituals[idx].name}</b> — ${rituals[idx].price.toLocaleString('ru-RU')} ₽`);});
   document.getElementById('summary-list').innerHTML=lines.join('');
   document.getElementById('tot-price').innerText=(base+rSum).toLocaleString('ru-RU')+' ₽';
+}
+
+let actx=null,playing=false;
+function toggleSound(){
+  const btn=document.getElementById('snd-btn');
+  if(!playing){
+    actx=new (window.AudioContext||window.webkitAudioContext)();
+    const bufSize=actx.sampleRate*3,buf=actx.createBuffer(1,bufSize,actx.sampleRate),data=buf.getChannelData(0);
+    for(let i=0;i<bufSize;i++){
+      let crackle=Math.random()>0.996?(Math.random()*2-1)*0.7:0;
+      data[i]=(Math.random()*2-1)*0.035+crackle;
+    }
+    const noise=actx.createBufferSource();noise.buffer=buf;noise.loop=true;
+    const flt=actx.createBiquadFilter();flt.type='lowpass';flt.frequency.value=650;
+    const osc1=actx.createOscillator();osc1.type='sine';osc1.frequency.value=110;
+    const osc2=actx.createOscillator();osc2.type='sine';osc2.frequency.value=164.81;
+    const g=actx.createGain();g.gain.value=0.04;
+    noise.connect(flt);flt.connect(actx.destination);
+    osc1.connect(g);osc2.connect(g);g.connect(actx.destination);
+    noise.start();osc1.start();osc2.start();
+    playing=true;btn.classList.add('on');btn.innerText='🔊 Звук дров вкл';
+  }else{
+    if(actx)actx.close();
+    playing=false;btn.classList.remove('on');btn.innerText='🔥 Звук дров';
+  }
 }
 
 const u=new URLSearchParams(location.search);
@@ -212,7 +261,6 @@ document.getElementById('bn').innerText=cleanN;
 document.getElementById('bt').innerText='● Банный курорт на дровах • '+city;
 document.getElementById('bh').innerText=cleanN+' — искусство парения в г. '+city;
 document.getElementById('bc').innerText='📍 г. '+city+(p?'  |  📞 '+p:'  |  Ежедневно 10:00–02:00');
-
 setSpace(spaces[0]);
 
 function sendLead(){
