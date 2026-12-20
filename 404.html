@@ -2258,7 +2258,7 @@ let submitting = false;
 ========================================================= */
 
 function artwork(type, accent, variant = 0) {
-  const uid = `art${++svgCounter}`; const id = name => `${uid}-${name}`; const paint = name => `url(#${id(name)})`;
+  const uid = 'art' + (++svgCounter); const id = name => uid + '-' + name; const paint = name => 'url(#' + id(name) + ')';
 
 const A = paint('accent');
 const M = paint('metal');
