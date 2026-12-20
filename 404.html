@@ -2239,7 +2239,7 @@ return value;
 }
 };
 
-const icon = name => `<svg width="24" height="24" aria-hidden="true"><use href="#i-${name}"/></svg>`;
+const icon = name => '<svg width="24" height="24" aria-hidden="true"><use href="#i-' + name + '"/></svg>';
 
 const repeat = (count, callback) =>
 Array.from({ length: count }, (_, i) => callback(i)).join('');
@@ -2258,7 +2258,7 @@ let submitting = false;
 ========================================================= */
 
 function artwork(type, accent, variant = 0) {
-  const uid = 'art' + (++svgCounter); const id = name => uid + '-' + name; const paint = name => 'url(#' + id(name) + ')';
+  const uid = `art${++svgCounter}`; const id = name => `${uid}-${name}`; const paint = name => `url(#${id(name)})`;
 
 const A = paint('accent');
 const M = paint('metal');
