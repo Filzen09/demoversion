@@ -2,806 +2,1318 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Детейлинг-центр</title>
-<meta name="description" content="Премиальный детейлинг: мойка, керамика, полировка, химчистка. Рассчитайте стоимость онлайн и запишитесь за минуту.">
-<meta name="theme-color" content="#101010">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111211">
+<meta name="description" content="Услуги, стоимость и онлайн-запись">
+<title>Услуги и онлайн-запись</title>
+
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="preconnect" href="https://images.pexels.com">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Unbounded:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
+
 <style>
 :root{
-  --bg:#101010;
-  --bg2:#161617;
-  --card:#1a1b1c;
-  --card2:#202123;
-  --line:rgba(255,255,255,.09);
-  --txt:#eceae6;
-  --mut:#9b9a97;
-  --acc:#8fcbff;
-  --acc2:#4f8fd6;
-  --ok:#7ee0a8;
-  --r:18px;
-  --head:68px;
-  --font:'Manrope',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
-  --disp:'Unbounded','Manrope',system-ui,sans-serif;
+ --bg:#111211;
+ --surface:#1c1e1c;
+ --ink:#f7f7f4;
+ --muted:#a7aaa5;
+ --accent:#d2fa53;
+ --button:#151713;
+ --line:rgba(150,150,150,.25);
+ --pad:clamp(20px,6vw,120px);
+ --ease:cubic-bezier(.22,1,.36,1)
 }
-*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-html{scroll-behavior:smooth;overflow-x:hidden;scroll-padding-top:calc(var(--head) + 8px)}
-body{background:var(--bg);color:var(--txt);font:400 16px/1.55 var(--font);overflow-x:hidden;max-width:100vw;-webkit-font-smoothing:antialiased;padding-bottom:84px}
-img{max-width:100%;display:block}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Manrope,Arial,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body.locked{overflow:hidden}
+button,input,select{font:inherit}
+button,a{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button{cursor:pointer;border:0;background:none;color:inherit;padding:0}
 a{color:inherit;text-decoration:none}
-button,input{font:inherit;color:inherit}
-button{cursor:pointer;border:0;background:none}
-:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:8px}
-.wrap{width:100%;max-width:1160px;margin:0 auto;padding:0 18px}
-.disp{font-family:var(--disp);font-weight:500;letter-spacing:-.02em}
-
-/* header */
-header{position:sticky;top:0;z-index:50;height:var(--head);background:rgba(16,16,16,.78);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
-.hbar{height:100%;display:flex;align-items:center;gap:14px}
-.logo{display:flex;align-items:center;gap:10px;min-width:0;flex:1 1 auto}
-.logo-mark{flex:none;width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#dff0ff,var(--acc2));display:grid;place-items:center;color:#0c1a2b;font:600 15px var(--disp)}
-.logo-name{font:500 14px/1.15 var(--disp);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:46vw}
-.rate{flex:none;font-weight:700;font-size:13px;color:var(--acc);padding:6px 10px;border:1px solid var(--line);border-radius:999px;background:var(--bg2)}
-nav.menu{display:none;gap:26px;font-weight:600;font-size:14px;color:var(--mut)}
-nav.menu a:hover{color:var(--txt)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:14px;font-weight:700;font-size:15px;transition:transform .15s,box-shadow .2s,background .2s}
-.btn-acc{background:linear-gradient(135deg,#d7ecff,var(--acc) 40%,var(--acc2));color:#08121f;box-shadow:0 8px 28px -10px rgba(79,143,214,.8)}
-.btn-acc:active{transform:scale(.98)}
-.btn-ghost{border:1px solid var(--line);background:var(--bg2)}
-.btn-sm{min-height:40px;padding:0 16px;font-size:14px;border-radius:12px}
-.burger{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);display:grid;place-items:center;flex:none}
-.burger span,.burger span:before,.burger span:after{display:block;width:16px;height:2px;background:var(--txt);border-radius:2px;position:relative;transition:.2s}
-.burger span:before,.burger span:after{content:"";position:absolute;left:0}
-.burger span:before{top:-5px}.burger span:after{top:5px}
-.drop{display:none;position:absolute;left:0;right:0;top:var(--head);background:rgba(16,16,16,.97);border-bottom:1px solid var(--line);padding:8px 18px 18px}
-.drop.open{display:block}
-.drop a{display:block;padding:14px 0;border-bottom:1px solid var(--line);font-weight:600}
-.hcta{display:none}
-
-/* hero */
-.hero{position:relative;isolation:isolate;overflow:hidden;min-height:calc(100svh - var(--head));display:flex;align-items:flex-end;padding:36px 0 30px;background:radial-gradient(120% 80% at 80% 10%,#27333f 0%,#171a1e 45%,#101010 100%)}
-.hero-img{position:absolute;inset:0;z-index:-3;width:100%;height:100%;object-fit:cover;opacity:.55;animation:drift 26s ease-in-out infinite alternate}
-.hero:after{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(180deg,rgba(16,16,16,.45) 0%,rgba(16,16,16,.25) 35%,rgba(16,16,16,.92) 85%,#101010 100%)}
-.sweep{position:absolute;inset:-20% -40%;z-index:-1;pointer-events:none;background:linear-gradient(100deg,transparent 40%,rgba(190,225,255,.16) 48%,rgba(255,255,255,.28) 50%,rgba(190,225,255,.16) 52%,transparent 60%);transform:translateX(-70%) skewX(-8deg);animation:sweep 7s cubic-bezier(.6,.1,.3,1) infinite}
-.glow{position:absolute;z-index:-1;width:60vmax;height:60vmax;right:-25vmax;top:-20vmax;border-radius:50%;background:radial-gradient(circle,rgba(79,143,214,.35),transparent 65%);animation:pulse 9s ease-in-out infinite alternate;pointer-events:none}
-@keyframes sweep{0%,12%{transform:translateX(-70%) skewX(-8deg)}60%,100%{transform:translateX(70%) skewX(-8deg)}}
-@keyframes drift{from{transform:scale(1.04) translate3d(0,0,0)}to{transform:scale(1.14) translate3d(-1.5%,-1%,0)}}
-@keyframes pulse{from{opacity:.55;transform:scale(.92)}to{opacity:1;transform:scale(1.05)}}
-.hero-in{width:100%}
-.hero-tag{display:inline-block;font-weight:600;font-size:13px;color:var(--mut);margin-bottom:16px;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:rgba(16,16,16,.5)}
-h1{font:500 clamp(34px,9.6vw,86px)/1.02 var(--disp);letter-spacing:-.035em;max-width:14ch;text-wrap:balance}
-.hero-sub{margin-top:18px;max-width:520px;color:#c9c7c3;font-size:clamp(15px,3.9vw,18px)}
-.hero-cta{display:flex;flex-direction:column;gap:10px;margin-top:26px}
-.badges{display:grid;grid-template-columns:1fr;gap:10px;margin-top:30px}
-.badge{display:flex;gap:12px;align-items:center;padding:14px 16px;border-radius:16px;background:rgba(26,27,28,.7);border:1px solid var(--line);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-.badge svg{flex:none;width:26px;height:26px;color:var(--acc)}
-.badge b{display:block;font-size:14.5px;line-height:1.25}
-.badge small{color:var(--mut);font-size:12.5px;line-height:1.3;display:block;margin-top:2px}
-
-/* sections */
-section{padding:56px 0}
-.sec-h{margin-bottom:26px}
-.sec-h h2{font:500 clamp(26px,6.6vw,44px)/1.08 var(--disp);letter-spacing:-.03em;max-width:18ch;text-wrap:balance}
-.sec-h p{color:var(--mut);margin-top:10px;max-width:520px}
-
-/* calculator */
-#calc{background:var(--bg2);border-block:1px solid var(--line);padding:48px 0 56px}
-.calc-grid{display:grid;gap:18px}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
-.lab{font-weight:700;font-size:14px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
-.lab span{color:var(--mut);font-weight:500;font-size:13px}
-.step{margin-bottom:22px}
-.step:last-child{margin-bottom:0}
-.tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -18px;padding:0 18px 2px;scroll-snap-type:x proximity}
-.tabs::-webkit-scrollbar{display:none}
-.tab{flex:none;scroll-snap-align:start;min-height:46px;padding:0 18px;border-radius:14px;border:1px solid var(--line);background:var(--card2);font-weight:600;font-size:14.5px;color:var(--mut);transition:.2s}
-.tab[aria-selected=true]{background:var(--txt);color:#101010;border-color:var(--txt)}
-.tariffs{display:grid;gap:10px}
-.tar{text-align:left;width:100%;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:var(--card2);display:grid;grid-template-columns:1fr auto;gap:2px 12px;transition:.2s;position:relative}
-.tar b{font-size:16px}
-.tar em{font-style:normal;font-weight:700;color:var(--acc);text-align:right;white-space:nowrap}
-.tar small{grid-column:1/-1;color:var(--mut);font-size:13px;line-height:1.4;margin-top:4px}
-.tar[aria-checked=true]{border-color:var(--acc);background:linear-gradient(180deg,rgba(143,203,255,.12),rgba(143,203,255,.03));box-shadow:0 0 0 1px var(--acc) inset}
-.hit{position:absolute;top:-9px;right:14px;background:var(--acc);color:#08121f;font-size:11.5px;font-weight:700;padding:2px 9px;border-radius:999px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--card2);font-weight:600;font-size:14px;transition:.2s}
-.chip[aria-pressed=true],.chip[aria-checked=true]{border-color:var(--acc);color:var(--acc);background:rgba(143,203,255,.1)}
-.chip:disabled{opacity:.35;cursor:not-allowed}
-.opts{display:grid;gap:8px}
-.opt{display:flex;align-items:center;gap:12px;min-height:52px;padding:10px 14px;border-radius:14px;border:1px solid var(--line);background:var(--card2);cursor:pointer;transition:.2s}
-.opt input{position:absolute;opacity:0;pointer-events:none}
-.box{flex:none;width:22px;height:22px;border-radius:7px;border:1.5px solid #5a5b5d;display:grid;place-items:center;transition:.2s}
-.box svg{width:14px;height:14px;opacity:0;transform:scale(.5);transition:.2s;color:#08121f}
-.opt input:checked~.box{background:var(--acc);border-color:var(--acc)}
-.opt input:checked~.box svg{opacity:1;transform:none}
-.opt:has(input:checked){border-color:rgba(143,203,255,.55)}
-.opt input:focus-visible~.box{outline:2px solid var(--acc);outline-offset:3px}
-.opt .t{flex:1;font-weight:600;font-size:14.5px;line-height:1.3}
-.opt .pr{font-weight:700;color:var(--mut);font-size:14px;white-space:nowrap}
-.range{width:100%;-webkit-appearance:none;appearance:none;height:8px;border-radius:8px;background:linear-gradient(90deg,var(--acc) var(--p,0%),#303134 var(--p,0%));outline-offset:6px}
-.range::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:#fff;border:6px solid var(--acc2);box-shadow:0 2px 10px rgba(0,0,0,.5)}
-.range::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#fff;border:6px solid var(--acc2)}
-.range-val{font:500 15px var(--disp);color:var(--txt)}
-
-/* summary / form */
-.sum{display:grid;gap:14px}
-.sum-total{padding:16px;border-radius:16px;background:linear-gradient(135deg,#222b34,#1b1f24);border:1px solid rgba(143,203,255,.25)}
-.sum-total small{color:var(--mut);font-size:13px}
-.sum-total .big{font:500 clamp(30px,8.5vw,42px)/1.1 var(--disp);letter-spacing:-.03em;margin-top:2px}
-.sum-total .dur{margin-top:6px;font-size:13px;color:var(--acc)}
-.lines{list-style:none;display:grid;gap:8px;font-size:14px}
-.lines li{display:flex;justify-content:space-between;gap:14px;border-bottom:1px dashed var(--line);padding-bottom:8px}
-.lines li span:first-child{color:var(--mut);flex:none}
-.lines li span:last-child{text-align:right;font-weight:600}
-.slots{display:grid;gap:10px}
-.dates{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -18px;padding:0 18px}
-.dates::-webkit-scrollbar{display:none}
-.dates .chip{flex:none;display:grid;line-height:1.2;padding:6px 14px;text-align:center}
-.dates .chip small{font-size:11.5px;color:var(--mut);font-weight:500}
-.times{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.field{display:grid;gap:6px}
-.field label{font-size:13px;color:var(--mut);font-weight:600}
-.inp{width:100%;min-height:52px;padding:0 16px;border-radius:14px;border:1px solid var(--line);background:var(--card2);font-size:16px;transition:border .2s}
-.inp:focus{outline:none;border-color:var(--acc)}
-.inp.err{border-color:#ff7a7a}
-.msg{font-size:13px;color:#ff9b9b;min-height:18px}
-.msg.ok{color:var(--ok)}
-.fine{font-size:12px;color:var(--mut);line-height:1.4}
-.btn[disabled]{opacity:.6;pointer-events:none}
-
-/* works */
-.works{display:grid;gap:14px}
-.work{border-radius:var(--r);overflow:hidden;background:var(--card);border:1px solid var(--line)}
-.work .ph{aspect-ratio:16/11;position:relative;background:linear-gradient(135deg,#2a3441,#14181d)}
-.work .ph img{width:100%;height:100%;object-fit:cover}
-.work .ph:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(16,16,16,.75))}
-.work .tag{position:absolute;left:12px;top:12px;z-index:2;font-size:12.5px;font-weight:700;padding:5px 11px;border-radius:999px;background:rgba(16,16,16,.7);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--line)}
-.work .in{padding:14px 16px 16px;display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
-.work h3{font-size:16px;line-height:1.3}
-.work p{color:var(--mut);font-size:13.5px;margin-top:3px}
-.work .pp{font-weight:700;color:var(--acc);white-space:nowrap;font-size:14px}
-
-/* reviews */
-.revs{display:grid;gap:14px}
-.rev{padding:18px;border-radius:var(--r);background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;gap:12px}
-.stars{color:var(--acc);letter-spacing:2px;font-size:15px}
-.rev p{font-size:15px;line-height:1.55}
-.who{display:flex;align-items:center;gap:12px;margin-top:auto}
-.ava{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#dff0ff,var(--acc2));color:#08121f;display:grid;place-items:center;font-weight:800}
-.who b{display:block;font-size:14.5px}
-.who small{color:var(--mut);font-size:12.5px}
-
-/* footer */
-footer{background:#0c0c0d;border-top:1px solid var(--line);padding:40px 0 30px}
-.fgrid{display:grid;gap:24px}
-.fgrid h4{font-size:13px;color:var(--mut);font-weight:600;margin-bottom:8px}
-.fgrid p,.fgrid a{font-size:15px;font-weight:600}
-.fgrid a.tel{font:500 22px var(--disp);letter-spacing:-.02em}
-.copy{margin-top:28px;padding-top:18px;border-top:1px solid var(--line);color:var(--mut);font-size:12.5px}
-
-/* sticky bar */
-.bar{position:fixed;left:0;right:0;bottom:0;z-index:40;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(16,16,16,.92);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--line);transition:transform .3s}
-.bar.hide{transform:translateY(110%)}
-.bar-in{max-width:1160px;margin:0 auto;display:flex;align-items:center;gap:14px}
-.bar-in div{flex:1;min-width:0}
-.bar-in small{display:block;color:var(--mut);font-size:12px;line-height:1.2}
-.bar-in b{font:500 19px var(--disp);letter-spacing:-.02em}
-.bar .btn{flex:none}
-
-/* modal */
-.ov{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:none;align-items:flex-end;justify-content:center;padding:0}
-.ov.open{display:flex}
-.modal{width:100%;max-width:460px;max-height:92svh;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:24px 24px 0 0;padding:22px 18px calc(22px + env(safe-area-inset-bottom));animation:up .3s cubic-bezier(.2,.8,.2,1)}
-@keyframes up{from{transform:translateY(30px);opacity:0}to{transform:none;opacity:1}}
-.modal h3{font:500 20px/1.2 var(--disp);letter-spacing:-.02em}
-.modal .lead{color:var(--mut);font-size:14px;margin:8px 0 16px}
-.phone{background:#0e1621;border:1px solid #223246;border-radius:20px;padding:12px;display:grid;gap:10px}
-.tg-head{display:flex;align-items:center;gap:10px;padding:2px 4px 8px;border-bottom:1px solid #1f2d3f}
-.tg-ava{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#59b8ff,#2a7fd4);display:grid;place-items:center;font-weight:800;color:#fff;font-size:14px}
-.tg-head b{font-size:14px;display:block;line-height:1.2}
-.tg-head small{color:#6d8bab;font-size:12px}
-.bub{background:#182533;border-radius:14px 14px 14px 4px;padding:12px 14px;font-size:14px;line-height:1.5;color:#e8eef5}
-.bub .h{font-weight:800;margin-bottom:6px}
-.bub .row{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #223246;padding:4px 0}
-.bub .row span:first-child{color:#7f9bb8;flex:none}
-.bub .row span:last-child{text-align:right;font-weight:600}
-.bub .tt{font-weight:800;font-size:16px;margin-top:8px;color:#8fcbff}
-.tg-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.tg-btns span{background:#1d3248;border-radius:10px;text-align:center;padding:10px 6px;font-size:13.5px;font-weight:700;color:#8fcbff}
-.tg-app{background:linear-gradient(135deg,#2a7fd4,#59b8ff);border-radius:10px;text-align:center;padding:11px;font-weight:800;font-size:14px;color:#fff}
-.demo-note{font-size:12.5px;color:var(--mut);margin:14px 0}
-.x{position:absolute;right:14px;top:12px}
-.modal-wrap{position:relative;width:100%;max-width:460px}
-.modal-wrap .x{z-index:3;width:38px;height:38px;border-radius:50%;background:var(--card2);border:1px solid var(--line);display:grid;place-items:center;font-size:18px}
-
-/* desktop */
-@media (min-width:760px){
-  body{padding-bottom:0}
-  .bar{display:none}
-  nav.menu{display:flex;margin-left:auto;margin-right:12px}
-  .burger,.drop{display:none!important}
-  .hcta{display:inline-flex}
-  .logo{flex:none}
-  .logo-name{max-width:260px;font-size:15px}
-  .hero-cta{flex-direction:row}
-  .badges{grid-template-columns:repeat(3,1fr)}
-  .works,.revs{grid-template-columns:repeat(3,1fr)}
-  .calc-grid{grid-template-columns:1.25fr .85fr;align-items:start}
-  .sticky{position:sticky;top:calc(var(--head) + 16px)}
-  .tariffs{grid-template-columns:repeat(3,1fr)}
-  .tab{padding:0 22px}
-  .fgrid{grid-template-columns:1.4fr 1fr 1fr}
-  .ov{align-items:center;padding:20px}
-  .modal{border-radius:24px}
-  section{padding:84px 0}
-  #calc{padding:72px 0 80px}
-  .panel{padding:26px}
-  .times{grid-template-columns:repeat(5,1fr)}
-  .tabs,.dates{margin:0;padding:0}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:5px}
+img{display:block;width:100%;object-fit:cover}
+svg{display:block;width:24px;height:24px;flex:0 0 24px}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-weight:600;letter-spacing:-.055em;overflow-wrap:anywhere}
+p{line-height:1.75}
+em{font-family:"Playfair Display",Georgia,serif;font-weight:500;letter-spacing:-.045em}
+section{scroll-margin-top:90px}
+::selection{background:var(--accent);color:var(--button)}
+.wrap{max-width:1800px;margin:auto;padding-inline:var(--pad)}
+.row{display:flex;align-items:center;gap:12px}
+.between{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.eyebrow{font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:700}
+.muted{color:var(--muted)}
+.accent{color:var(--accent)}
+.primary{
+ display:inline-flex;align-items:center;justify-content:space-between;
+ background:var(--accent);color:var(--button);font-size:14px;font-weight:800;
+ padding:10px 11px 10px 26px;border-radius:100px;gap:28px;min-height:62px;
+ transition:transform .4s var(--ease),filter .3s
 }
-@media (prefers-reduced-motion:reduce){
-  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+.primary:hover{transform:translateY(-4px);filter:brightness(1.08)}
+.primary:active{transform:scale(.97)}
+.primary:disabled{opacity:.5;cursor:wait}
+.primary span.arrow{background:var(--button);color:var(--accent);border-radius:50%;width:42px;height:42px;display:grid;place-items:center}
+.primary span.arrow svg{width:22px;height:22px}
+.circle{
+ width:50px;height:50px;flex:0 0 50px;border:1px solid currentColor;
+ border-radius:50%;display:grid;place-items:center;transition:.3s
+}
+.circle:hover{background:var(--accent);border-color:var(--accent);color:var(--button)}
+.textlink{font-size:14px;font-weight:700;border-bottom:1px solid;padding-bottom:5px}
+.textlink:hover{opacity:.65}
+header{
+ position:fixed;z-index:20;top:0;left:0;right:0;
+ padding:26px var(--pad);color:#fff;transition:.45s;
+ display:flex;align-items:center;justify-content:space-between;gap:20px
+}
+header.scrolled{
+ background:rgba(14,16,16,.87);backdrop-filter:blur(23px);
+ -webkit-backdrop-filter:blur(23px);padding-block:15px
+}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.brandmark{width:38px;height:38px;flex:0 0 38px;display:grid;place-items:center;border:1px solid currentColor;transform:rotate(45deg);border-radius:10px}
+.brandmark svg{transform:rotate(-45deg);width:24px;height:24px}
+.brandname{font-size:19px;letter-spacing:-.04em;font-weight:800;line-height:1.1;overflow-wrap:anywhere}
+.brandcity{font-size:10px;letter-spacing:.13em;opacity:.75;margin-top:5px;text-transform:uppercase}
+nav{display:flex;gap:clamp(18px,3vw,50px);align-items:center}
+nav a,nav button{font-size:13px;font-weight:600;transition:.3s}
+nav a:hover,nav button:hover{opacity:.6}
+.headphone{font-size:14px;font-weight:700;white-space:nowrap}
+.headcta{border:1px solid #ffffff70;padding:14px 22px;border-radius:100px;font-size:13px;font-weight:700;white-space:nowrap}
+.headcta:hover{background:white;color:#111}
+.menuBtn{display:none}
+.mobileMenu{
+ position:fixed;inset:0;z-index:30;background:var(--bg);
+ padding:30px var(--pad);transform:translateY(-105%);transition:.65s var(--ease);
+ display:flex;flex-direction:column;justify-content:center;gap:28px
+}
+.mobileMenu.open{transform:none}
+.mobileMenu>a,.mobileMenu>button:not(.closeMenu){font-size:clamp(26px,7vw,50px);text-align:left;font-weight:600;letter-spacing:-.04em}
+.closeMenu{position:absolute;top:24px;right:var(--pad)}
+.hero{
+ min-height:780px;min-height:max(760px,100svh);
+ background:#161716;color:white;position:relative;
+ display:flex;flex-direction:column;justify-content:center;
+ isolation:isolate;overflow:hidden;padding:150px var(--pad) 180px
+}
+.heroMedia,.heroShade{position:absolute;inset:0;z-index:-2;overflow:hidden}
+.heroMedia img{
+ position:absolute;inset:0;height:100%;width:100%;
+ opacity:0;transition:opacity 1.35s ease;object-position:50% 50%
+}
+.heroMedia img.show{opacity:1;animation:cinema 17s ease-in-out infinite alternate}
+@keyframes cinema{from{transform:scale(1.015)}to{transform:scale(1.115) translateX(-1.2%)}}
+.heroShade{
+ z-index:-1;
+ background:linear-gradient(90deg,rgba(7,9,10,.79),rgba(8,9,10,.37) 58%,rgba(0,0,0,.12)),
+ linear-gradient(0deg,rgba(0,0,0,.72),transparent 45%,rgba(0,0,0,.35))
+}
+.heroContent{max-width:1120px;position:relative;animation:arrival 1.1s var(--ease)}
+@keyframes arrival{from{opacity:0;transform:translateY(36px)}to{opacity:1;transform:none}}
+.heroTag{display:flex;align-items:center;gap:13px;margin-bottom:25px}
+.heroTag:before{content:"";width:38px;height:1px;background:var(--accent)}
+.hero h1{font-size:clamp(55px,7.7vw,136px);line-height:.99;max-width:1060px}
+.hero h1 em{display:block;color:var(--heroaccent,var(--accent));line-height:1.13}
+.heroDesc{font-size:clamp(15px,1.25vw,20px);max-width:510px;color:#eeeeee;margin:26px 0 34px}
+.heroActions{display:flex;align-items:center;gap:30px;flex-wrap:wrap}
+.heroBottom{position:absolute;left:var(--pad);right:var(--pad);bottom:38px;display:flex;align-items:flex-end;justify-content:space-between;gap:25px}
+.scrollHint{display:flex;align-items:center;gap:15px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#ddd}
+.scrollLine{height:45px;width:1px;background:#ffffff40;position:relative;overflow:hidden}
+.scrollLine:before{content:"";position:absolute;background:white;inset:0;animation:scrolling 2.2s infinite}
+@keyframes scrolling{from{transform:translateY(-100%)}to{transform:translateY(100%)}}
+.sliderControls{display:flex;align-items:center;gap:19px}
+.slideNumber{font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
+.progress{height:2px;background:#ffffff45;width:95px;overflow:hidden}
+.progress i{height:100%;display:block;background:white;width:0}
+.progress i.run{animation:progress 7s linear forwards}
+@keyframes progress{to{width:100%}}
+.slideCaption{font-size:13px;font-weight:600;max-width:190px}
+.preview{
+ position:absolute;right:var(--pad);bottom:145px;width:clamp(175px,17vw,290px);
+ text-align:left;display:block;transition:transform .5s var(--ease)
+}
+.preview:hover{transform:translateY(-7px)}
+.previewPhoto{height:155px;overflow:hidden;border-radius:5px;position:relative}
+.previewPhoto img{height:100%;transition:transform .7s}
+.preview:hover img{transform:scale(1.09)}
+.preview .between{margin-top:12px;font-size:12px;font-weight:600}
+.preview .circle{position:absolute;bottom:12px;right:12px;width:40px;height:40px;background:#1117;border-color:#fff8}
+body[data-layout="editorial"] .heroContent{max-width:950px}
+body[data-layout="editorial"] .hero h1{font-family:"Playfair Display",Georgia,serif;font-weight:500}
+body[data-layout="editorial"] .hero h1 em{font-family:Manrope,sans-serif;font-style:normal;font-weight:500;letter-spacing:-.065em}
+body[data-layout="bold"] .hero h1{font-weight:800;letter-spacing:-.075em}
+body[data-layout="center"] .heroContent{text-align:center;margin:auto}
+body[data-layout="center"] .heroDesc{margin-inline:auto}
+body[data-layout="center"] .heroActions,body[data-layout="center"] .heroTag{justify-content:center}
+body[data-layout="center"] .preview{display:none}
+body[data-layout="center"] .heroShade{background:linear-gradient(#0008,#0006,#000a)}
+.section{padding-block:clamp(75px,10vw,165px)}
+.sectionHead{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:40px;align-items:end;margin-bottom:48px}
+.sectionHead h2,.bigTitle{font-size:clamp(43px,6.1vw,104px);line-height:1.04}
+.sectionHead .eyebrow{margin-bottom:22px}
+.sectionHead p{font-size:16px;max-width:400px;color:var(--muted)}
+.services{display:flex;gap:12px;height:clamp(420px,42vw,660px)}
+.service{
+ position:relative;flex:1;min-width:0;overflow:hidden;
+ border-radius:5px;isolation:isolate;cursor:pointer;color:white;
+ transition:flex .75s var(--ease);background:#292b29
+}
+.service.active{flex:1.55}
+.service>img{position:absolute;inset:0;height:100%;z-index:-2;transition:transform 1.1s var(--ease)}
+.service:hover>img{transform:scale(1.07)}
+.service:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#070909e8,transparent 72%,#0004)}
+.serviceTop{position:absolute;top:25px;left:25px;right:25px}
+.serviceTop span{font-size:12px;font-weight:700}
+.serviceBody{position:absolute;bottom:0;left:0;right:0;padding:clamp(19px,2.2vw,38px)}
+.serviceBody h3{font-size:clamp(24px,2.45vw,42px);line-height:1.08;margin-bottom:15px}
+.serviceBody p{font-size:14px;color:#ddd;max-width:370px}
+.serviceMore{display:grid;grid-template-rows:0fr;transition:grid-template-rows .55s var(--ease)}
+.serviceMore>div{overflow:hidden}
+.service.active .serviceMore,.service:focus-within .serviceMore{grid-template-rows:1fr}
+.servicePrice{font-size:17px;font-weight:700;margin-top:23px}
+.serviceBody button{font-size:13px;font-weight:700;color:white}
+.serviceBody button svg{width:22px;height:22px}
+.service.active .serviceTop .circle{background:var(--accent);color:var(--button);border-color:transparent}
+.galleryHint{display:none}
+.editorialBlock{background:var(--surface);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));min-height:640px}
+.editorialPhoto{overflow:hidden;position:relative;min-height:550px}
+.editorialPhoto img{position:absolute;inset:0;height:100%;transition:transform 1.6s var(--ease)}
+.editorialPhoto:hover img{transform:scale(1.06)}
+.editorialText{padding:clamp(35px,6.2vw,110px);align-self:center}
+.editorialText h2{font-size:clamp(40px,4.5vw,78px);line-height:1.08;margin-block:25px}
+.editorialText>p{font-size:16px;color:var(--muted);max-width:510px}
+.features{margin:30px 0 40px}
+.feature{display:flex;align-items:center;gap:18px;border-top:1px solid var(--line);padding-block:19px;font-size:15px;font-weight:600}
+.feature:last-child{border-bottom:1px solid var(--line)}
+.feature svg{color:var(--accent)}
+.quoteSection{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:8vw;align-items:start}
+.quoteSection h2{font-size:clamp(40px,5vw,85px);line-height:1.04}
+.quote{min-height:245px}
+.quoteMark{font-family:Georgia,serif;font-size:98px;height:75px;line-height:1;color:var(--accent)}
+.quoteText{font-size:clamp(23px,2.3vw,38px);line-height:1.45;letter-spacing:-.035em;font-weight:500}
+.quoteAuthor{font-size:15px;font-weight:700;margin:28px 0 6px}
+.quoteService{font-size:13px;color:var(--muted)}
+.quoteControls{border-top:1px solid var(--line);padding-top:24px;margin-top:35px}
+.quoteControls .circle{border-color:var(--line)}
+.demoNotice{font-size:11px;color:var(--muted);margin-top:18px;max-width:290px}
+.faq{border-top:1px solid var(--line);padding-top:80px}
+.faqGrid{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:8vw}
+.faq h2{font-size:clamp(38px,4.5vw,75px);line-height:1.1}
+details{border-bottom:1px solid var(--line)}
+summary{display:flex;align-items:center;justify-content:space-between;gap:18px;cursor:pointer;font-size:clamp(17px,1.5vw,23px);font-weight:600;padding:25px 0;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";font-size:30px;font-weight:400;transition:.3s}
+details[open] summary:after{transform:rotate(45deg)}
+details p{color:var(--muted);padding-bottom:25px;max-width:670px;font-size:15px}
+.final{min-height:560px;position:relative;isolation:isolate;display:flex;align-items:center;justify-content:center;text-align:center;padding:90px var(--pad);color:white;overflow:hidden;background:#202221}
+.final img{position:absolute;inset:0;height:100%;z-index:-2;transition:transform 1.5s}
+.final:hover img{transform:scale(1.055)}
+.final:before{content:"";position:absolute;inset:0;background:#080a0b99;z-index:-1}
+.final h2{font-size:clamp(45px,7.4vw,125px);line-height:1.04;max-width:1100px;margin:20px auto 36px}
+.final em{color:var(--heroaccent,var(--accent))}
+footer{padding-block:52px 30px}
+.footerTop{display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap}
+.footerBottom{border-top:1px solid var(--line);padding-top:25px;margin-top:45px;font-size:12px;color:var(--muted);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.dock{display:none}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .85s var(--ease),transform .85s var(--ease)}
+.reveal.visible{opacity:1;transform:none}
+
+dialog{
+ width:min(1120px,94vw);max-width:none;height:min(730px,92dvh);max-height:none;
+ padding:0;border:0;border-radius:16px;background:var(--bg);color:var(--ink);
+ overflow:hidden;box-shadow:0 35px 150px #0008
+}
+dialog::backdrop{background:#050606b8;backdrop-filter:blur(12px)}
+dialog[open]{animation:openDialog .45s var(--ease)}
+@keyframes openDialog{from{opacity:0;transform:translateY(35px) scale(.98)}to{opacity:1;transform:none}}
+.calcGrid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);height:100%}
+.calcPhoto{position:relative;overflow:hidden;isolation:isolate;padding:40px;color:white;display:flex;flex-direction:column;justify-content:space-between;background:#202322}
+.calcPhoto>img{position:absolute;inset:0;height:100%;z-index:-2}
+.calcPhoto:before{content:"";position:absolute;inset:0;background:linear-gradient(#0007,#0002,#000d);z-index:-1}
+.calcPhoto h3{font-size:40px;line-height:1.1;margin:12px 0}
+.calcPhoto p{font-size:13px;color:#ddd}
+.calcMain{display:flex;flex-direction:column;min-width:0;overflow:auto;padding:clamp(24px,3.5vw,58px)}
+.calcClose{width:44px;height:44px;flex-basis:44px;border-color:var(--line)}
+.stepBar{display:flex;gap:6px;margin:25px 0 32px}
+.stepBar i{height:3px;flex:1;background:var(--line);border-radius:10px;transition:.35s}
+.stepBar i.done{background:var(--accent)}
+.calcMain h2{font-size:clamp(28px,3vw,45px);line-height:1.12;margin-bottom:12px}
+.calcSub{font-size:14px;color:var(--muted);margin-bottom:24px}
+.calcOptions{display:grid;gap:10px}
+.option{display:flex;align-items:center;gap:16px;border:1px solid var(--line);border-radius:12px;padding:16px;text-align:left;transition:.25s;width:100%}
+.option:hover,.option.selected{border-color:var(--accent)}
+.option.selected{background:color-mix(in srgb,var(--accent) 8%,transparent)}
+.option strong{font-size:15px;display:block}
+.option small{color:var(--muted);font-size:12px;display:block;margin-top:5px}
+.option .radio{width:21px;height:21px;flex:0 0 21px;border-radius:50%;border:1px solid var(--muted)}
+.option.selected .radio{background:var(--accent);border:5px solid var(--bg);outline:1px solid var(--accent)}
+.option img{height:48px;width:60px;border-radius:6px;flex:0 0 60px}
+.calcBottom{padding-top:24px;margin-top:auto}
+.estimate{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px;gap:14px}
+.estimate strong{font-size:26px;letter-spacing:-.06em}
+.estimate small{font-size:12px;color:var(--muted)}
+.calcButtons{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.calcButtons .primary{margin-left:auto}
+.back{font-size:14px;font-weight:600}
+.field{display:block;margin-bottom:15px}
+.field span{display:block;font-size:13px;font-weight:600;margin-bottom:8px}
+.field input{width:100%;min-width:0;background:var(--surface);color:var(--ink);border:1px solid var(--line);padding:17px;border-radius:9px;outline:none;font-size:16px}
+.field input:focus{border-color:var(--accent)}
+.consent{display:flex;align-items:flex-start;gap:10px;font-size:12px;color:var(--muted);line-height:1.6}
+.consent input{width:18px;height:18px;flex:0 0 18px;accent-color:var(--accent)}
+.error{color:#e86c60;font-size:13px;margin-top:14px}
+.success{margin:auto;text-align:center;animation:arrival .6s var(--ease)}
+.successIcon{display:grid;place-items:center;border-radius:50%;width:90px;height:90px;background:var(--accent);color:var(--button);margin:0 auto 28px}
+.successIcon svg{width:28px;height:28px}
+.success p{color:var(--muted);margin:18px auto 30px;max-width:340px}
+
+@media(min-width:1100px){
+ .heroContent{padding-right:170px}
+ body[data-layout="center"] .heroContent{padding-right:0}
+}
+@media(max-width:1100px){
+ nav,.preview{display:none}
+ .menuBtn{display:grid;width:46px;height:46px;place-items:center}
+ header{gap:12px}
+ header .headActions{margin-left:auto}
+ .hero h1{font-size:clamp(58px,9.8vw,105px)}
+ .service.active{flex:1.3}
+}
+@media(max-width:800px){
+ .hero{min-height:max(700px,100svh);padding-block:135px 135px}
+ header{padding-block:22px}
+ header.scrolled{padding-block:12px}
+ .headphone,.headcta{display:none}
+ .brandname{font-size:17px}
+ .brandmark{width:32px;height:32px;flex-basis:32px}
+ .hero h1{font-size:clamp(45px,10.5vw,84px);line-height:1.03}
+ .heroDesc{margin-block:21px 27px;max-width:420px}
+ .heroShade{background:linear-gradient(0deg,#050809d9,#07090970 65%,#05070988)}
+ .heroActions{gap:20px}
+ .heroTag{margin-bottom:22px}
+ .heroBottom{bottom:30px}
+ .scrollHint,.slideCaption{display:none}
+ .sliderControls{width:100%;gap:12px}
+ .progress{flex:1;width:auto;max-width:140px;margin-right:auto}
+ .circle{width:44px;height:44px;flex-basis:44px}
+ .sectionHead,.quoteSection,.faqGrid{grid-template-columns:minmax(0,1fr);gap:25px}
+ .sectionHead{margin-bottom:30px}
+ .sectionHead p{font-size:14px}
+ .services{overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:calc(-1 * var(--pad));padding-inline:var(--pad);height:480px;gap:12px}
+ .services::-webkit-scrollbar{display:none}
+ .service,.service.active{flex:0 0 min(82vw,410px);scroll-snap-align:center}
+ .serviceMore{grid-template-rows:1fr}
+ .serviceBody{padding:25px}
+ .serviceBody h3{font-size:30px}
+ .galleryHint{display:flex;justify-content:space-between;margin-top:20px;color:var(--muted);font-size:12px}
+ .editorialBlock{grid-template-columns:minmax(0,1fr)}
+ .editorialPhoto{min-height:390px}
+ .editorialText{padding:55px var(--pad)}
+ .quote{min-height:0}
+ .quoteMark{height:60px}
+ .faq{padding-top:58px}
+ .final{min-height:500px}
+ .footerTop{align-items:flex-start;flex-direction:column}
+ footer{padding-bottom:110px}
+ .dock{
+  display:flex;position:fixed;bottom:0;left:0;right:0;z-index:16;
+  padding:10px var(--pad) max(12px,env(safe-area-inset-bottom));
+  background:var(--bg);border-top:1px solid var(--line);gap:10px;
+  transform:translateY(120%);transition:transform .5s var(--ease)
+ }
+ .dock.on{transform:none}
+ .dock .primary{flex:1;min-height:54px;padding:7px 9px 7px 21px}
+ .dock .circle{width:54px;height:54px;flex-basis:54px;border-color:var(--line)}
+ dialog{width:100%;height:100dvh;border-radius:0}
+ .calcGrid{grid-template-columns:minmax(0,1fr)}
+ .calcPhoto{display:none}
+ .calcMain{padding:22px var(--pad) max(25px,env(safe-area-inset-bottom))}
+ .stepBar{margin:18px 0 26px}
+ .calcBottom{padding-top:22px}
+ .calcMain h2{font-size:33px}
+ .calcButtons .primary{min-height:56px;gap:14px;padding-left:20px}
+ .option{padding:15px}
+ .option img{width:50px;flex-basis:50px}
+}
+@media(max-width:420px){
+ .hero{min-height:max(660px,100svh)}
+ .hero h1{font-size:clamp(38px,10.2vw,48px)}
+ .heroDesc{font-size:15px}
+ .heroTag{font-size:10px;letter-spacing:.12em}
+ .heroActions .primary{width:100%}
+ .heroActions .textlink{font-size:13px}
+ .sectionHead h2,.bigTitle{font-size:40px}
+ .stepBar{margin-bottom:20px}
+ .calcMain h2{font-size:29px}
+ .estimate strong{font-size:23px}
+ .option{gap:11px;padding:13px}
+ .option strong{font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+ .reveal{opacity:1;transform:none}
 }
 </style>
 </head>
+
 <body>
 
-<header>
-  <div class="wrap hbar">
-    <a href="#top" class="logo" aria-label="На главную">
-      <span class="logo-mark" id="logoMark">D</span>
-      <span class="logo-name" id="logoName">Детейлинг-центр</span>
-    </a>
-    <span class="rate" aria-label="Рейтинг 4.9">★ 4.9</span>
-    <nav class="menu" aria-label="Основное меню">
-      <a href="#calc">Калькулятор</a>
-      <a href="#works">Работы</a>
-      <a href="#reviews">Отзывы</a>
-      <a href="#contacts">Контакты</a>
-    </nav>
-    <a href="#calc" class="btn btn-acc btn-sm hcta">Рассчитать</a>
-    <button class="burger" id="burger" aria-label="Открыть меню" aria-expanded="false"><span></span></button>
-  </div>
-  <div class="drop" id="drop">
-    <a href="#calc">Калькулятор</a>
-    <a href="#works">Работы</a>
-    <a href="#reviews">Отзывы</a>
-    <a href="#contacts">Контакты</a>
-  </div>
+<header id="header">
+ <a class="brand" href="#top" id="brand"></a>
+ <nav>
+  <a href="#services">Услуги</a>
+  <a href="#about">О нас</a>
+  <a href="#reviews">Отзывы</a>
+  <a href="#faq">Вопросы</a>
+ </nav>
+ <div class="row headActions">
+  <a class="headphone phone"></a>
+  <button class="headcta" data-calc>Получить расчёт</button>
+ </div>
+ <button class="menuBtn" id="menuBtn" aria-label="Открыть меню"></button>
 </header>
 
-<main id="top">
-<!-- HERO -->
-<div class="hero">
-  <img class="hero-img" id="heroImg" alt="" src="https://images.unsplash.com/photo-1601362840469-51e4d8d58785?auto=format&fit=crop&w=1600&q=70" onerror="this.style.display='none'">
-  <div class="glow"></div>
-  <div class="sweep"></div>
-  <div class="wrap hero-in">
-    <span class="hero-tag" id="heroTag">Детейлинг-центр</span>
-    <h1 id="heroH1">Детейлинг, после которого кузов блестит как в салоне</h1>
-    <p class="hero-sub" id="heroSub">Мойка, керамика, полировка и химчистка. Цена считается онлайн и фиксируется до начала работ.</p>
-    <div class="hero-cta">
-      <a href="#calc" class="btn btn-acc">Рассчитать стоимость</a>
-      <a href="#" class="btn btn-ghost" id="heroCall">Позвонить</a>
-    </div>
-    <div class="badges">
-      <div class="badge">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3 8.5-7 10-4-1.5-7-5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
-        <div><b>Гарантия до 5 лет</b><small>письменно, на керамику и плёнки</small></div>
-      </div>
-      <div class="badge">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="3"/><circle cx="12" cy="12" r="2.5"/></svg>
-        <div><b>Цена без сюрпризов</b><small>итог фиксируем до работ</small></div>
-      </div>
-      <div class="badge">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="3"/><circle cx="12" cy="13.5" r="3.5"/><path d="M8 7l1.5-3h5L16 7"/></svg>
-        <div><b>Фотоотчёт по этапам</b><small>видите, что делают с авто</small></div>
-      </div>
-    </div>
-  </div>
+<div class="mobileMenu" id="mobileMenu" inert>
+ <button class="closeMenu circle" id="closeMenu" aria-label="Закрыть меню"></button>
+ <a href="#services">Услуги</a>
+ <a href="#about">О компании</a>
+ <a href="#reviews">Отзывы</a>
+ <a href="#faq">Вопросы</a>
+ <button data-calc>Рассчитать стоимость</button>
 </div>
 
-<!-- CALCULATOR -->
-<section id="calc">
-  <div class="wrap">
-    <div class="sec-h">
-      <h2>Соберите услугу и узнайте цену за минуту</h2>
-      <p>Выберите, что нужно авто. Итог пересчитывается сразу.</p>
-    </div>
-
-    <div class="calc-grid">
-      <div class="panel" id="controls">
-        <div class="step">
-          <div class="lab">Что делаем</div>
-          <div class="tabs" role="tablist" id="tabs" aria-label="Категории услуг"></div>
-        </div>
-        <div class="step">
-          <div class="lab">Тариф <span id="tarHint"></span></div>
-          <div class="tariffs" role="radiogroup" id="tariffs" aria-label="Тариф"></div>
-        </div>
-        <div class="step">
-          <div class="lab">Класс автомобиля</div>
-          <div class="chips" role="radiogroup" id="cars" aria-label="Класс автомобиля"></div>
-        </div>
-        <div class="step">
-          <div class="lab">Дополнительно</div>
-          <div class="opts" id="opts"></div>
-        </div>
-        <div class="step">
-          <div class="lab"><span id="rangeLabel" style="color:var(--txt);font-weight:700;font-size:14px"></span><b class="range-val" id="rangeVal"></b></div>
-          <input class="range" id="range" type="range" aria-labelledby="rangeLabel">
-        </div>
-      </div>
-
-      <div class="panel sum sticky" id="lead-form">
-        <div class="sum-total">
-          <small>Ориентировочная стоимость</small>
-          <div class="big" id="total">0 ₽</div>
-          <div class="dur" id="dur"></div>
-        </div>
-        <ul class="lines" id="lines"></ul>
-
-        <div class="slots">
-          <div class="lab" style="margin:0">Когда удобно приехать</div>
-          <div class="dates" id="dates" role="radiogroup" aria-label="Дата визита"></div>
-          <div class="times" id="times" role="radiogroup" aria-label="Время визита"></div>
-        </div>
-
-        <div class="field">
-          <label for="fName">Имя</label>
-          <input class="inp" id="fName" type="text" autocomplete="name" placeholder="Как к вам обращаться" maxlength="60">
-        </div>
-        <div class="field">
-          <label for="fPhone">Телефон</label>
-          <input class="inp" id="fPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__">
-        </div>
-        <div class="msg" id="formMsg" role="status" aria-live="polite"></div>
-        <button class="btn btn-acc" id="send" type="button">Записаться на детейлинг</button>
-        <p class="fine">Перезвоним в течение 10 минут и подтвердим время. Нажимая кнопку, вы соглашаетесь на обработку данных.</p>
-      </div>
-    </div>
+<main>
+<section class="hero" id="top">
+ <div class="heroMedia" id="heroMedia"></div>
+ <div class="heroShade"></div>
+ <div class="heroContent">
+  <div class="heroTag eyebrow" id="heroTag"></div>
+  <h1 id="heroTitle"></h1>
+  <p class="heroDesc" id="heroDesc"></p>
+  <div class="heroActions">
+   <button class="primary" id="heroCta" data-calc></button>
+   <a class="textlink" href="#services">Смотреть услуги</a>
   </div>
+ </div>
+ <button class="preview" id="preview" aria-label="Следующая фотография"></button>
+ <div class="heroBottom">
+  <a href="#services" class="scrollHint"><i class="scrollLine"></i>Исследовать</a>
+  <div class="sliderControls">
+   <span class="slideCaption" id="slideCaption"></span>
+   <span class="slideNumber" id="slideNumber">01</span>
+   <div class="progress"><i id="progress"></i></div>
+   <span class="slideNumber">03</span>
+   <button class="circle" id="prevSlide" aria-label="Предыдущая фотография"></button>
+   <button class="circle" id="nextSlide" aria-label="Следующая фотография"></button>
+   <button id="pauseSlide" aria-label="Остановить смену фотографий"></button>
+  </div>
+ </div>
 </section>
 
-<!-- WORKS -->
-<section id="works">
-  <div class="wrap">
-    <div class="sec-h">
-      <h2>Примеры наших работ</h2>
-      <p>Реальные задачи, понятные сроки и цена.</p>
-    </div>
-    <div class="works">
-      <article class="work">
-        <div class="ph"><span class="tag">Керамика</span><img loading="lazy" alt="Автомобиль с керамическим покрытием" src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=900&q=70" onerror="this.style.display='none'"></div>
-        <div class="in"><div><h3>Спорткупе, керамика в 2 слоя</h3><p>Глубокий глянец, 2 дня работы</p></div><span class="pp">от 38 000 ₽</span></div>
-      </article>
-      <article class="work">
-        <div class="ph"><span class="tag">Полировка</span><img loading="lazy" alt="Полированный кузов седана" src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=900&q=70" onerror="this.style.display='none'"></div>
-        <div class="in"><div><h3>Седан, убрали голограммы и риски</h3><p>Двухэтапная полировка кузова</p></div><span class="pp">от 18 000 ₽</span></div>
-      </article>
-      <article class="work">
-        <div class="ph"><span class="tag">Салон</span><img loading="lazy" alt="Чистый салон автомобиля" src="https://images.unsplash.com/photo-1544636331-e26879cd4d9b?auto=format&fit=crop&w=900&q=70" onerror="this.style.display='none'"></div>
-        <div class="in"><div><h3>Кроссовер, химчистка салона</h3><p>Кожа, потолок и пластик за 1 день</p></div><span class="pp">от 9 500 ₽</span></div>
-      </article>
-    </div>
+<section class="wrap section" id="services">
+ <div class="sectionHead reveal">
+  <div>
+   <div class="eyebrow muted">01 / Направления</div>
+   <h2 id="serviceTitle"></h2>
   </div>
+  <p id="serviceIntro"></p>
+ </div>
+ <div class="services reveal" id="serviceCards"></div>
+ <div class="galleryHint">
+  <span>Листайте, чтобы увидеть все услуги</span>
+  <span>01 — 03</span>
+ </div>
 </section>
 
-<!-- REVIEWS -->
-<section id="reviews" style="padding-top:0">
-  <div class="wrap">
-    <div class="sec-h">
-      <h2>Что говорят клиенты</h2>
-    </div>
-    <div class="revs">
-      <div class="rev">
-        <div class="stars" aria-label="5 из 5">★★★★★</div>
-        <p>Делали керамику на новую машину. Через полгода вода всё так же скатывается, а мойка занимает 15 минут. Фотоотчёт присылали на каждом этапе.</p>
-        <div class="who"><div class="ava">А</div><div><b>Андрей К.</b><small>Керамика</small></div></div>
-      </div>
-      <div class="rev">
-        <div class="stars" aria-label="5 из 5">★★★★★</div>
-        <p>Цену назвали точно и она не поменялась. Убрали царапины, о которых я уже забыл. Машину вернули в срок и вымытой.</p>
-        <div class="who"><div class="ava">М</div><div><b>Мария С.</b><small>Полировка</small></div></div>
-      </div>
-      <div class="rev">
-        <div class="stars" aria-label="5 из 5">★★★★★</div>
-        <p>Химчистка салона после поездки с собакой. Запаха нет, кожа мягкая. Записался через калькулятор за пару минут, перезвонили сразу.</p>
-        <div class="who"><div class="ava">Д</div><div><b>Дмитрий Л.</b><small>Химчистка</small></div></div>
-      </div>
-    </div>
+<section class="editorialBlock" id="about">
+ <div class="editorialPhoto" id="aboutPhoto"></div>
+ <div class="editorialText reveal">
+  <div class="eyebrow muted">02 / Наш подход</div>
+  <h2 id="aboutTitle"></h2>
+  <p id="aboutText"></p>
+  <div class="features" id="features"></div>
+  <button class="primary" id="aboutCta" data-calc></button>
+ </div>
+</section>
+
+<section class="wrap section" id="reviews">
+ <div class="quoteSection reveal">
+  <div>
+   <div class="eyebrow muted" style="margin-bottom:22px">03 / Впечатления</div>
+   <h2>Слово<br><em>клиентам</em></h2>
+   <p class="demoNotice" id="demoNotice">Демонстрационные отзывы для примера оформления. Не являются подтверждёнными отзывами компании.</p>
   </div>
+  <div>
+   <div class="quote" id="quote" aria-live="polite"></div>
+   <div class="between quoteControls">
+    <span class="eyebrow" id="reviewNumber"></span>
+    <div class="row">
+     <button class="circle" id="prevReview" aria-label="Предыдущий отзыв"></button>
+     <button class="circle" id="nextReview" aria-label="Следующий отзыв"></button>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="wrap section faq" id="faq">
+ <div class="faqGrid reveal">
+  <h2>Хороший<br><em>вопрос.</em></h2>
+  <div id="faqList"></div>
+ </div>
+</section>
+
+<section class="final" id="contact">
+ <div class="reveal">
+  <div class="eyebrow" id="finalTag"></div>
+  <h2 id="finalTitle"></h2>
+  <button class="primary" id="finalCta" data-calc></button>
+ </div>
 </section>
 </main>
 
-<footer id="contacts">
-  <div class="wrap">
-    <div class="fgrid">
-      <div>
-        <div class="logo" style="margin-bottom:12px"><span class="logo-mark" id="fMark">D</span><span class="logo-name" id="fName2" style="max-width:none">Детейлинг-центр</span></div>
-        <p style="color:var(--mut);font-weight:500;font-size:14px;max-width:320px" id="fAbout">Премиальный уход за автомобилем.</p>
-      </div>
-      <div>
-        <h4>Связаться</h4>
-        <a class="tel" id="fTel" href="#">+7 (900) 000-00-00</a>
-        <p style="margin-top:8px" id="fCity">Ваш город</p>
-      </div>
-      <div>
-        <h4>Часы работы</h4>
-        <p>Ежедневно, 09:00–21:00</p>
-        <p style="color:var(--mut);font-weight:500;font-size:14px;margin-top:4px">Запись онлайн круглосуточно</p>
-      </div>
-    </div>
-    <div class="copy" id="copy">© 2026</div>
-  </div>
+<footer class="wrap">
+ <div class="footerTop">
+  <a class="brand" href="#top" id="footerBrand"></a>
+  <a class="phone" style="font-size:24px;font-weight:700"></a>
+  <button class="textlink" data-calc>Оставить заявку</button>
+ </div>
+ <div class="footerBottom">
+  <span id="copyright"></span>
+  <span>Цены ориентировочные. Не является публичной офертой.</span>
+  <a href="#top">Наверх ↑</a>
+ </div>
 </footer>
 
-<div class="bar" id="bar">
-  <div class="bar-in">
-    <div><small>Итого</small><b id="barTotal">0 ₽</b></div>
-    <a href="#lead-form" class="btn btn-acc btn-sm" id="barBtn" style="min-height:46px">Записаться</a>
-  </div>
+<div class="dock" id="dock">
+ <button class="primary" id="dockCta" data-calc></button>
+ <a class="circle phone" id="dockPhone" aria-label="Позвонить"></a>
 </div>
 
-<!-- DEMO MODAL -->
-<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="mTitle">
-  <div class="modal-wrap">
-    <button class="x" id="mClose" aria-label="Закрыть">✕</button>
-    <div class="modal">
-      <h3 id="mTitle">Так заявка прилетит владельцу</h3>
-      <p class="lead">Мгновенное уведомление в Telegram Mini App: все детали заказа и кнопка связи с клиентом.</p>
-      <div class="phone">
-        <div class="tg-head"><div class="tg-ava" id="tgAva">D</div><div><b id="tgBot">Новая заявка</b><small>бот · только что</small></div></div>
-        <div class="bub" id="bub"></div>
-        <div class="tg-btns"><span>Принять</span><span>Позвонить</span></div>
-        <div class="tg-app">Открыть в Mini App</div>
-      </div>
-      <p class="demo-note">Это демо-режим. На боевом сайте с подключённым владельцем заявка уходит реально.</p>
-      <button class="btn btn-acc" style="width:100%" id="mOk">Понятно</button>
-    </div>
-  </div>
-</div>
+<dialog id="calculator" aria-label="Расчёт стоимости">
+ <div class="calcGrid">
+  <aside class="calcPhoto" id="calcPhoto">
+   <div class="eyebrow" id="calcBrand"></div>
+   <div>
+    <div class="eyebrow">Ваш выбор</div>
+    <h3 id="selectedService"></h3>
+    <p id="selectedDetail"></p>
+   </div>
+  </aside>
+  <div class="calcMain" id="calcMain"></div>
+ </div>
+</dialog>
+
+<noscript>Для работы сайта необходимо включить JavaScript.</noscript>
 
 <script>
 (function(){
-'use strict';
+"use strict";
 
-/* ---------- 1. URL / path data ---------- */
-function clean(s){return String(s||'').replace(/[|\/—]+/g,' ').replace(/\s+/g,' ').trim();}
-function fromPath(){
-  var out={n:'',c:''};
-  try{
-    var p=decodeURIComponent(location.pathname||'');
-    var skip=/^(index|demoversion|my-conveyor|docs|public|site|sites)$/i;
-    var segs=p.split(/[|\/—]+/).map(function(s){
-      s=s.replace(/\.html?$/i,'');
-      if(s.indexOf(' ')<0)s=s.replace(/[_\-]+/g,' ');
-      return clean(s);
-    }).filter(function(s){return s&&!skip.test(s)});
-    if(segs[0])out.n=segs[0];
-    if(segs[1])out.c=segs[1];
-  }catch(e){}
-  return out;
-}
-var q=new URLSearchParams(location.search);
-var pp=fromPath();
-var D={
-  name:clean(q.get('n'))||pp.n||'Детейлинг-центр',
-  city:clean(q.get('c'))||pp.c||'Ваш город',
-  phone:clean(q.get('p'))||'+7 (900) 000-00-00',
-  niche:clean(q.get('t'))||'Детейлинг-центр',
-  bid:clean(q.get('bid'))
+const ORIGINAL="<!DOCTYPE html>\n"+document.documentElement.outerHTML;
+const API="https://my-conveyor.onrender.com/api/lead";
+const el=id=>document.getElementById(id);
+const all=s=>Array.from(document.querySelectorAll(s));
+const money=n=>new Intl.NumberFormat("ru-RU").format(Math.round(n))+" ₽";
+const pad=n=>String(n).padStart(2,"0");
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+}[c]));
+
+const ICONS={
+ right:"M4 12h16m-7-7 7 7-7 7",
+ left:"M20 12H4m7 7-7-7 7-7",
+ arrow:"M5 19 19 5M6 5h13v13",
+ close:"M5 5l14 14M19 5 5 19",
+ menu:"M3 7h18M3 17h18",
+ check:"M4 12l5 5L20 6",
+ phone:"M6 3h4l2 5-3 3c1 2 3 4 5 5l3-3 4 2v4c0 2-2 3-4 2C10 19 5 14 3 7 2 5 4 3 6 3Z",
+ pause:"M8 5v14M16 5v14",
+ play:"M7 4l12 8-12 8Z",
+ car:"M3 14l2-6h14l2 6v4H3v-4Zm2 0h3m8 0h3M6 18v2m12-2v2",
+ heat:"M3 18h18M5 14c6-4-5-5 1-11m6 11c6-4-5-5 1-11m5 11c6-4-5-5 1-11",
+ clean:"M12 2l2.6 7.4L22 12l-7.4 2.6L12 22l-2.6-7.4L2 12l7.4-2.6L12 2Z",
+ scissors:"M9 7a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm0 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0ZM8 9l13 11M8 15 21 4",
+ paw:"M7 14c-4 5 0 8 5 6 5 2 9-1 5-6l-5-4-5 4ZM4 7v2m5-6v3m6-3v3m5 1v2",
+ camera:"M3 7h4l2-3h6l2 3h4v13H3ZM16 13a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z",
+ room:"M3 21V7l9-4 9 4v14M3 7l9 5 9-5M12 12v9M3 21h18",
+ tool:"M14 6a5 5 0 0 0-6 6l-6 6 4 4 6-6a5 5 0 0 0 6-6l-4 2-2-2 2-4Z",
+ ceiling:"M2 8l10-5 10 5-10 5L2 8Zm0 5 10 5 10-5M2 18l10 4 10-4"
 };
-var phoneHref='tel:'+D.phone.replace(/[^\d+]/g,'');
-var cityIn=D.city==='Ваш город'?'вашем городе':D.city;
 
-function $(id){return document.getElementById(id)}
-function money(n){return Math.round(n).toLocaleString('ru-RU').replace(/\u00a0/g,' ')+' ₽'}
+function icon(k){
+ return '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+ICONS[k]+'"/></svg>';
+}
+function cta(t){
+ return esc(t)+'<span class="arrow">'+icon("arrow")+'</span>';
+}
 
-document.title=D.name+' — '+D.niche+(D.city!=='Ваш город'?' в '+D.city:'');
-(function(){
-  var m=document.querySelector('meta[name=description]');
-  if(m)m.content=D.name+': премиальный детейлинг'+(D.city!=='Ваш город'?' в '+D.city:'')+'. Рассчитайте стоимость онлайн и запишитесь за минуту.';
-})();
-var letter=(D.name.match(/[A-Za-zА-Яа-яЁё0-9]/)||['D'])[0].toUpperCase();
-$('logoMark').textContent=letter;$('fMark').textContent=letter;$('tgAva').textContent=letter;
-$('logoName').textContent=D.name;$('fName2').textContent=D.name;
-$('heroTag').textContent=D.niche+(D.city!=='Ваш город'?', '+D.city:'');
-$('heroH1').textContent=D.city!=='Ваш город'?'Премиальный детейлинг в '+D.city:'Премиальный детейлинг для вашего автомобиля';
-$('heroSub').textContent=D.name+': мойка, керамика, полировка и химчистка. Цена считается онлайн и фиксируется до начала работ.';
-$('heroCall').textContent='Позвонить '+D.phone;$('heroCall').href=phoneHref;
-$('fTel').textContent=D.phone;$('fTel').href=phoneHref;
-$('fCity').textContent=D.city;
-$('fAbout').textContent=D.name+': уход за автомобилем без компромиссов'+(D.city!=='Ваш город'?' в '+D.city:'')+'.';
-$('copy').textContent='© '+new Date().getFullYear()+' '+D.name+'. Все права защищены.';
-$('tgBot').textContent='Новая заявка: '+D.name;
-try{
-  var ld={'@context':'https://schema.org','@type':'AutoRepair',name:D.name,telephone:D.phone,address:{'@type':'PostalAddress',addressLocality:D.city},openingHours:'Mo-Su 09:00-21:00',aggregateRating:{'@type':'AggregateRating',ratingValue:'4.9',reviewCount:'120'}};
-  var s=document.createElement('script');s.type='application/ld+json';s.text=JSON.stringify(ld);document.head.appendChild(s);
-}catch(e){}
+const NICHES={
 
-/* ---------- 2. Calculator data ---------- */
-var CATS=[
-  {id:'wash',name:'Мойка и уход',
-   tariffs:[{n:'Экспресс',d:'Бесконтактная мойка, сушка, чернение резины',p:3500,h:1.5},{n:'Премиум',d:'Плюс деконтаминация кузова, воск, пылесос салона',p:7500,h:3,hit:1},{n:'Люкс',d:'Плюс глубокая очистка и защита пластика и кожи',p:13000,h:5}],
-   opts:[{n:'Мойка двигателя',p:2500,h:.7},{n:'Озонация салона',p:1800,h:.5},{n:'Антидождь на стёкла',p:1500,h:.4},{n:'Защита дисков',p:2200,h:.6}],
-   rng:{l:'Доп. зоны обработки',u:'зон',min:0,max:6,step:1,def:0,p:400,h:.15}},
-  {id:'ceramic',name:'Керамика и защита',
-   tariffs:[{n:'Лёгкая защита',d:'Подготовка и кварцевое покрытие на 12 месяцев',p:16000,h:8},{n:'Керамика',d:'Полировка, обезжиривание, керамика на 3 года',p:38000,h:16,hit:1},{n:'Керамика Про',d:'Два слоя, стёкла, диски и пластик, гарантия 5 лет',p:62000,h:24}],
-   opts:[{n:'Защита салона (кожа, пластик)',p:7000,h:2},{n:'Керамика на стёкла',p:3500,h:1},{n:'Керамика на диски',p:6000,h:2},{n:'Антигравийная плёнка на капот',p:14000,h:4}],
-   rng:{l:'Дополнительные слои покрытия',u:'сл.',min:0,max:3,step:1,def:0,p:4500,h:2}},
-  {id:'polish',name:'Полировка',
-   tariffs:[{n:'Освежающая',d:'Одноэтапная полировка, убираем лёгкие потёртости',p:9000,h:6},{n:'Корректирующая',d:'Двухэтапная, убираем голограммы и неглубокие риски',p:18000,h:12,hit:1},{n:'Зеркало',d:'Многоэтапная полировка и финишная защита воском',p:30000,h:20}],
-   opts:[{n:'Полировка фар',p:2500,h:1},{n:'Удаление вмятин без покраски',p:4000,h:1.5},{n:'Локальный ремонт сколов',p:3000,h:1},{n:'Защитный воск на 6 месяцев',p:2000,h:.5}],
-   rng:{l:'Элементов под локальную полировку',u:'шт.',min:0,max:10,step:1,def:0,p:700,h:.4}},
-  {id:'interior',name:'Химчистка салона',
-   tariffs:[{n:'Базовая',d:'Пылесос, чистка пластика, сидений и ковриков',p:6500,h:4},{n:'Глубокая',d:'Экстракторная чистка, потолок, дверные карты',p:11000,h:7,hit:1},{n:'Полная',d:'Разбор салона, кожа с кондиционером, озонация',p:19000,h:12}],
-   opts:[{n:'Чистка потолка',p:2500,h:1},{n:'Удаление запахов',p:2000,h:1},{n:'Кондиционер кожи',p:3500,h:1},{n:'Чистка багажника',p:1800,h:.6}],
-   rng:{l:'Дополнительные зоны (багажник, ниши)',u:'зон',min:0,max:4,step:1,def:0,p:1500,h:.6}}
+detailing:{
+ brand:"Forma Detail",category:"Студия детейлинга",icon:"car",layout:"bold",
+ colors:["#101211","#1a1d1b","#f4f6f2","#a0a6a0","#d1fa58","#111510"],
+ title:["Безупречность","в каждой линии."],
+ desc:"Полировка, защита кузова и глубокий уход за салоном. Верните автомобилю тот самый вид, ради которого вы его выбрали.",
+ action:"Рассчитать стоимость",
+ photos:["1492144534655-ae79c964c9d7","1503376780353-7e6692767b70","1542362567-b07e54358753","1489824904134-891ab64532f1","1503736334956-4c8f8e92946d"],
+ serviceHead:["Искусство","ухода."],
+ intro:"От локального восстановления до комплексного преображения автомобиля. Выберите, что важно именно вам.",
+ services:[
+ ["Полировка кузова",12000,"Коррекция мелких дефектов и восстановление глубины цвета."],
+ ["Керамическая защита",25000,"Защитное покрытие для блеска и более простого ухода."],
+ ["Химчистка салона",8000,"Глубокая очистка кресел, пластика, ковров и деликатных поверхностей."]
+ ],
+ about:["Красота —","в деталях."],
+ text:"Для каждой поверхности нужен свой подход. Начинаем с осмотра автомобиля и подбираем технологию под состояние покрытия и ваши задачи.",
+ features:["Подбор состава под покрытие","Согласование объёма до начала работ","Рекомендации по дальнейшему уходу"],
+ question:"Какой у вас автомобиль?",
+ options:[["Седан / хэтчбек",1],["Кроссовер",1.2],["Большой внедорожник",1.4]],
+ extra:"Какой результат нужен?",
+ extras:[["Базовый уход",1],["Расширенная обработка",1.3],["Максимальный комплекс",1.65]],
+ reviews:[
+ ["Алексей","После полировки цвет стал заметно глубже. Особенно приятно было увидеть машину при дневном свете."],
+ ["Михаил","Обсудили разные варианты защиты и выбрали подходящий без лишних процедур."],
+ ["Ирина","В салоне исчезли пятна, которые я уже не надеялась вывести. Очень приятное впечатление."]
+ ],
+ faq:["Сколько времени займёт детейлинг?","Продолжительность зависит от состояния автомобиля и выбранного комплекса. Точное время можно согласовать после осмотра."],
+ final:["Ваш автомобиль.","Ещё лучше."]
+},
+
+sauna:{
+ brand:"Парная",category:"Банный комплекс",icon:"heat",layout:"editorial",
+ colors:["#191510","#292219","#f2e9da","#b6a891","#dfb67c","#21170e"],
+ title:["Время","выдохнуть."],
+ desc:"Тёплый пар, аромат дерева и пространство для настоящего отдыха. Соберите близких и оставьте городскую суету за дверью.",
+ action:"Подобрать отдых",
+ photos:["p261146","1540555700478-4be289fbecef","1600334129128-685c5582fd35","p3757942","1519823551278-64ac92734fb1"],
+ serviceHead:["Выберите свой","ритуал."],
+ intro:"От спокойного вечера вдвоём до большой встречи с друзьями. Подберите формат и продолжительность отдыха.",
+ services:[
+ ["Русская парная",1800,"Мягкий пар и традиционная атмосфера банного отдыха."],
+ ["Финская сауна",2200,"Сухое тепло и спокойный отдых в уютной обстановке."],
+ ["Приватный SPA",3500,"Отдельное пространство для отдыха с близкими."]
+ ],
+ unit:" / час",
+ about:["Тепло, которое","остаётся."],
+ text:"Банный отдых — это возможность замедлиться. Выберите подходящую температуру, длительность и формат встречи, чтобы провести время в своём ритме.",
+ features:["Индивидуальный формат отдыха","Подбор времени посещения","Возможность обсудить дополнительные услуги"],
+ question:"На сколько часов?",
+ options:[["2 часа",2],["3 часа",3],["4 часа",4],["6 часов",6]],
+ extra:"Когда планируете отдых?",
+ extras:[["Будний день",1],["Будний вечер",1.15],["Выходной день",1.3]],
+ reviews:[
+ ["Екатерина","Именно такой вечер нам и был нужен. Спокойно, уютно, никуда не хочется спешить."],
+ ["Андрей","Собрались небольшой компанией. Особенно понравилась атмосфера и возможность отдохнуть без суеты."],
+ ["Ольга","Получился чудесный отдых вдвоём. После парной действительно чувствуешь себя обновлённой."]
+ ],
+ faq:["Что взять с собой?","Уточните при бронировании, входят ли в стоимость полотенца, тапочки и банные принадлежности."],
+ final:["Пора сделать","паузу."]
+},
+
+auto:{
+ brand:"Motor Lab",category:"Автомобильный сервис",icon:"tool",layout:"bold",
+ colors:["#101216","#1c2026","#f5f5f6","#a0a6af","#ff5c43","#180e0b"],
+ title:["В движении.","Без сомнений."],
+ desc:"Диагностика, техническое обслуживание и ремонт автомобиля. Сначала разбираемся в причине — затем предлагаем решение.",
+ action:"Рассчитать ремонт",
+ photos:["1486006920555-c77dcf18193c","p3807319","p3807517","1493238792000-8113da705763","p3806249"],
+ serviceHead:["Техника","в порядке."],
+ intro:"Выберите нужное направление. Предварительный расчёт поможет сориентироваться в стоимости работ.",
+ services:[
+ ["Диагностика",1500,"Проверка систем автомобиля и поиск причины неисправности."],
+ ["Техническое обслуживание",4500,"Плановые работы и проверка основных агрегатов."],
+ ["Ремонт подвески",3500,"Проверка ходовой части и устранение обнаруженных неисправностей."]
+ ],
+ about:["Понятный","автосервис."],
+ text:"Важно не просто заменить деталь, а понять причину неисправности. Обсудим симптомы и предложим подходящий порядок диагностики и ремонта.",
+ features:["Обсуждение причин неисправности","Предварительная оценка работ","Отдельное согласование запчастей"],
+ question:"Класс автомобиля",
+ options:[["Легковой",1],["Кроссовер",1.2],["Внедорожник",1.4]],
+ extra:"Что необходимо?",
+ extras:[["Плановые работы",1],["Расширенная проверка",1.3],["Комплексное обслуживание",1.7]],
+ reviews:[
+ ["Сергей","Подробно объяснили причину стука и показали, что именно нужно менять."],
+ ["Антон","Понравилось, что можно заранее обсудить необходимые работы и ориентироваться по бюджету."],
+ ["Елена","После обслуживания машина едет гораздо приятнее. Всё объяснили человеческим языком."]
+ ],
+ faq:["Входит ли стоимость запчастей?","Расчёт показывает ориентировочную стоимость работ. Запчасти и расходные материалы согласовываются отдельно."],
+ final:["Снова","за рулём."]
+},
+
+cleaning:{
+ brand:"Pure Home",category:"Профессиональный клининг",icon:"clean",layout:"center",
+ colors:["#f5f8f7","#e7efee","#142d31","#566d70","#176c72","#ffffff"],
+ heroaccent:"#b9f5ed",
+ title:["Чистый дом.","Свободное время."],
+ desc:"Возьмём на себя уборку квартиры или дома, чтобы у вас осталось больше времени для действительно важных вещей.",
+ action:"Узнать стоимость",
+ photos:["1600210492486-724fe5c67fb0","1600607687939-ce8a6c25118c","1600607687920-4e2a09cf159d","p4107120","1600566753086-00f18fb6b3ea"],
+ serviceHead:["Легче","дышать."],
+ intro:"Поддерживающая уборка, глубокая очистка или подготовка квартиры после ремонта — подберите свой формат.",
+ services:[
+ ["Поддерживающая уборка",90,"Порядок на кухне, в комнатах и санузле."],
+ ["Генеральная уборка",160,"Детальная очистка поверхностей и труднодоступных мест."],
+ ["После ремонта",220,"Удаление строительной пыли и следов отделочных работ."]
+ ],
+ unit:" / м²",
+ about:["Чистота","без хлопот."],
+ text:"Понимаем, как важно доверять тем, кто приходит в ваш дом. До начала уборки можно согласовать список задач, особенности поверхностей и пожелания.",
+ features:["Расчёт с учётом площади","Выбор удобного времени","Дополнительные задачи по запросу"],
+ question:"Площадь помещения",
+ options:[["До 35 м²",35],["Около 50 м²",50],["Около 75 м²",75],["Около 100 м²",100]],
+ extra:"Дополнительные задачи",
+ extras:[["Только уборка",1],["С мытьём окон",1.25],["Окна и бытовая техника",1.45]],
+ reviews:[
+ ["Анна","Особенно понравилось состояние кухни после уборки. Приятно возвращаться в такой дом."],
+ ["Мария","Освободился целый выходной, а квартира выглядит так, будто мы только что переехали."],
+ ["Игорь","После ремонта везде была мелкая пыль. Теперь действительно можно спокойно жить."]
+ ],
+ faq:["Нужно ли быть дома во время уборки?","Подходящий порядок доступа в квартиру и передачи результата можно согласовать заранее."],
+ final:["Оставьте время","для себя."]
+},
+
+barber:{
+ brand:"The Cut",category:"Мужская парикмахерская",icon:"scissors",layout:"bold",
+ colors:["#151412","#24221f","#f2eee8","#aaa298","#d5ad77","#19130b"],
+ title:["Характер.","В каждой детали."],
+ desc:"Мужские стрижки, оформление бороды и персональный уход. Найдите свой образ и мастера, которому можно доверять.",
+ action:"Выбрать услугу",
+ photos:["1585747860715-2ba37e788b70","1503951914875-452162b0f3f1","1621605815971-fbc98d665033","1593702288056-7927b442d0fa","p1813272"],
+ serviceHead:["Ваш стиль.","Ваши правила."],
+ intro:"От аккуратной классики до нового силуэта. Обсудите образ с мастером и выберите удобное время.",
+ services:[
+ ["Мужская стрижка",1800,"Подбор формы, работа с длиной и укладка."],
+ ["Оформление бороды",1200,"Моделирование формы и аккуратные контуры."],
+ ["Стрижка и борода",2700,"Комплексная работа над образом."]
+ ],
+ about:["Не просто","стрижка."],
+ text:"Хорошая стрижка работает не только в кресле мастера. Важно учитывать направление роста волос, форму лица и то, сколько времени вы готовы тратить на укладку.",
+ features:["Подбор формы под ваш образ","Обсуждение длины и деталей","Советы по домашней укладке"],
+ question:"Выберите уровень мастера",
+ options:[["Барбер",1],["Старший барбер",1.2],["Топ-мастер",1.45]],
+ extra:"Дополнительный уход",
+ extras:[["Без дополнений",1],["Уход за кожей",1.2],["Расширенный уход",1.4]],
+ reviews:[
+ ["Денис","Мастер понял, что я хочу, без долгих объяснений. Через несколько недель форма всё ещё отличная."],
+ ["Роман","Получился аккуратный контур бороды, именно такой, как я хотел."],
+ ["Кирилл","Подобрали новый образ и объяснили, как быстро укладывать волосы по утрам."]
+ ],
+ faq:["Можно ли показать фотографию стрижки?","Да, референс поможет обсудить желаемую форму и понять, как адаптировать её под ваши волосы."],
+ final:["Время","обновиться."]
+},
+
+grooming:{
+ brand:"Milo",category:"Груминг-салон",icon:"paw",layout:"editorial",
+ colors:["#f8f4ed","#eee6db","#312e29","#736b60","#a34f39","#ffffff"],
+ heroaccent:"#ffd5ba",
+ title:["Забота","с любовью."],
+ desc:"Бережный уход за вашим питомцем. Подберём процедуры с учётом породы, состояния шерсти и характера.",
+ action:"Подобрать уход",
+ photos:["1587300003388-59208cc962cb","1543466835-00a7907e9de1","1552053831-71594a27632d","p6816856","1537151608828-ea2b11777ee8"],
+ serviceHead:["Для самых","любимых."],
+ intro:"Выберите процедуру для питомца. Стоимость зависит от размера, особенностей шерсти и объёма работы.",
+ services:[
+ ["Гигиенический уход",1500,"Мытьё, сушка и основные гигиенические процедуры."],
+ ["Комплексный груминг",2500,"Полный уход за шерстью и моделирование стрижки."],
+ ["Экспресс-линька",2000,"Вычёсывание подшёрстка и уход за шерстью."]
+ ],
+ about:["С вниманием","к каждому."],
+ text:"Каждый питомец воспринимает знакомство с салоном по-своему. Расскажите о привычках и особенностях любимца, чтобы подобрать подходящий формат ухода.",
+ features:["Учитываем особенности породы","Подбор процедур под тип шерсти","Рекомендации владельцу"],
+ question:"Размер питомца",
+ options:[["Маленький, до 5 кг",1],["Средний, 5–15 кг",1.35],["Крупный, 15–30 кг",1.8],["Более 30 кг",2.3]],
+ extra:"Состояние шерсти",
+ extras:[["Регулярный уход",1],["Есть небольшие колтуны",1.2],["Требуется особый уход",1.5]],
+ reviews:[
+ ["Виктория","Мой пёс обычно переживает при знакомстве с новыми людьми. Было приятно видеть его спокойным."],
+ ["Оксана","Стрижка очень аккуратная, а шерсть после процедуры стала невероятно мягкой."],
+ ["Алина","После вычёсывания дома стало гораздо меньше шерсти. Отличный результат."]
+ ],
+ faq:["Сколько времени занимает груминг?","Продолжительность зависит от породы, размера, состояния шерсти и поведения питомца."],
+ final:["Пусть хвостик","виляет."]
+},
+
+studio:{
+ brand:"Studio One",category:"Фотостудия",icon:"camera",layout:"editorial",
+ colors:["#f4f2ef","#e8e4de","#201f1e","#696661","#292624","#ffffff"],
+ heroaccent:"#f3d7bf",
+ title:["Свет.","Камера. Вы."],
+ desc:"Пространство для портретов, fashion-съёмок и визуальных историй. Создайте кадры, в которых хочется остаться.",
+ action:"Подобрать съёмку",
+ photos:["1524758631624-e2822e304c36","1529139574466-a303027c1d8b","1483985988355-763728e1935b","1516035069371-29a1b244cc32","1519741497674-611481863552"],
+ serviceHead:["В центре","кадра."],
+ intro:"Аренда пространства или съёмка под ключ. Выберите формат, который лучше всего передаёт вашу идею.",
+ services:[
+ ["Аренда зала",2000,"Пространство для самостоятельной съёмки."],
+ ["Портретная съёмка",5500,"Индивидуальная работа с фотографом."],
+ ["Контент для бренда",9000,"Визуальные материалы для бизнеса и социальных сетей."]
+ ],
+ unit:" / час",
+ about:["У каждого кадра","свой свет."],
+ text:"Хорошая съёмка начинается с идеи. Обсудим настроение, референсы и нужный результат, чтобы подобрать пространство и формат работы.",
+ features:["Выбор формата съёмки","Обсуждение световой схемы","Подбор дополнительных услуг"],
+ question:"Продолжительность съёмки",
+ options:[["1 час",1],["2 часа",2],["3 часа",3],["4 часа",4]],
+ extra:"Что ещё потребуется?",
+ extras:[["Без дополнительных услуг",1],["Помощь с образом",1.3],["Визажист и стилист",1.65]],
+ reviews:[
+ ["Дарья","Пространство вдохновляет. Получилось снять несколько совершенно разных по настроению историй."],
+ ["Полина","Наконец-то у меня есть портреты, на которых я узнаю себя."],
+ ["Артём","Подобрали концепцию для нашего бренда. Кадры хорошо смотрятся вместе."]
+ ],
+ faq:["Можно ли прийти со своим фотографом?","При аренде зала можно заранее согласовать состав команды, оборудование и требования к съёмке."],
+ final:["Создадим","вашу историю."]
+},
+
+loft:{
+ brand:"Place Loft",category:"Пространство для событий",icon:"room",layout:"center",
+ colors:["#171514","#292522","#f4ede6","#b1a59b","#dea684","#21160f"],
+ title:["Ваш вечер.","Ваше пространство."],
+ desc:"Атмосферный лофт для дней рождения, встреч, вечеринок и особенных событий. Расскажите, каким вы видите свой праздник.",
+ action:"Рассчитать аренду",
+ photos:["1519167758481-83f550bb49b3","1511795409834-ef04bbd61622","1513151233558-d860c5398176","1519225421980-715cb0215aed","1505236858219-8359eb29e329"],
+ serviceHead:["События","со вкусом."],
+ intro:"Камерный ужин, большой праздник или встреча команды. Начните с подходящего формата.",
+ services:[
+ ["Камерная встреча",2500,"Пространство для близких друзей и небольших компаний."],
+ ["День рождения",4000,"Формат для яркого праздника и общения."],
+ ["Корпоратив",5500,"Место для команды, презентации или вечеринки."]
+ ],
+ unit:" / час",
+ about:["Больше, чем","четыре стены."],
+ text:"У каждого события свои детали: свет, музыка, рассадка и настроение. Обсудим вашу идею и подберём подходящий вариант аренды.",
+ features:["Обсуждение формата события","Выбор продолжительности аренды","Дополнительное оформление по запросу"],
+ question:"На сколько часов?",
+ options:[["3 часа",3],["5 часов",5],["8 часов",8],["12 часов",12]],
+ extra:"Желаемая дата",
+ extras:[["Будний день",1],["Пятница",1.25],["Суббота или воскресенье",1.4]],
+ reviews:[
+ ["Ксения","Вечер получился именно таким, каким мы представляли. Очень атмосферное место."],
+ ["Никита","Было удобно собрать друзей в одном пространстве и самостоятельно продумать сценарий."],
+ ["София","Понравилось, как можно преобразить зал под конкретную идею мероприятия."]
+ ],
+ faq:["Можно ли привезти свою еду?","Условия по еде, напиткам, кейтерингу и дополнительному обслуживанию уточняются до бронирования."],
+ final:["Повод","встретиться."]
+},
+
+repair:{
+ brand:"Forma Interior",category:"Ремонт и отделка",icon:"room",layout:"editorial",
+ colors:["#f3f0ea","#e7e2d9","#232925","#676e67","#35594b","#ffffff"],
+ heroaccent:"#e3d4b8",
+ title:["Дом, в котором","хочется жить."],
+ desc:"Ремонт квартир и домов — от первых замеров до финальных деталей. Рассчитайте предварительный бюджет вашего проекта.",
+ action:"Рассчитать ремонт",
+ photos:["1600210492486-724fe5c67fb0","1600607687939-ce8a6c25118c","1600566753190-17f0baa2a6c3","1600607687920-4e2a09cf159d","1600047509807-ba8f99d2cdde"],
+ serviceHead:["Пространство","для жизни."],
+ intro:"Сравните варианты отделки и получите ориентир по бюджету с учётом площади вашего помещения.",
+ services:[
+ ["Косметический ремонт",5500,"Обновление отделки, стен, полов и потолков."],
+ ["Капитальный ремонт",11000,"Комплексная подготовка и отделка помещения."],
+ ["Ремонт под ключ",18000,"Полный цикл работ по согласованному проекту."]
+ ],
+ unit:" / м²",
+ about:["Важен каждый","сантиметр."],
+ text:"Начинаем с ваших привычек, планировки и требований к интерьеру. Затем определяем состав работ и обсуждаем последовательность реализации.",
+ features:["Предварительный расчёт бюджета","Обсуждение материалов и технологий","Согласование этапов ремонта"],
+ question:"Площадь объекта",
+ options:[["35 м²",35],["50 м²",50],["75 м²",75],["100 м²",100]],
+ extra:"Состояние объекта",
+ extras:[["Новостройка",1],["Вторичное жильё",1.15],["Нужен серьёзный демонтаж",1.35]],
+ reviews:[
+ ["Александр","Особенно важно было заранее понимать этапы ремонта. Стало гораздо проще планировать переезд."],
+ ["Юлия","Очень хотелось сохранить ощущение пространства. Интерьер получился спокойным и светлым."],
+ ["Максим","Удобно, когда вопросы по разным видам работ можно обсуждать в одном месте."]
+ ],
+ faq:["Входят ли материалы в расчёт?","Предварительная оценка относится к работам. Материалы, оборудование и индивидуальные решения рассчитываются отдельно."],
+ final:["Начните","с первого метра."]
+},
+
+ceilings:{
+ brand:"Air Ceiling",category:"Натяжные потолки",icon:"ceiling",layout:"center",
+ colors:["#f4f6f8","#e6ebf0","#192b3c","#607184","#265a88","#ffffff"],
+ heroaccent:"#c4e1ff",
+ title:["Больше света.","Больше воздуха."],
+ desc:"Натяжные потолки и современное освещение для вашего интерьера. Подберите решение и получите предварительную стоимость.",
+ action:"Рассчитать потолок",
+ photos:["1600210492493-0946911123ea","1600607687939-ce8a6c25118c","1600566753086-00f18fb6b3ea","1600607687920-4e2a09cf159d","1600210492486-724fe5c67fb0"],
+ serviceHead:["Новый взгляд","на потолок."],
+ intro:"От лаконичной матовой поверхности до сложной архитектуры света. Выберите основу вашего проекта.",
+ services:[
+ ["Матовые потолки",650,"Ровная поверхность с мягким рассеиванием света."],
+ ["Теневой профиль",1100,"Аккуратный контур и эффект парящей плоскости."],
+ ["Световые линии",1800,"Современное освещение, интегрированное в потолок."]
+ ],
+ unit:" / м²",
+ about:["Свет меняет","пространство."],
+ text:"Потолок и освещение работают вместе. Учитываем назначение комнаты, расположение мебели и желаемое настроение интерьера.",
+ features:["Подбор фактуры и профиля","Обсуждение сценариев освещения","Расчёт с учётом особенностей помещения"],
+ question:"Площадь потолков",
+ options:[["Комната — 15 м²",15],["Гостиная — 25 м²",25],["Квартира — 50 м²",50],["Большой объект — 80 м²",80]],
+ extra:"Какое освещение?",
+ extras:[["Без дополнительного света",1],["Точечные светильники",1.3],["Контурная подсветка",1.6]],
+ reviews:[
+ ["Светлана","Светлый потолок заметно изменил комнату. Вечером особенно красиво выглядит подсветка."],
+ ["Владимир","Выбрали теневое примыкание к стенам. Получилось аккуратно и современно."],
+ ["Анна","После изменения освещения помещение воспринимается совершенно иначе."]
+ ],
+ faq:["Что влияет на точную цену?","Площадь, периметр, количество углов, тип профиля, обходы труб и элементы освещения."],
+ final:["Посмотрите","выше."]
+}
+
+};
+
+const ROUTES={
+ "voronezh-parnas":{
+  n:"sauna",c:"Воронеж",t:"Парнас",p:"",bid:""
+ }
+};
+
+const params=new URLSearchParams(location.search);
+const path=location.pathname.split("/").filter(Boolean);
+const slug=path.length?path[path.length-1].replace(/\.html/i,""):"";
+const route=Object.prototype.hasOwnProperty.call(ROUTES,slug)?ROUTES[slug]:{};
+const get=k=>String(params.get(k)||route[k]||"").trim().slice(0,160);
+const requested=get("n").toLowerCase();
+const key=Object.prototype.hasOwnProperty.call(NICHES,requested)?requested:"detailing";
+const D=NICHES[key];
+const city=get("c");
+const bid=get("bid");
+const phoneRaw=get("p");
+const titleRaw=get("t");
+const company=(titleRaw&&!/^(https?:|@)/i.test(titleRaw)?titleRaw:D.brand).slice(0,65);
+const digits=phoneRaw.replace(/\D/g,"");
+const validPhone=digits.length>=10&&digits.length<=15;
+const dial=digits.length===11&&digits[0]==="8"?"7"+digits.slice(1):digits;
+const reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function photo(id,w){
+ if(!id)return "";
+ if(id[0]==="p"){
+  const n=id.slice(1);
+  return "https://images.pexels.com/photos/"+n+"/pexels-photo-"+n+".jpeg?auto=compress&cs=tinysrgb&w="+w;
+ }
+ if(id.indexOf("https://")===0)return id;
+ return "https://images.unsplash.com/photo-"+id+"?auto=format&fit=crop&w="+w+"&q=84";
+}
+
+function image(index,w,alt,lazy){
+ return '<img src="'+esc(photo(D.photos[index],w))+'" data-photo="'+index+'" alt="'+esc(alt)+'" decoding="async" '+(lazy?'loading="lazy"':'loading="eager"')+'>';
+}
+
+document.addEventListener("error",function(e){
+ const img=e.target;
+ if(!(img instanceof HTMLImageElement)||img.dataset.photo===undefined)return;
+ const tries=Number(img.dataset.tries||0);
+ if(tries>=D.photos.length-1){
+  img.style.visibility="hidden";
+  return;
+ }
+ img.dataset.tries=String(tries+1);
+ const next=(Number(img.dataset.photo)+tries+1)%D.photos.length;
+ img.src=photo(D.photos[next],1200);
+},true);
+
+function headline(arr){
+ return esc(arr[0])+" <em>"+esc(arr[1])+"</em>";
+}
+
+["bg","surface","ink","muted","accent","button"].forEach(function(k,i){
+ document.documentElement.style.setProperty("--"+k,D.colors[i]);
+});
+document.documentElement.style.setProperty("--heroaccent",D.heroaccent||D.colors[4]);
+document.body.dataset.layout=D.layout;
+document.querySelector('meta[name="theme-color"]').content=D.colors[0];
+document.querySelector('meta[name="description"]').content=D.desc;
+document.title=company+" — "+D.category+(city?" | "+city:"");
+
+const logo='<span class="brandmark">'+icon(D.icon)+'</span><div><div class="brandname">'+esc(company)+'</div><div class="brandcity">'+esc(city||D.category)+'</div></div>';
+el("brand").innerHTML=logo;
+el("footerBrand").innerHTML=logo;
+
+all(".phone").forEach(function(a){
+ if(!validPhone){
+  a.style.display="none";
+  return;
+ }
+ a.href="tel:+"+dial;
+ if(a.id==="dockPhone")a.innerHTML=icon("phone");
+ else a.textContent=dial.length===11&&dial[0]==="7"?"+7 ("+dial.slice(1,4)+") "+dial.slice(4,7)+"-"+dial.slice(7,9)+"-"+dial.slice(9):"+"+dial;
+});
+
+el("menuBtn").innerHTML=icon("menu");
+el("closeMenu").innerHTML=icon("close");
+el("heroTag").textContent=D.category+(city?" / "+city:"");
+el("heroTitle").innerHTML=headline(D.title);
+el("heroDesc").textContent=D.desc;
+el("heroCta").innerHTML=cta(D.action);
+el("dockCta").innerHTML=cta(D.action);
+el("aboutCta").innerHTML=cta("Подобрать услугу");
+el("finalCta").innerHTML=cta(D.action);
+el("serviceTitle").innerHTML=headline(D.serviceHead);
+el("serviceIntro").textContent=D.intro;
+el("aboutTitle").innerHTML=headline(D.about);
+el("aboutText").textContent=D.text;
+el("aboutPhoto").innerHTML=image(3,1500,D.category,true);
+el("features").innerHTML=D.features.map(t=>'<div class="feature">'+icon("check")+esc(t)+'</div>').join("");
+el("finalTag").textContent=company+(city?" / "+city:"");
+el("finalTitle").innerHTML=headline(D.final);
+el("contact").insertAdjacentHTML("afterbegin",image(4,1800,D.category,true));
+el("copyright").textContent="© "+new Date().getFullYear()+" "+company;
+
+const heroWidth=window.innerWidth<800?1050:2100;
+el("heroMedia").innerHTML=[0,1,2].map((n,i)=>
+ '<img data-photo="'+n+'" src="'+esc(photo(D.photos[n],heroWidth))+'" alt="" class="'+(i===0?"show":"")+'" fetchpriority="'+(i===0?"high":"low")+'" decoding="async">'
+).join("");
+
+let slide=0;
+let timer=0;
+let paused=reduce;
+const heroImages=all("#heroMedia img");
+el("prevSlide").innerHTML=icon("left");
+el("nextSlide").innerHTML=icon("right");
+
+function showSlide(n){
+ slide=(n+3)%3;
+ heroImages.forEach((img,i)=>img.classList.toggle("show",i===slide));
+ el("slideNumber").textContent=pad(slide+1);
+ el("slideCaption").textContent=D.services[slide][0];
+ const next=(slide+1)%3;
+ el("preview").innerHTML='<div class="previewPhoto">'+image(next,500,D.services[next][0],true)+'<span class="circle">'+icon("arrow")+'</span></div><div class="between"><span>'+esc(D.services[next][0])+'</span><span>'+pad(next+1)+'</span></div>';
+ clearTimeout(timer);
+ const line=el("progress");
+ line.classList.remove("run");
+ void line.offsetWidth;
+ el("pauseSlide").innerHTML=icon(paused?"play":"pause");
+ el("pauseSlide").setAttribute("aria-label",paused?"Продолжить смену фотографий":"Остановить смену фотографий");
+ if(!paused&&!document.hidden){
+  line.classList.add("run");
+  timer=setTimeout(()=>showSlide(slide+1),7000);
+ }
+}
+
+el("prevSlide").onclick=()=>showSlide(slide-1);
+el("nextSlide").onclick=()=>showSlide(slide+1);
+el("preview").onclick=()=>showSlide(slide+1);
+el("pauseSlide").onclick=function(){
+ paused=!paused;
+ heroImages.forEach(img=>img.style.animationPlayState=paused?"paused":"running");
+ showSlide(slide);
+};
+document.addEventListener("visibilitychange",()=>showSlide(slide));
+showSlide(0);
+
+let touchX=0;
+let touchY=0;
+el("top").addEventListener("touchstart",function(e){
+ touchX=e.touches[0].clientX;
+ touchY=e.touches[0].clientY;
+},{passive:true});
+el("top").addEventListener("touchend",function(e){
+ const dx=e.changedTouches[0].clientX-touchX;
+ const dy=e.changedTouches[0].clientY-touchY;
+ if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.5)showSlide(slide+(dx<0?1:-1));
+},{passive:true});
+
+el("serviceCards").innerHTML=D.services.map(function(s,i){
+ return '<article class="service '+(i===0?"active":"")+'" data-service="'+i+'">'+
+ image(i,1000,s[0],true)+
+ '<div class="between serviceTop"><span>0'+(i+1)+'</span><button class="circle" data-calc="'+i+'" aria-label="'+esc(s[0])+'">'+icon("arrow")+'</button></div>'+
+ '<div class="serviceBody"><h3>'+esc(s[0])+'</h3>'+
+ '<div class="serviceMore"><div><p>'+esc(s[2])+'</p></div></div>'+
+ '<div class="between servicePrice"><span>от '+money(s[1])+esc(D.unit||"")+'</span>'+
+ '<button data-calc="'+i+'" aria-label="Рассчитать стоимость">'+icon("right")+'</button></div></div></article>';
+}).join("");
+
+all(".service").forEach(function(card){
+ function activate(){
+  all(".service").forEach(x=>x.classList.toggle("active",x===card));
+ }
+ card.addEventListener("mouseenter",activate);
+ card.addEventListener("focusin",activate);
+ card.addEventListener("click",function(e){
+  if(!e.target.closest("button"))openCalc(Number(card.dataset.service));
+ });
+});
+
+let reviewIndex=0;
+function review(n){
+ reviewIndex=(n+D.reviews.length)%D.reviews.length;
+ const r=D.reviews[reviewIndex];
+ el("quote").innerHTML='<div class="quoteMark">“</div><p class="quoteText">'+esc(r[1])+'</p><div class="quoteAuthor">'+esc(r[0])+'</div><div class="quoteService">'+esc(D.services[reviewIndex][0])+'</div>';
+ el("reviewNumber").textContent=pad(reviewIndex+1)+" / "+pad(D.reviews.length);
+ if(!reduce&&el("quote").animate){
+  el("quote").animate([{opacity:0,transform:"translateX(18px)"},{opacity:1,transform:"none"}],{duration:450});
+ }
+}
+el("prevReview").innerHTML=icon("left");
+el("nextReview").innerHTML=icon("right");
+el("prevReview").onclick=()=>review(reviewIndex-1);
+el("nextReview").onclick=()=>review(reviewIndex+1);
+review(0);
+
+const questions=[
+ D.faq,
+ ["Как узнать точную стоимость?","Пройдите короткий расчёт на сайте и оставьте контактный номер. Итоговая сумма зависит от деталей заказа и согласовывается отдельно."],
+ ["Как оставить заявку?","Выберите услугу, укажите необходимые параметры и заполните контактные данные. После успешной отправки вы увидите подтверждение."],
+ ["Можно ли обсудить индивидуальный заказ?","Да. Оставьте заявку на наиболее подходящую услугу и обсудите дополнительные пожелания при обратном звонке."]
 ];
-var CARS=[{n:'Седан, хэтчбек',m:1},{n:'Кроссовер',m:1.2},{n:'Внедорожник, минивэн',m:1.4}];
-var SLOTS=['10:00','12:00','14:00','16:00','18:00'];
 
-var S={cat:0,tar:1,car:0,opts:{},vol:0,date:null,time:null,total:0,hours:0};
+el("faqList").innerHTML=questions.map(q=>'<details><summary>'+esc(q[0])+'</summary><p>'+esc(q[1])+'</p></details>').join("");
 
-/* ---------- 3. Rendering ---------- */
-function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
-var CHECK='<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 7.5l3 3 6-7"/></svg>';
-
-function renderTabs(){
-  $('tabs').innerHTML=CATS.map(function(c,i){
-    return '<button class="tab" role="tab" aria-selected="'+(i===S.cat)+'" data-i="'+i+'">'+esc(c.name)+'</button>';
-  }).join('');
-}
-function renderTariffs(){
-  var c=CATS[S.cat];
-  $('tariffs').innerHTML=c.tariffs.map(function(t,i){
-    return '<button class="tar" role="radio" aria-checked="'+(i===S.tar)+'" data-i="'+i+'">'+(t.hit?'<span class="hit">Выбирают чаще</span>':'')+'<b>'+esc(t.n)+'</b><em>от '+money(t.p)+'</em><small>'+esc(t.d)+'</small></button>';
-  }).join('');
-  $('tarHint').textContent='цена для класса «'+CARS[S.car].n.split(',')[0].toLowerCase()+'»';
-}
-function renderCars(){
-  $('cars').innerHTML=CARS.map(function(c,i){
-    return '<button class="chip" role="radio" aria-checked="'+(i===S.car)+'" data-i="'+i+'">'+esc(c.n)+'</button>';
-  }).join('');
-}
-function renderOpts(){
-  var c=CATS[S.cat];
-  $('opts').innerHTML=c.opts.map(function(o,i){
-    var on=!!S.opts[i];
-    return '<label class="opt"><input type="checkbox" data-i="'+i+'"'+(on?' checked':'')+'><span class="box">'+CHECK+'</span><span class="t">'+esc(o.n)+'</span><span class="pr">+'+money(o.p)+'</span></label>';
-  }).join('');
-}
-function renderRange(){
-  var r=CATS[S.cat].rng,el=$('range');
-  el.min=r.min;el.max=r.max;el.step=r.step;el.value=S.vol;
-  $('rangeLabel').textContent=r.l+' (+'+money(r.p)+' за '+r.u+')';
-  paintRange();
-}
-function paintRange(){
-  var r=CATS[S.cat].rng,el=$('range');
-  el.style.setProperty('--p',((S.vol-r.min)/(r.max-r.min)*100)+'%');
-  $('rangeVal').textContent=S.vol+' '+r.u;
-}
-function dayLabel(d,i){
-  var wd=d.toLocaleDateString('ru-RU',{weekday:'short'});
-  var dm=d.toLocaleDateString('ru-RU',{day:'numeric',month:'short'}).replace('.','');
-  return {a:i===0?'Сегодня':i===1?'Завтра':dm,b:i<2?dm:wd};
-}
-var DAYS=[];
-(function(){
-  var now=new Date();
-  for(var i=0;i<6;i++){var d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+i);DAYS.push(d)}
-})();
-function slotDisabled(dayIdx,t){
-  if(dayIdx!==0)return false;
-  var h=parseInt(t,10),n=new Date();
-  return h<=n.getHours()+1;
-}
-function firstFree(dayIdx){
-  for(var i=0;i<SLOTS.length;i++)if(!slotDisabled(dayIdx,SLOTS[i]))return SLOTS[i];
-  return null;
-}
-function initDate(){
-  var i=0;
-  while(i<DAYS.length&&!firstFree(i))i++;
-  S.date=i;S.time=firstFree(i);
-}
-function renderDates(){
-  $('dates').innerHTML=DAYS.map(function(d,i){
-    var l=dayLabel(d,i);
-    var dis=!firstFree(i);
-    return '<button class="chip" role="radio" aria-checked="'+(i===S.date)+'" data-i="'+i+'"'+(dis?' disabled':'')+'>'+esc(l.a)+'<small>'+esc(l.b)+'</small></button>';
-  }).join('');
-}
-function renderTimes(){
-  $('times').innerHTML=SLOTS.map(function(t){
-    var dis=slotDisabled(S.date,t);
-    return '<button class="chip" role="radio" aria-checked="'+(t===S.time)+'" data-t="'+t+'"'+(dis?' disabled':'')+'>'+t+'</button>';
-  }).join('');
-}
-function dateText(){
-  var d=DAYS[S.date];
-  return d.toLocaleDateString('ru-RU',{weekday:'short',day:'numeric',month:'long'})+', '+S.time;
+function menu(open){
+ el("mobileMenu").classList.toggle("open",open);
+ el("mobileMenu").inert=!open;
+ document.body.classList.toggle("locked",open||el("calculator").open);
+ el("menuBtn").setAttribute("aria-expanded",String(open));
+ if(open)el("closeMenu").focus();
 }
 
-/* ---------- 4. Calculation ---------- */
-var shown=0,raf=null;
-function animateTo(v){
-  if(raf)cancelAnimationFrame(raf);
-  var from=shown,t0=performance.now(),dur=380;
-  if(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches){shown=v;write(v);return}
-  (function step(t){
-    var k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3);
-    shown=from+(v-from)*e;write(shown);
-    if(k<1)raf=requestAnimationFrame(step);
-  })(t0);
-}
-function write(v){var s=money(v);$('total').textContent=s;$('barTotal').textContent=s}
-
-function calc(){
-  var c=CATS[S.cat],t=c.tariffs[S.tar],car=CARS[S.car];
-  var base=Math.round(t.p*car.m/100)*100;
-  var optList=[],optSum=0,optH=0;
-  c.opts.forEach(function(o,i){if(S.opts[i]){optList.push(o);optSum+=o.p;optH+=o.h}});
-  var volSum=S.vol*c.rng.p,volH=S.vol*c.rng.h;
-  S.total=base+optSum+volSum;
-  S.hours=t.h*(1+(car.m-1)*.6)+optH+volH;
-  animateTo(S.total);
-  var h=Math.max(1,Math.round(S.hours*2)/2);
-  $('dur').textContent='Срок работы: примерно '+(h>=8?Math.ceil(h/8)+' дн.':String(h).replace('.',',')+' ч');
-  var L=[['Услуга',c.name],['Тариф',t.n+' ('+money(base)+')'],['Авто',car.n]];
-  if(optList.length)L.push(['Опции',optList.map(function(o){return o.n}).join(', ')+' (+'+money(optSum)+')']);
-  if(S.vol>0)L.push([c.rng.l,S.vol+' '+c.rng.u+' (+'+money(volSum)+')']);
-  L.push(['Визит',dateText()]);
-  $('lines').innerHTML=L.map(function(r){return '<li><span>'+esc(r[0])+'</span><span>'+esc(r[1])+'</span></li>'}).join('');
-  S._base=base;S._opts=optList;
-}
-
-/* ---------- 5. Events ---------- */
-$('tabs').addEventListener('click',function(e){
-  var b=e.target.closest('.tab');if(!b)return;
-  S.cat=+b.dataset.i;S.tar=1;S.opts={};S.vol=CATS[S.cat].rng.def;
-  renderTabs();renderTariffs();renderOpts();renderRange();calc();
-  b.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'});
-});
-$('tariffs').addEventListener('click',function(e){
-  var b=e.target.closest('.tar');if(!b)return;
-  S.tar=+b.dataset.i;renderTariffs();calc();
-});
-$('cars').addEventListener('click',function(e){
-  var b=e.target.closest('.chip');if(!b)return;
-  S.car=+b.dataset.i;renderCars();renderTariffs();calc();
-});
-$('opts').addEventListener('change',function(e){
-  var i=e.target.dataset.i;if(i==null)return;
-  S.opts[i]=e.target.checked;calc();
-});
-$('range').addEventListener('input',function(e){
-  S.vol=+e.target.value;paintRange();calc();
-});
-$('dates').addEventListener('click',function(e){
-  var b=e.target.closest('.chip');if(!b||b.disabled)return;
-  S.date=+b.dataset.i;
-  if(!S.time||slotDisabled(S.date,S.time))S.time=firstFree(S.date);
-  renderDates();renderTimes();calc();
-});
-$('times').addEventListener('click',function(e){
-  var b=e.target.closest('.chip');if(!b||b.disabled)return;
-  S.time=b.dataset.t;renderTimes();calc();
+el("menuBtn").onclick=()=>menu(true);
+el("closeMenu").onclick=()=>menu(false);
+all("#mobileMenu a").forEach(a=>a.onclick=()=>menu(false));
+document.addEventListener("keydown",function(e){
+ if(e.key==="Escape"&&el("mobileMenu").classList.contains("open"))menu(false);
 });
 
-/* phone mask */
-var ph=$('fPhone');
-ph.addEventListener('input',function(e){
-  var d=ph.value.replace(/\D/g,'');
-  if(!d){ph.value='';return}
-  if(d[0]==='8')d='7'+d.slice(1);
-  if(d[0]!=='7')d='7'+d;
-  d=d.slice(0,11);
-  var r='+7';
-  if(d.length>1)r+=' ('+d.slice(1,4);
-  if(d.length>=4)r+=')';
-  if(d.length>4)r+=' '+d.slice(4,7);
-  if(d.length>7)r+='-'+d.slice(7,9);
-  if(d.length>9)r+='-'+d.slice(9,11);
-  if(e.inputType&&e.inputType.indexOf('delete')===0&&d.length<=1){ph.value='';return}
-  ph.value=r;ph.classList.remove('err');
-});
-$('fName').addEventListener('input',function(){this.classList.remove('err')});
-
-/* menu */
-var burger=$('burger'),drop=$('drop');
-burger.addEventListener('click',function(){
-  var o=drop.classList.toggle('open');burger.setAttribute('aria-expanded',o);
-});
-drop.addEventListener('click',function(e){if(e.target.tagName==='A'){drop.classList.remove('open');burger.setAttribute('aria-expanded','false')}});
-
-/* bottom bar hides while the form is visible */
-(function(){
-  var bar=$('bar'),form=$('lead-form');
-  if(!('IntersectionObserver' in window))return;
-  var vis={};
-  var io=new IntersectionObserver(function(es){
-    es.forEach(function(en){vis[en.target.id]=en.isIntersecting});
-    bar.classList.toggle('hide',!!vis['lead-form']);
-  },{threshold:.25});
-  io.observe(form);
-})();
-
-/* ---------- 6. Submit ---------- */
-function setMsg(t,ok){var m=$('formMsg');m.textContent=t||'';m.className='msg'+(ok?' ok':'')}
-function payload(name,phone){
-  var c=CATS[S.cat],t=c.tariffs[S.tar];
-  var d=DAYS[S.date];
-  var iso=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-  return {
-    bid:D.bid,
-    business:D.name,city:D.city,niche:D.niche,
-    name:name,phone:phone,
-    category:c.name,tariff:t.n,car:CARS[S.car].n,
-    options:S._opts.map(function(o){return {name:o.n,price:o.p}}),
-    volume:{label:c.rng.l,value:S.vol,unit:c.rng.u},
-    visit:{date:iso,time:S.time,text:dateText()},
-    total:Math.round(S.total),
-    page:location.href,
-    createdAt:new Date().toISOString()
-  };
+function scrollState(){
+ el("header").classList.toggle("scrolled",window.scrollY>55);
+ el("dock").classList.toggle("on",window.scrollY>window.innerHeight*.65);
 }
-function demoModal(p){
-  var rows=[['Услуга',p.category+', '+p.tariff],['Авто',p.car],['Визит',p.visit.text]];
-  if(p.options.length)rows.push(['Опции',p.options.map(function(o){return o.name}).join(', ')]);
-  if(p.volume.value>0)rows.push([p.volume.label,p.volume.value+' '+p.volume.unit]);
-  rows.push(['Клиент',p.name]);rows.push(['Телефон',p.phone]);
-  $('bub').innerHTML='<div class="h">Новая заявка</div>'+rows.map(function(r){return '<div class="row"><span>'+esc(r[0])+'</span><span>'+esc(r[1])+'</span></div>'}).join('')+'<div class="tt">Сумма: '+esc(money(p.total))+'</div>';
-  openModal();
-}
-var lastFocus=null;
-function openModal(){lastFocus=document.activeElement;$('ov').classList.add('open');document.body.style.overflow='hidden';$('mOk').focus()}
-function closeModal(){$('ov').classList.remove('open');document.body.style.overflow='';if(lastFocus&&lastFocus.focus)lastFocus.focus()}
-$('mClose').addEventListener('click',closeModal);
-$('mOk').addEventListener('click',closeModal);
-$('ov').addEventListener('click',function(e){if(e.target===$('ov'))closeModal()});
-document.addEventListener('keydown',function(e){if(e.key==='Escape'&&$('ov').classList.contains('open'))closeModal()});
 
-$('send').addEventListener('click',function(){
-  var name=$('fName').value.trim(),phone=ph.value.trim(),digits=phone.replace(/\D/g,'');
-  var bad=false;
-  if(name.length<2){$('fName').classList.add('err');bad=true}
-  if(digits.length<11){ph.classList.add('err');bad=true}
-  if(bad){setMsg('Укажите имя и телефон полностью, чтобы мы могли подтвердить запись.');(name.length<2?$('fName'):ph).focus();return}
-  setMsg('');
-  var p=payload(name,phone);
-  var btn=$('send');
-  if(!D.bid){demoModal(p);return}
-  btn.disabled=true;var old=btn.textContent;btn.textContent='Отправляем заявку...';
-  var ctrl=window.AbortController?new AbortController():null;
-  var to=setTimeout(function(){ctrl&&ctrl.abort()},30000);
-  fetch('https://my-conveyor.onrender.com/api/lead',{
-    method:'POST',
-    headers:{'Content-Type':'application/json'},
-    body:JSON.stringify(p),
-    signal:ctrl?ctrl.signal:undefined
-  }).then(function(r){
-    clearTimeout(to);
-    if(!r.ok)throw new Error('HTTP '+r.status);
-    btn.textContent='Заявка отправлена';
-    setMsg('Готово. Мы перезвоним в течение 10 минут и подтвердим время.',true);
-    $('fName').value='';ph.value='';
-    setTimeout(function(){btn.disabled=false;btn.textContent=old},6000);
-  }).catch(function(){
-    clearTimeout(to);
-    btn.disabled=false;btn.textContent=old;
-    setMsg('Не удалось отправить заявку. Попробуйте ещё раз или позвоните: '+D.phone);
+window.addEventListener("scroll",scrollState,{passive:true});
+scrollState();
+
+if("IntersectionObserver" in window){
+ const observer=new IntersectionObserver(function(items){
+  items.forEach(function(item){
+   if(item.isIntersecting){
+    item.target.classList.add("visible");
+    observer.unobserve(item.target);
+   }
   });
+ },{threshold:.08});
+ all(".reveal").forEach(x=>observer.observe(x));
+}else{
+ all(".reveal").forEach(x=>x.classList.add("visible"));
+}
+
+const dialog=el("calculator");
+let state={};
+let sending=false;
+
+function total(){
+ return Math.round(D.services[state.service][1]*D.options[state.option][1]*D.extras[state.extra][1]);
+}
+
+function summary(){
+ return D.services[state.service][0]+" | "+D.options[state.option][0]+" | "+D.extras[state.extra][0]+" | Ориентир: "+money(total());
+}
+
+function openCalc(service){
+ menu(false);
+ state={step:service===undefined?0:1,service:service===undefined?0:service,option:0,extra:0,name:"",phone:""};
+ sending=false;
+ renderCalc();
+ if(!dialog.open)dialog.showModal();
+ document.body.classList.add("locked");
+}
+
+function closeCalc(){
+ if(sending)return;
+ dialog.close();
+}
+
+dialog.addEventListener("close",function(){
+ document.body.classList.remove("locked");
 });
 
-/* ---------- 7. Init ---------- */
-S.vol=CATS[0].rng.def;
-initDate();
-renderTabs();renderTariffs();renderCars();renderOpts();renderRange();renderDates();renderTimes();calc();
+dialog.addEventListener("cancel",function(e){
+ if(sending)e.preventDefault();
+});
+
+document.addEventListener("click",function(e){
+ const btn=e.target.closest("[data-calc]");
+ if(!btn)return;
+ const n=btn.getAttribute("data-calc");
+ openCalc(n===""?undefined:Number(n));
+});
+
+function renderCalc(){
+ const s=state.step;
+ const service=D.services[state.service];
+ const main=el("calcMain");
+ el("calcBrand").textContent=company;
+ el("selectedService").textContent=service[0];
+ el("selectedDetail").textContent=D.options[state.option][0]+" · "+D.extras[state.extra][0];
+ const old=el("calcPhoto").querySelector("img");
+ if(old)old.remove();
+ el("calcPhoto").insertAdjacentHTML("afterbegin",image(state.service,1000,service[0],false));
+
+ const titles=["Что вас интересует?",D.question,D.extra,"Как с вами связаться?"];
+ const subtitles=["Выберите подходящую услугу.","Уточните параметры для предварительного расчёта.","Подберите удобный вариант.","Оставьте контакты для уточнения деталей и итоговой стоимости."];
+ const keys=["service","option","extra"];
+ let html='<div class="between"><span class="eyebrow muted">Шаг '+(s+1)+' из 4</span><button class="circle calcClose" id="calcClose" aria-label="Закрыть">'+icon("close")+'</button></div>';
+ html+='<div class="stepBar">'+[0,1,2,3].map(i=>'<i class="'+(i<=s?"done":"")+'"></i>').join("")+'</div>';
+ html+='<h2>'+esc(titles[s])+'</h2><p class="calcSub">'+esc(subtitles[s])+'</p>';
+
+ if(s<3){
+  const list=[D.services,D.options,D.extras][s];
+  html+='<div class="calcOptions">';
+  list.forEach(function(item,i){
+   const active=state[keys[s]]===i;
+   let description="";
+   if(s===0)description="от "+money(item[1])+(D.unit||"");
+   if(s===1)description="от "+money(service[1]*item[1]);
+   if(s===2)description="от "+money(service[1]*D.options[state.option][1]*item[1]);
+   html+='<button type="button" class="option '+(active?"selected":"")+'" data-option="'+i+'" aria-pressed="'+active+'"><span class="radio"></span>'+
+    (s===0?image(i,250,item[0],false):"")+
+    '<span><strong>'+esc(item[0])+'</strong><small>'+esc(description)+'</small></span></button>';
+  });
+  html+='</div>';
+ }else{
+  html+='<form id="leadForm">'+
+   '<label class="field"><span>Ваше имя</span><input id="clientName" name="name" autocomplete="name" required minlength="2" maxlength="70" placeholder="Александр" value="'+esc(state.name)+'"></label>'+
+   '<label class="field"><span>Номер телефона</span><input id="clientPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="26" placeholder="+7 (999) 000-00-00" value="'+esc(state.phone)+'"></label>'+
+   '<label class="consent"><input id="consent" type="checkbox" required><span>Я согласен на обработку имени и телефона для связи по моей заявке.</span></label>'+
+   '<div class="error" id="formError" role="alert"></div></form>';
+ }
+
+ html+='<div class="calcBottom"><div class="estimate"><small>'+(s===0?"Базовая стоимость":"Ориентировочно")+'</small><strong id="estimate">от '+money(s===0?service[1]:total())+(s===0?esc(D.unit||""):"")+'</strong></div>';
+ html+='<div class="calcButtons">'+(s>0?'<button class="back" id="calcBack">← Назад</button>':"");
+ html+='<button class="primary" id="calcNext" '+(s===3?'type="submit" form="leadForm"':'type="button"')+'>'+cta(s===3?"Отправить заявку":"Продолжить")+'</button></div></div>';
+
+ main.innerHTML=html;
+ main.scrollTop=0;
+ el("calcClose").onclick=closeCalc;
+
+ if(s>0)el("calcBack").onclick=function(){
+  if(sending)return;
+  if(s===3){
+   state.name=el("clientName").value;
+   state.phone=el("clientPhone").value;
+  }
+  state.step--;
+  renderCalc();
+ };
+
+ if(s<3){
+  all("#calcMain .option").forEach(function(button){
+   button.onclick=function(){
+    state[keys[s]]=Number(button.dataset.option);
+    renderCalc();
+    const target=el("calcMain").querySelector(".option.selected");
+    if(target)target.focus({preventScroll:true});
+   };
+  });
+  el("calcNext").onclick=function(){
+   state.step++;
+   renderCalc();
+  };
+ }else{
+  el("leadForm").onsubmit=sendLead;
+ }
+}
+
+async function sendLead(e){
+ e.preventDefault();
+ if(sending)return;
+
+ const name=el("clientName").value.trim();
+ const raw=el("clientPhone").value.trim();
+ const numbers=raw.replace(/\D/g,"");
+ const error=el("formError");
+
+ if(name.length<2){
+  error.textContent="Укажите ваше имя.";
+  return;
+ }
+
+ if(numbers.length<10||numbers.length>15){
+  error.textContent="Проверьте номер телефона.";
+  return;
+ }
+
+ if(!bid){
+  error.textContent="Для отправки заявки нужна персональная ссылка компании."+(validPhone?" Вы также можете связаться с нами по телефону.":"");
+  return;
+ }
+
+ sending=true;
+ error.textContent="";
+ const submit=el("calcNext");
+ submit.disabled=true;
+ submit.textContent="Отправляем…";
+ el("calcBack").disabled=true;
+ el("calcClose").disabled=true;
+
+ const controller=new AbortController();
+ const timeout=setTimeout(()=>controller.abort(),65000);
+
+ try{
+  const response=await fetch(API,{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({
+    bid:bid,
+    name:name,
+    phone:raw,
+    service:summary()
+   }),
+   signal:controller.signal
+  });
+
+  const text=await response.text();
+  let result=null;
+  try{result=JSON.parse(text)}catch(ignore){}
+
+  if(!response.ok||(result&&(result.success===false||result.ok===false||result.error))){
+   throw new Error("Lead rejected");
+  }
+
+  sending=false;
+  el("calcMain").innerHTML='<div class="success"><div class="successIcon">'+icon("check")+'</div><h2>Заявка отправлена!</h2><p>'+esc(name)+', спасибо за обращение. Ваш номер передан для связи и уточнения деталей.</p><button class="primary" id="successClose">'+cta("Вернуться на сайт")+'</button></div>';
+  el("successClose").onclick=closeCalc;
+  el("successClose").focus();
+
+ }catch(err){
+  sending=false;
+  error.textContent=err.name==="AbortError"?"Сервер отвечает дольше обычного. Не удалось подтвердить отправку.":"Не удалось подтвердить отправку. Проверьте интернет и попробуйте ещё раз.";
+  submit.disabled=false;
+  submit.innerHTML=cta("Повторить");
+  el("calcBack").disabled=false;
+  el("calcClose").disabled=false;
+ }finally{
+  clearTimeout(timeout);
+ }
+}
+
+function downloadSource(){
+ const source="<!DOCTYPE html>\n"+document.documentElement.outerHTML;
+ const original=ORIGINAL.includes("</html>")?ORIGINAL:source;
+ const blob=new Blob([original],{type:"text/html;charset=utf-8"});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");
+ a.href=url;
+ a.download="index.html";
+ document.body.appendChild(a);
+ a.click();
+ a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),3000);
+}
+
+if(location.hash==="#download"){
+ const download=document.createElement("button");
+ download.textContent="Скачать index.html";
+ download.style.cssText="position:fixed;bottom:25px;left:20px;z-index:100;background:#d1fa58;color:#111;padding:18px 25px;border-radius:50px;font-weight:800";
+ download.onclick=downloadSource;
+ document.body.appendChild(download);
+}
 
 })();
 </script>
