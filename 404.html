@@ -1,189 +1,269 @@
-<!DOCTYPE html><html lang='ru'><head><meta charset='UTF-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Сервис</title><link href='https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700;800&family=Manrope:wght@400;500;600;700&display=swap' rel='stylesheet'><style>:root{--ac:#38BDF8;--ac2:#0284C7;--bg:#06080D;--card:#0F131E;--card2:#161C2C;--txt:#F8FAFC;--mut:#94A3B8;--brd:rgba(255,255,255,0.09)}
-*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--txt);font-family:'Manrope',sans-serif;line-height:1.55;overflow-x:hidden}
-.bg-grid{position:fixed;inset:0;background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);background-size:44px 44px;pointer-events:none;z-index:0}
-.orb{position:fixed;border-radius:50%;filter:blur(90px);opacity:.24;pointer-events:none;z-index:0;animation:flt 10s ease-in-out infinite alternate}
-.orb1{width:460px;height:460px;background:var(--ac);top:-120px;left:-100px}
-.orb2{width:420px;height:420px;background:var(--ac2);bottom:-120px;right:-80px;animation-delay:-5s}
-@keyframes flt{0%{transform:translate(0,0) scale(1)}100%{transform:translate(50px,40px) scale(1.15)}}
-.wrap{position:relative;z-index:1;max-width:1140px;margin:0 auto;padding:16px 16px 80px}
-.nav{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 18px;background:rgba(15,19,30,.85);backdrop-filter:blur(14px);border:1px solid var(--brd);border-radius:20px;margin-bottom:26px;position:sticky;top:12px;z-index:25}
-.logo{font-family:'Unbounded',sans-serif;font-size:15px;font-weight:800}
-.nav-links{display:none;gap:18px}@media(min-width:760px){.nav-links{display:flex}}
+<!DOCTYPE html><html lang='ru'><head><meta charset='UTF-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Сервис</title><link href='https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700;800&family=Manrope:wght@400;500;600;700&display=swap' rel='stylesheet'><style>:root{--ac:#3B82F6;--ac2:#1D4ED8;--bg:#05070C;--card:#0D111A;--card2:#141A27;--txt:#F8FAFC;--mut:#94A3B8;--brd:rgba(255,255,255,0.09)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{max-width:100%;overflow-x:hidden;scroll-behavior:smooth;background:var(--bg);color:var(--txt);font-family:'Manrope',sans-serif;line-height:1.55}
+.bg-grid{position:fixed;inset:0;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:42px 42px;pointer-events:none;z-index:0}
+.orb{position:fixed;border-radius:50%;filter:blur(95px);opacity:.22;pointer-events:none;z-index:0;animation:flt 11s ease-in-out infinite alternate}
+.orb1{width:440px;height:440px;background:var(--ac);top:-120px;left:-100px}
+.orb2{width:400px;height:400px;background:var(--ac2);bottom:-120px;right:-80px;animation-delay:-5s}
+@keyframes flt{0%{transform:translate(0,0) scale(1)}100%{transform:translate(45px,35px) scale(1.12)}}
+.niche-bar{position:relative;z-index:30;background:#0A0D14;border-bottom:1px solid var(--brd);padding:8px 12px;display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.nb-btn{background:var(--card2);border:1px solid var(--brd);color:var(--mut);padding:6px 11px;border-radius:9px;font-size:11px;font-weight:700;cursor:pointer}
+.nb-btn.a{background:var(--ac);color:#05070C;border-color:var(--ac)}
+.wrap{position:relative;z-index:1;max-width:1160px;margin:0 auto;padding:16px 16px 80px}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 18px;background:rgba(13,17,26,.86);backdrop-filter:blur(14px);border:1px solid var(--brd);border-radius:18px;margin-bottom:24px;position:sticky;top:10px;z-index:25}
+.logo{font-family:'Unbounded',sans-serif;font-size:14px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:210px}
+.nav-links{display:none;gap:18px}@media(min-width:820px){.nav-links{display:flex}}
 .nav-links a{color:var(--mut);text-decoration:none;font-size:13px;font-weight:600}.nav-links a:hover{color:var(--txt)}
-.nav-btn{background:var(--ac);color:#06080D;text-decoration:none;font-size:12px;font-weight:800;padding:9px 15px;border-radius:12px;white-space:nowrap}
-.hero{display:grid;grid-template-columns:1fr;gap:24px;align-items:start}@media(min-width:900px){.hero{grid-template-columns:1.15fr .85fr}}
-.badge{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--ac);background:rgba(255,255,255,.04);border:1px solid var(--brd);padding:7px 14px;border-radius:99px;margin-bottom:14px}
-h1{font-family:'Unbounded',sans-serif;font-size:clamp(26px,4.5vw,44px);line-height:1.12;margin-bottom:14px}
-.sub{color:var(--mut);font-size:16px;margin-bottom:18px;max-width:560px}
-.hero-btns{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px}
-.btn-p{background:linear-gradient(135deg,var(--ac),var(--ac2));color:#06080D;text-decoration:none;padding:13px 20px;border-radius:14px;font-family:'Unbounded',sans-serif;font-size:12px;font-weight:800}
-.btn-s{background:var(--card);border:1px solid var(--brd);color:var(--txt);text-decoration:none;padding:13px 18px;border-radius:14px;font-size:13px;font-weight:700}
-.hero-img{width:100%;height:220px;border-radius:20px;overflow:hidden;border:1px solid var(--brd);margin-bottom:18px;position:relative;background:var(--card2)}
+.nav-btn{background:var(--ac);color:#05070C;text-decoration:none;font-size:12px;font-weight:800;padding:9px 14px;border-radius:11px;white-space:nowrap}
+.hero{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;align-items:start}
+@media(min-width:920px){.hero{grid-template-columns:minmax(0,1.25fr) minmax(0,.95fr)}}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--ac);background:rgba(255,255,255,.04);border:1px solid var(--brd);padding:6px 13px;border-radius:99px;margin-bottom:12px}
+h1{font-family:'Unbounded',sans-serif;font-size:clamp(24px,4.2vw,42px);line-height:1.13;margin-bottom:12px;word-break:break-word}
+.sub{color:var(--mut);font-size:15px;margin-bottom:18px}
+.hero-btns{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+.btn-p{background:linear-gradient(135deg,var(--ac),var(--ac2));color:#05070C;text-decoration:none;padding:12px 18px;border-radius:13px;font-family:'Unbounded',sans-serif;font-size:12px;font-weight:800}
+.btn-s{background:var(--card);border:1px solid var(--brd);color:var(--txt);text-decoration:none;padding:12px 16px;border-radius:13px;font-size:13px;font-weight:700}
+.hero-img{width:100%;height:210px;border-radius:18px;overflow:hidden;border:1px solid var(--brd);margin-bottom:16px;position:relative;background:var(--card2)}
 .hero-img img{width:100%;height:100%;object-fit:cover;display:block}
-.hero-cap{position:absolute;bottom:10px;left:10px;right:10px;background:rgba(6,8,13,.8);backdrop-filter:blur(8px);border:1px solid var(--brd);border-radius:12px;padding:8px 12px;font-size:12px;display:flex;justify-content:space-between}
-.trust{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px}
-.tr-i{background:var(--card);border:1px solid var(--brd);border-radius:16px;padding:13px 10px;text-align:center}
-.tr-n{font-family:'Unbounded',sans-serif;font-size:16px;font-weight:800;color:var(--ac);margin-bottom:3px}.tr-t{font-size:11px;color:var(--mut)}
-.card{background:rgba(15,19,30,.92);backdrop-filter:blur(10px);border:1px solid var(--brd);border-radius:22px;padding:22px;margin-bottom:18px;box-shadow:0 20px 45px rgba(0,0,0,.4)}
-h2{font-family:'Unbounded',sans-serif;font-size:18px;margin-bottom:14px}
-.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:12px}
-.tab{background:var(--card2);border:1px solid var(--brd);color:var(--mut);padding:8px 14px;border-radius:11px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap}
-.tab.a{background:var(--ac);color:#06080D;border-color:var(--ac)}
-.sb{width:100%;background:var(--card2);border:1px solid var(--brd);color:var(--txt);padding:14px 16px;border-radius:14px;margin-bottom:9px;display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:14px;cursor:pointer}
-.sb.a{border-color:var(--ac);box-shadow:0 0 0 1px var(--ac)}
-.chk{display:flex;justify-content:space-between;align-items:center;padding:11px 14px;background:var(--card2);border:1px solid var(--brd);border-radius:12px;margin-bottom:8px;font-size:13px;cursor:pointer}
-.chk input{accent-color:var(--ac);width:17px;height:17px;margin-right:10px}
-.tb{display:flex;justify-content:space-between;align-items:center;background:rgba(0,0,0,.4);border:1px solid var(--brd);padding:15px 16px;border-radius:14px;margin:16px 0}
-.tn{font-family:'Unbounded',sans-serif;font-size:23px;color:var(--ac)}
-input[type=text]{width:100%;padding:14px 16px;border-radius:14px;border:1px solid var(--brd);background:var(--card2);color:var(--txt);font-size:14px;margin-bottom:10px;outline:none}
-.cta{width:100%;padding:16px;border:none;border-radius:14px;background:linear-gradient(135deg,var(--ac),var(--ac2));color:#06080D;font-family:'Unbounded',sans-serif;font-size:14px;font-weight:800;cursor:pointer}
-.sec{margin-top:26px}.grid3{display:grid;grid-template-columns:1fr;gap:14px}@media(min-width:760px){.grid3{grid-template-columns:repeat(3,1fr)}}
-.gal{background:var(--card);border:1px solid var(--brd);border-radius:18px;overflow:hidden}.gal img{width:100%;height:150px;object-fit:cover;display:block}
-.gal-b{padding:14px}.gal-b b{display:block;font-size:14px;margin-bottom:4px}.gal-b span{font-size:12px;color:var(--mut)}
-.rev{background:var(--card);border:1px solid var(--brd);border-radius:18px;padding:18px}.rev-h{display:flex;justify-content:space-between;margin-bottom:8px;font-weight:700;font-size:14px}.rev-p{font-size:13px;color:var(--mut)}
-.foot{margin-top:24px;padding:18px 20px;background:var(--card);border:1px solid var(--brd);border-radius:18px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;font-size:14px;color:var(--mut)}
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.78);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
-.mbox{background:var(--card);border:1px solid var(--ac);border-radius:22px;padding:26px;max-width:380px;width:100%;text-align:center}
+.hero-cap{position:absolute;bottom:10px;left:10px;right:10px;background:rgba(5,7,12,.82);backdrop-filter:blur(8px);border:1px solid var(--brd);border-radius:11px;padding:8px 12px;font-size:12px;display:flex;justify-content:space-between}
+.trust{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:16px}
+.tr-i{background:var(--card);border:1px solid var(--brd);border-radius:14px;padding:12px 8px;text-align:center}
+.tr-n{font-family:'Unbounded',sans-serif;font-size:14px;font-weight:800;color:var(--ac);margin-bottom:3px}.tr-t{font-size:11px;color:var(--mut)}
+.card{background:rgba(13,17,26,.94);backdrop-filter:blur(10px);border:1px solid var(--brd);border-radius:20px;padding:20px;margin-bottom:16px;box-shadow:0 20px 45px rgba(0,0,0,.45);min-width:0}
+h2{font-family:'Unbounded',sans-serif;font-size:17px;margin-bottom:12px}
+.step-lbl{font-size:12px;color:var(--mut);font-weight:700;margin:12px 0 7px;text-transform:uppercase;letter-spacing:.04em}
+.opt-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.ob{background:var(--card2);border:1px solid var(--brd);color:var(--txt);padding:11px 12px;border-radius:12px;font-size:12px;font-weight:700;cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:3px;min-width:0}
+.ob small{font-size:11px;color:var(--ac);font-weight:700}
+.ob.a{border-color:var(--ac);background:rgba(255,255,255,.06);box-shadow:0 0 0 1px var(--ac)}
+.chk{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;background:var(--card2);border:1px solid var(--brd);border-radius:11px;margin-bottom:7px;font-size:12px;cursor:pointer;gap:8px}
+.chk input{accent-color:var(--ac);width:16px;height:16px;margin-right:8px;flex-shrink:0}
+.tb{display:flex;justify-content:space-between;align-items:center;background:rgba(0,0,0,.45);border:1px solid var(--brd);padding:14px;border-radius:13px;margin:14px 0}
+.tn{font-family:'Unbounded',sans-serif;font-size:22px;color:var(--ac)}
+input[type=text]{width:100%;padding:13px 14px;border-radius:12px;border:1px solid var(--brd);background:var(--card2);color:var(--txt);font-size:14px;margin-bottom:9px;outline:none}
+.cta{width:100%;padding:15px;border:none;border-radius:13px;background:linear-gradient(135deg,var(--ac),var(--ac2));color:#05070C;font-family:'Unbounded',sans-serif;font-size:13px;font-weight:800;cursor:pointer}
+.sec{margin-top:24px}.grid3{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}@media(min-width:760px){.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.gal{background:var(--card);border:1px solid var(--brd);border-radius:16px;overflow:hidden}.gal img{width:100%;height:145px;object-fit:cover;display:block}
+.gal-b{padding:13px}.gal-b b{display:block;font-size:13px;margin-bottom:3px}.gal-b span{font-size:12px;color:var(--mut)}
+.rev{background:var(--card);border:1px solid var(--brd);border-radius:16px;padding:16px}.rev-h{display:flex;justify-content:space-between;margin-bottom:6px;font-weight:700;font-size:13px}.rev-p{font-size:12px;color:var(--mut)}
+.foot{margin-top:22px;padding:16px 18px;background:var(--card);border:1px solid var(--brd);border-radius:16px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;font-size:13px;color:var(--mut)}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.8);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:16px;z-index:60}
+.mbox{background:var(--card);border:1px solid var(--ac);border-radius:20px;padding:22px;max-width:390px;width:100%}
+.tg-mock{background:#17212B;border-radius:14px;padding:14px;margin:14px 0;text-align:left;font-size:12px;line-height:1.5;border-left:3px solid var(--ac)}
 </style></head><body><div class='bg-grid'></div><div class='orb orb1'></div><div class='orb orb2'></div>
+<div class='niche-bar' id='niche-bar'></div>
 <div class='wrap'>
   <div class='nav'>
     <div class='logo' id='bn'>Сервис</div>
-    <div class='nav-links'><a href='#calc'>Калькулятор</a><a href='#gallery'>Примеры работ</a><a href='#reviews'>Отзывы</a></div>
+    <div class='nav-links'><a href='#calc'>Калькулятор</a><a href='#gallery'>Работы</a><a href='#reviews'>Отзывы</a></div>
     <a href='#calc' class='nav-btn'>Рассчитать цену</a>
   </div>
   <div class='hero'>
     <div>
-      <div class='badge' id='bt'>● Онлайн-расчёт и запись</div>
-      <h1 id='bh'>Профессиональный сервис</h1>
-      <p class='sub'>Точный расчёт стоимости за 15 секунд без долгих переписок. Фиксируем цену до начала работ и даём гарантию.</p>
-      <div class='hero-btns'><a href='#calc' class='btn-p'>Рассчитать стоимость</a><a href='#gallery' class='btn-s'>Смотреть работы</a></div>
+      <div class='badge' id='bt'>● Онлайн-расчёт</div>
+      <h1 id='bh'>Премиальный сервис</h1>
+      <p class='sub' id='bsub'>Точный расчёт стоимости за 30 секунд. Фиксируем цену до начала работ и даём официальную гарантию.</p>
+      <div class='hero-btns'><a href='#calc' class='btn-p'>Рассчитать стоимость</a><a href='#gallery' class='btn-s'>Примеры работ</a></div>
       <div class='hero-img'><img id='himg' src='' alt='Фото'><div class='hero-cap'><span>★ 4.9 Рейтинг клиентов</span><span style='color:var(--ac);font-weight:700'>Свободные окна сегодня</span></div></div>
-      <div class='trust'>
-        <div class='tr-i'><div class='tr-n'>15 мин</div><div class='tr-t'>Быстрый отклик</div></div>
-        <div class='tr-i'><div class='tr-n'>1 400+</div><div class='tr-t'>Заказов выполнено</div></div>
-        <div class='tr-i'><div class='tr-n'>100%</div><div class='tr-t'>Фикс-прайс</div></div>
-      </div>
+      <div class='trust' id='trust-box'></div>
     </div>
     <div class='card' id='calc'>
-      <h2>Калькулятор и категории</h2>
-      <div class='tabs' id='cat-tabs'></div>
-      <div id='srv-list'></div>
-      <div style='margin:12px 0 6px;font-size:12px;color:var(--mut);font-weight:600'>Дополнительные опции:</div>
-      <label class='chk'><span><input type='checkbox' value='500' onchange='upd()'>Приоритетный выезд сегодня</span><b>+500 ₽</b></label>
-      <label class='chk'><span><input type='checkbox' value='900' onchange='upd()'>Расширенная гарантия</span><b>+900 ₽</b></label>
-      <div style='display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin-top:12px'><span>Объём / кол-во:</span><b style='color:var(--txt)' id='qv'>1</b></div>
-      <input type='range' id='qr' min='1' max='8' value='1' style='width:100%;accent-color:var(--ac);margin:8px 0' oninput='upd()'>
-      <div class='tb'><span>Итоговый расчёт:</span><span class='tn' id='tp'>0 ₽</span></div>
-      <input type='text' id='inp-p' placeholder='Ваш телефон или @Telegram'>
-      <button class='cta' onclick='sendLead()'>Зафиксировать цену</button>
+      <h2>Соберите услугу</h2>
+      <div id='steps-box'></div>
+      <div class='step-lbl'>Дополнительно</div>
+      <div id='extras-box'></div>
+      <div style='display:flex;justify-content:space-between;font-size:12px;color:var(--mut);margin-top:12px'><span id='qlbl'>Объём / часы:</span><b style='color:var(--txt)' id='qv'>1</b></div>
+      <input type='range' id='qr' min='1' max='8' value='1' style='width:100%;accent-color:var(--ac);margin:7px 0' oninput='upd()'>
+      <div class='tb'><span>Итоговая стоимость:</span><span class='tn' id='tp'>0 ₽</span></div>
+      <input type='text' id='inp-n' placeholder='Ваше имя'>
+      <input type='text' id='inp-p' placeholder='Телефон +7 (___) ___-__-__ или @Telegram'>
+      <button class='cta' onclick='sendLead()'>Зафиксировать цену и записаться</button>
     </div>
   </div>
-  <div class='sec' id='gallery'><h2>Примеры работ и атмосфера</h2><div class='grid3' id='gal-grid'></div></div>
-  <div class='sec' id='reviews'>
-    <h2>Отзывы клиентов</h2>
-    <div class='grid3'>
-      <div class='rev'><div class='rev-h'><span>Алексей М.</span><span style='color:var(--ac)'>★★★★★</span></div><p class='rev-p'>Рассчитал цену прямо на сайте за полминуты, всё сделали чётко в срок и ровно по сумме из калькулятора.</p></div>
-      <div class='rev'><div class='rev-h'><span>Екатерина В.</span><span style='color:var(--ac)'>★★★★★</span></div><p class='rev-p'>Очень вежливый администратор, записали на удобное время без лишних звонков. Качество на высоте!</p></div>
-      <div class='rev'><div class='rev-h'><span>Дмитрий К.</span><span style='color:var(--ac)'>★★★★★</span></div><p class='rev-p'>Обращаюсь второй раз. Приятно, когда заранее видишь понятный прайс и не нужно гадать с ценой.</p></div>
-    </div>
-  </div>
-  <div class='foot'><span id='bc'>📍 Работаем ежедневно с 09:00 до 21:00</span><a href='#calc' class='nav-btn'>Оставить заявку</a></div>
+  <div class='sec' id='gallery'><h2>Примеры работ и пакеты</h2><div class='grid3' id='gal-grid'></div></div>
+  <div class='sec' id='reviews'><h2>Что говорят клиенты</h2><div class='grid3' id='rev-grid'></div></div>
+  <div class='foot'><span id='bc'>📍 Работаем ежедневно 09:00–21:00</span><a href='#calc' class='nav-btn'>Записаться онлайн</a></div>
 </div>
 <div class='modal' id='mod' onclick='this.style.display="none"'>
   <div class='mbox' onclick='event.stopPropagation()'>
-    <div style='font-size:38px;margin-bottom:10px'>✅</div>
-    <h2 style='margin-bottom:8px'>Заявка зафиксирована!</h2>
-    <p style='color:var(--mut);font-size:14px;margin-bottom:18px' id='mtxt'>Свяжемся с вами в течение 10 минут.</p>
-    <button class='cta' onclick='document.getElementById("mod").style.display="none"'>Отлично</button>
+    <div style='font-size:12px;color:var(--ac);font-weight:800;text-transform:uppercase;margin-bottom:4px'>Предпросмотр Telegram Mini App</div>
+    <h2 style='margin-bottom:6px'>Так заявка прилетит владельцу</h2>
+    <div class='tg-mock' id='tg-preview'></div>
+    <button class='cta' onclick='document.getElementById("mod").style.display="none"'>Понятно, закрыть</button>
   </div>
 </div>
-<script>const u=new URLSearchParams(location.search);
-let rawN=u.get('n'),c=u.get('c'),p=u.get('p'),t=u.get('t');
-if(!rawN){
-  let slug=location.pathname.split('/').pop().replace('.html','');
-  if(slug&&slug!=='index'&&slug!=='404'){
-    let parts=slug.split('-');
-    c=parts[0]?parts[0][0].toUpperCase()+parts[0].slice(1):'Ваш город';
-    rawN=parts.slice(1).join(' ')||'Сервис';
-  }else{rawN='Ваш Бизнес';c='Россия';}
-}
-let n=rawN.split(/[|\/—–]/)[0].trim();
-if(n.length<2)n=rawN;
-n=n[0].toUpperCase()+n.slice(1);
-let low=(rawN+' '+(t||'')).toLowerCase();
-
-const IB="https://images."+"https://unsplash.com";
-let theme={
-  ac:'#38BDF8',ac2:'#0284C7',
-  hero:IB+"1497366216548-37526070297c?auto=format&fit=crop&w=900&q=80",
-  gal:[
-    [IB+"1497366811353-6870744d04b2?auto=format&fit=crop&w=600&q=80","Комфортный сервис","Современное оборудование и контроль качества"],
-    [IB+"1521737604893-d14cc237f11d?auto=format&fit=crop&w=600&q=80","Команда профи","Опытные специалисты с подтверждённым стажем"],
-    [IB+"1556761175-5973dc0f32e7?auto=format&fit=crop&w=600&q=80","Точный расчёт","Фиксированная смета без скрытых доплат"]
-  ],
-  cats:{"Популярное":[["Базовый пакет",2000],["Стандарт Комплекс",4500],["Премиум под ключ",8500]],"Расширенные":[["Индивидуальный заказ",6000],["Абонемент на месяц",14000],["VIP-сопровождение",19500]]}
+<script>const IB="https://images."+"https://unsplash.com";
+const NICHES={
+  detailing:{name:"Детейлинг",def:"APEX DETAILING",tag:"Детейлинг-центр",ac:"#3B82F6",ac2:"#1D4ED8",
+    hero:IB+"1601362840469-51e4d8d58785?auto=format&fit=crop&w=900&q=80",
+    trust:[["До 5 лет","Гарантия на керамику"],["Фикс-прайс","Цена без сюрпризов"],["Фотоотчёт","По каждому этапу"]],
+    steps:[["Что делаем",[["Химчистка салона",6500],["Полировка кузова",12000],["Керамика 2 слоя",18000]]],["Класс авто",[["Седан",0],["Кроссовер",2500],["Внедорожник",4500]]]],
+    extras:[["Чистка потолка",2000],["Озонация салона",1500]],qlbl:"Доп. зоны / слои:",
+    gal:[[IB+"1607860108855-64acf2078ed9?auto=format&fit=crop&w=600&q=80","Керамика в 2 слоя • от 18 000 ₽","Глубокий глянец и гидрофоб"],[IB+"1507136566006-cfc505b114fc?auto=format&fit=crop&w=600&q=80","Химчистка салона • от 6 500 ₽","Кожа, алькантара и пластик"],[IB+"1492144534655-ae79c964c9d7?auto=format&fit=crop&w=600&q=80","Бронеплёнка • от 14 000 ₽","Защита зон риска полиуретаном"]],
+    revs:[["Андрей К.","Сделали керамику, вода скатывается, фотоотчёт присылали каждый этап."],["Мария С.","Цену назвали точно в калькуляторе, убрали все царапины."],["Дмитрий Л.","Химчистка после поездки с собакой — ни следа и ни запаха."]]
+  },
+  sauna:{name:"Бани / СПА",def:"ТАЁЖНЫЙ ПАР",tag:"Банный комплекс",ac:"#F59E0B",ac2:"#B45309",
+    hero:IB+"1544161515-4ab6ce6db874?auto=format&fit=crop&w=900&q=80",
+    trust:[["Печь на дровах","Мягкий кедровый пар"],["Банный чан","Под открытым небом"],["Пармастера","Старые традиции"]],
+    steps:[["Формат отдыха",[["Индивидуальный сруб",3500],["Сруб + банный чан",5500],["Общий разряд",1950]]],["Программа парения",[["Без пармастера",0],["Лёгкий пар (веники)",3500],["Медовый обряд",6500]]]],
+    extras:[["Самовар с травами",1200],["Дубовые веники (2 шт)",1400]],qlbl:"Количество часов:",
+    gal:[[IB+"1515377905703-c4788e51af15?auto=format&fit=crop&w=600&q=80","Сруб «Дух Тайги» • от 3 500 ₽/ч","Своя парная на дровах и купель"],[IB+"1540555700478-4be289fbecef?auto=format&fit=crop&w=600&q=80","Горячий чан • от 2 500 ₽","Хвойный запар на свежем воздухе"],[IB+"1600334089648-b0d9d3028eb2?auto=format&fit=crop&w=600&q=80","Авторское парение • от 3 500 ₽","Дубовые и пихтовые веники"]],
+    revs:[["Игорь В.","Лучший пар на дровах, после чана как заново родился."],["Ольга Т.","Брали сруб на 4 часа с медовым парением — полный восторг."],["Сергей Н.","Чистота идеальная, веники свежие, чай на травах топ."]]
+  },
+  auto:{name:"Автосервис",def:"PRO-MOTOR SERVICE",tag:"Автотехцентр",ac:"#F97316",ac2:"#C2410C",
+    hero:IB+"1486262715619-67b85e0b08d3?auto=format&fit=crop&w=900&q=80",
+    trust:[["Гарантия 1 год","На работы и запчасти"],["Диагностика","За 30 минут при вас"],["Свой склад","Расходники в наличии"]],
+    steps:[["Вид работ",[["Комплексная диагностика",1500],["Плановое ТО + масло",3800],["Ремонт ходовой",4500]]],["Класс авто",[["Легковой",0],["Кроссовер",1000],["Коммерческий",2000]]]],
+    extras:[["Развал-схождение 3D",2200],["Заправка кондиционера",2500]],qlbl:"Нормо-часы / узлы:",
+    gal:[[IB+"1530046339160-ce3e530c7d2f?auto=format&fit=crop&w=600&q=80","Компьютерная диагностика","Точный поиск неисправностей"],[IB+"1619642751034-765dfdf7c58e?auto=format&fit=crop&w=600&q=80","Плановое ТО • от 3 800 ₽","Оригинальные масла и фильтры"],[IB+"1517524008697-84bbe3c3fd98?auto=format&fit=crop&w=600&q=80","Ремонт подвески","Профессиональный инструмент и стенд"]],
+    revs:[["Максим Р.","Нашли стук за 15 минут, лишнего не накрутили."],["Виктор П.","Запчасти привезли за час, забрал машину в тот же день."],["Елена Д.","Всё показали на подъёмнике и согласовали смету заранее."]]
+  },
+  cleaning:{name:"Клининг",def:"ЧИСТОПРОФИ",tag:"Клининговая служба",ac:"#10B981",ac2:"#047857",
+    hero:IB+"1581578731548-c64695cc6952?auto=format&fit=crop&w=900&q=80",
+    trust:[["Эко-химия","Безопасно для детей"],["Страховка","Материальная защита"],["Оплата после","Приёмки результата"]],
+    steps:[["Тип уборки",[["Поддерживающая",2900],["Генеральная",5500],["После ремонта",7500]]],["Объект",[["Студия / 1-комн.",0],["2-комнатная",1500],["3+ комн. / дом",3200]]]],
+    extras:[["Мойка окон и балкона",2200],["Химчистка дивана",2800]],qlbl:"Кол-во санузлов / зон:",
+    gal:[[IB+"1584622650111-993a426fbf0a?auto=format&fit=crop&w=600&q=80","Генеральная уборка","Кухня, техника и санузлы до блеска"],[IB+"1527515637462-cff94eecc1ac?auto=format&fit=crop&w=600&q=80","Химчистка мебели","Удаление пятен и запахов на дому"],[IB+"1600585154340-be6161a56a0c?auto=format&fit=crop&w=600&q=80","После ремонта","Полное обеспыливание помещений"]],
+    revs:[["Анна К.","Отмыли квартиру после ремонта за один день, ни пылинки!"],["Светлана М.","Диван стал как новый, запаха химии вообще нет."],["Павел Г.","Пунктуальные клинеры, привезли весь инвентарь с собой."]]
+  },
+  barber:{name:"Барбершоп",def:"BLADE & GOLD",tag:"Барбершоп",ac:"#EAB308",ac2:"#A16207",
+    hero:IB+"1503951914875-452162b0f3f1?auto=format&fit=crop&w=900&q=80",
+    trust:[["Топ-мастера","Опыт от 5 лет"],["Косметика","Премиум-бренды"],["Атмосфера","Кофе и напитки включены"]],
+    steps:[["Услуга",[["Мужская стрижка",1800],["Стрижка + борода",2700],["Королевское бритьё",1600]]],["Мастер",[["Барбер",0],["Топ-барбер",600],["Бренд-барбер",1200]]]],
+    extras:[["Тонирование седины",1400],["Уход Black Mask",900]],qlbl:"Количество персон:",
+    gal:[[IB+"1599351431202-1e0f0137899a?auto=format&fit=crop&w=600&q=80","Классика и фейд","Идеальная геометрия стрижки"],[IB+"1621605815971-fbc98d665033?auto=format&fit=crop&w=600&q=80","Моделирование бороды","Опасная бритва и горячий компресс"],[IB+"1585747860715-2ba37e788b70?auto=format&fit=crop&w=600&q=80","Премиум уход","Стайлинг и подбор косметики"]],
+    revs:[["Артём С.","Лучший фейд в городе, стригусь только здесь."],["Денис В.","Бороду оформили идеально, сервис на уровне."],["Никита О.","Удобная запись без ожидания, отличный кофе."]]
+  },
+  grooming:{name:"Груминг",def:"PAW STUDIO",tag:"Груминг-студия",ac:"#EC4899",ac2:"#BE185D",
+    hero:IB+"1516734212186-a967f81ad0d7?auto=format&fit=crop&w=900&q=80",
+    trust:[["Без наркоза","Бережный подход"],["Косметика","Гипоаллергенная SPA"],["Фото питомца","После процедуры"]],
+    steps:[["Программа",[["Гигиенический уход",1600],["Полный комплекс",2500],["Экспресс-линька",2900]]],["Размер питомца",[["До 5 кг",0],["5–15 кг",600],["От 15 кг",1400]]]],
+    extras:[["УЗ-чистка зубов",1500],["SPA-маска для шерсти",800]],qlbl:"Количество питомцев:",
+    gal:[[IB+"1583511655857-d19b40a7a54e?auto=format&fit=crop&w=600&q=80","Комплексный груминг","Купание, сушка и породная стрижка"],[IB+"1560066984-138dadb4c035?auto=format&fit=crop&w=600&q=80","Экспресс-линька","До 90% меньше шерсти дома"],[IB+"1535930891776-0c2dfb7fda1a?auto=format&fit=crop&w=600&q=80","Уход за щенками","Мягкая адаптация без стресса"]],
+    revs:[["Марина Л.","Наш шпиц вышел как плюшевый мишка, ни капли стресса!"],["Юлия К.","После экспресс-линьки дома наконец-то нет шерсти."],["Ирина П.","Очень ласковые мастера, собака сама бежит в студию."]]
+  },
+  studio:{name:"Звукозапись",def:"NEON SOUND LAB",tag:"Студия звукозаписи",ac:"#D946EF",ac2:"#86198F",
+    hero:IB+"1598488035139-bdbb2231ce04?auto=format&fit=crop&w=900&q=80",
+    trust:[["Топ-тракт","Neumann & UAD"],["Звукорежиссёр","Помощь на записи"],["Релиз за 48ч","Сведение и мастеринг"]],
+    steps:[["Услуга",[["Запись вокала (1 ч)",1500],["Сведение + мастеринг",4500],["Песня под ключ",9500]]],["Пакет",[["Стандарт",0],["Тюн вокала вручную",2000],["Аналоговый мастеринг",3000]]]],
+    extras:[["Дистрибуция на площадки",1500],["Сниппет / видео для Reels",2500]],qlbl:"Часов в студии:",
+    gal:[[IB+"1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=600&q=80","Вокальная кабина","Идеальная акустика без отражений"],[IB+"1470225620780-dba8ba36b745?auto=format&fit=crop&w=600&q=80","Сведение и мастеринг","Коммерческое звучание трека"],[IB+"1514320291840-2e0a9bf2a9ae?auto=format&fit=crop&w=600&q=80","Песня в подарок","Текст, бит, запись и обработка"]],
+    revs:[["Кирилл Б.","Записали трек за 2 часа, звучит плотно как у топов."],["Алина Р.","Делала песню мужу на годовщину — звукорежиссёр всё вытянул!"],["Влад Т.","Лучший микрофонный тракт за эти деньги."]]
+  },
+  loft:{name:"Аренда лофта",def:"URBAN LOFT SPACE",tag:"Лофт-пространство",ac:"#FB923C",ac2:"#C2410C",
+    hero:IB+"1519167758481-83f550bb49b3?auto=format&fit=crop&w=900&q=80",
+    trust:[["Шуметь 24/7","Без ограничений"],["Своя еда","Без пробкового сбора"],["Звук и свет","Всё уже включено"]],
+    steps:[["Формат",[["День рождения",3000],["Вечеринка с друзьями",3500],["Корпоратив / съёмка",4500]]],["Зал",[["Loft 70 м² (до 20 чел)",0],["Grand 140 м² (до 45 чел)",2000]]]],
+    extras:[["Караоке + 2 микрофона",1500],["Уборка после праздника",2500]],qlbl:"Часов аренды:",
+    gal:[[IB+"1533174072545-7a4b6ad7a6c3?auto=format&fit=crop&w=600&q=80","Клубный звук и свет","Лазеры, дым и мощная акустика"],[IB+"1517457373958-b7bdd4587205?auto=format&fit=crop&w=600&q=80","Лаунж-зона и бар","Мягкие диваны, холодильник и посуда"],[IB+"1464366400600-7168b8af9bc3?auto=format&fit=crop&w=600&q=80","Игровая и проектор","PlayStation 5 и экран 3 метра"]],
+    revs:[["Дарья М.","Отмечали ДР до 4 утра, звук пушка, никто не мешал."],["Роман К.","Удобно, что можно со своей едой и напитками без доплат."],["Ксения В.","Стильный интерьер, фотки получились просто огонь."]]
+  },
+  repair:{name:"Ремонт телефонов",def:"ICEFIX SERVICE",tag:"Сервисный центр",ac:"#06B6D4",ac2:"#0E7490",
+    hero:IB+"1512499617640-c74ae3a79d37?auto=format&fit=crop&w=900&q=80",
+    trust:[["За 30 минут","Ремонт при вас"],["Гарантия 1 год","На экран и АКБ"],["Данные целы","Без сброса памяти"]],
+    steps:[["Поломка",[["Замена аккумулятора",2400],["Замена дисплея",4900],["Ремонт разъёма / воды",1900]]],["Устройство",[["iPhone",500],["Samsung / Android",0],["iPad / Планшет",1200]]]],
+    extras:[["Бронестекло в подарок",0],["Чистка динамиков",600]],qlbl:"Количество устройств:",
+    gal:[[IB+"1581092160607-ee22621dd758?auto=format&fit=crop&w=600&q=80","Замена дисплея • от 4 900 ₽","Оригинальные матрицы с True Tone"],[IB+"1591799264318-7e6ef8ddb7ea?auto=format&fit=crop&w=600&q=80","Замена АКБ • 25 минут","100% ёмкость без ошибок в настройках"],[IB+"1581092918056-0c4c3acd3789?auto=format&fit=crop&w=600&q=80","Пайка плат и BGA","Восстановление плат после попадания влаги"]],
+    revs:[["Тимур А.","Поменяли экран на iPhone за 25 минут прямо при мне."],["Евгений С.","Спасли телефон после воды, все фотки сохранились."],["Наталья Б.","Честная диагностика, почистили разъём за 500 руб вместо замены."]]
+  },
+  ceilings:{name:"Потолки",def:"SKYLINE ПОТОЛКИ",tag:"Монтаж потолков",ac:"#38BDF8",ac2:"#0369A1",
+    hero:IB+"1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=80",
+    trust:[["Без запаха","Премиум полотна MSD"],["Чистый монтаж","Перфораторы с пылесосом"],["Гарантия 15 лет","По договору"]],
+    steps:[["Профиль и полотно",[["Матовый классик",750],["Теневой EuroKRAAB",1250],["Световые линии",1850]]],["Сложность",[["Стандартная комната",0],["Парящий с подсветкой",3500]]]],
+    extras:[["Установка светильников (6 шт)",2400],["Ниша под карниз",1800]],qlbl:"Площадь потолка (м²):",
+    gal:[[IB+"1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=600&q=80","Теневой профиль EuroKRAAB","Идеально ровный зазор без плинтуса"],[IB+"1600210492486-724fe5c67fb0?auto=format&fit=crop&w=600&q=80","Световые линии","Современное основное освещение"],[IB+"1600585154526-990dced4db0d?auto=format&fit=crop&w=600&q=80","Парящий потолок","Мягкая контурная LED-подсветка"]],
+    revs:[["Олег Ж.","Сделали двушку за один день, после себя оставили чистоту."],["Татьяна К.","Теневой профиль смотрится как гипсокартон, но в 3 раза дешевле."],["Руслан М.","Замерщик приехал в день обращения, цена не изменилась."]]
+  }
 };
-if(/клининг|уборк|химчист/.test(low)){
-  theme={ac:'#10B981',ac2:'#059669',hero:IB+"1581578731548-c64695cc6952?auto=format&fit=crop&w=900&q=80",
-    gal:[[IB+"1584622650111-993a426fbf0a?auto=format&fit=crop&w=600&q=80","Генеральная уборка","Идеальная чистота кухни и жилых комнат"],[IB+"1527515637462-cff94eecc1ac?auto=format&fit=crop&w=600&q=80","Химчистка мебели","Удаление пятен гипоаллергенной химией"],[IB+"1600585154340-be6161a56a0c?auto=format&fit=crop&w=600&q=80","После ремонта","Обеспыливание и мойка окон"]],
-    cats:{"Квартиры и дома":[["Поддерживающая уборка",2900],["Генеральная уборка",5900],["После ремонта",7900]],"Химчистка и окна":[["Химчистка дивана",3200],["Химчистка матраса",2500],["Мойка окон и балкона",2800]]}};
-}else if(/авто|детейлинг|оклейк|мойк|шино/.test(low)){
-  theme={ac:'#F59E0B',ac2:'#D97706',hero:IB+"1601362840469-51e4d8d58785?auto=format&fit=crop&w=900&q=80",
-    gal:[[IB+"1607860108855-64acf2078ed9?auto=format&fit=crop&w=600&q=80","Полировка и керамика","Зеркальный блеск кузова"],[IB+"1507136566006-cfc505b114fc?auto=format&fit=crop&w=600&q=80","Детейлинг салона","Химчистка кожи и алькантары"],[IB+"1492144534655-ae79c964c9d7?auto=format&fit=crop&w=600&q=80","Бронеплёнка","Оклейка зон риска полиуретаном"]],
-    cats:{"Детейлинг и кузов":[["Комплексная химчистка",6500],["Полировка + керамика",14000],["Оклейка зон риска",9000]],"Сервис и уход":[["Детейлинг-мойка 3 фазы",2200],["Защита кожи и стёкол",3800],["Предпродажная подготовка",11500]]}};
-}else if(/бан|саун|спа|массаж/.test(low)){
-  theme={ac:'#FB923C',ac2:'#EA580C',hero:IB+"1544161515-4ab6ce6db874?auto=format&fit=crop&w=900&q=80",
-    gal:[[IB+"1515377905703-c4788e51af15?auto=format&fit=crop&w=600&q=80","Парная на дровах","Мягкий пар и дубовые веники"],[IB+"1540555700478-4be289fbecef?auto=format&fit=crop&w=600&q=80","Зона отдыха и чан","Тёплый банный чан под открытым небом"],[IB+"1600334089648-b0d9d3028eb2?auto=format&fit=crop&w=600&q=80","Спа-программы","Авторское парение и массаж"]],
-    cats:{"Аренда и парная":[["Аренда комплекса (1 час)",2500],["Пакет 3 часа + чан",8900],["Безлимит на компанию",14000]],"Парение и СПА":[["Парение с банщиком",4000],["Спа-программа релакс",5500],["Набор веников и травы",1500]]}};
-}else if(/груминг|собак|стрижк|барбер|красот/.test(low)){
-  theme={ac:'#A855F7',ac2:'#7E22CE',hero:IB+"1516734212186-a967f81ad0d7?auto=format&fit=crop&w=900&q=80",
-    gal:[[IB+"1583511655857-d19b40a7a54e?auto=format&fit=crop&w=600&q=80","Бережный груминг","Работаем без стресса с заботой"],[IB+"1503951914875-452162b0f3f1?auto=format&fit=crop&w=600&q=80","Стильные стрижки","Подбор образа и премиум-косметика"],[IB+"1560066984-138dadb4c035?auto=format&fit=crop&w=600&q=80","Уход и SPA","Профессиональный уход и маски"]],
-    cats:{"Основные услуги":[["Базовый уход / стрижка",1800],["Полный комплекс",2900],["Экспресс-линька / укладка",2400]],"Доп. уход":[["Гигиенический комплекс",1400],["SPA-уход и маска",1600],["Подготовка к выставке",4500]]}};
-}else if(/звук|студи|фото|лофт/.test(low)){
-  theme={ac:'#EC4899',ac2:'#DB2777',hero:IB+"1598488035139-bdbb2231ce04?auto=format&fit=crop&w=900&q=80",
-    gal:[[IB+"1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=600&q=80","Топовое оборудование","Профессиональный звук и свет"],[IB+"1519167758481-83f550bb49b3?auto=format&fit=crop&w=600&q=80","Стильные залы","Пространства для съёмок и записи"],[IB+"1470225620780-dba8ba36b745?auto=format&fit=crop&w=600&q=80","Работа под ключ","От идеи до готового релиза"]],
-    cats:{"Аренда и запись":[["Аренда / запись (1 час)",1500],["Пакет 3 часа выгодно",4000],["Ночной безлимит",6500]],"Под ключ":[["Сведение и мастеринг",4500],["Фотосессия / клип",7500],["Мероприятие под ключ",12000]]}};
+const u=new URLSearchParams(location.search);
+let rawN=u.get('n')||'',c=u.get('c')||'',p=u.get('p')||'',t=u.get('t')||'',bid=u.get('bid')||'';
+if(!rawN){
+  let slug=decodeURIComponent(location.pathname.split('/').pop().replace('.html',''));
+  if(slug&&slug!=='index'&&slug!=='404'&&!/^\d+$/.test(slug)&&!slug.includes('download')){
+    let parts=slug.split('-');
+    if(!c&&parts[0])c=parts[0][0].toUpperCase()+parts[0].slice(1);
+    rawN=parts.slice(1).join(' ');
+  }
+}
+let cleanN=rawN.split(/[|\/—–]/)[0].trim();
+if(cleanN.length<2)cleanN=rawN.trim();
+
+function detectKey(str){
+  let s=str.toLowerCase();
+  if(/детейлинг|керамик|полиров|оклейк/.test(s))return 'detailing';
+  if(/бан|саун|спа|пар/.test(s))return 'sauna';
+  if(/авто|сервис|сто|шино|мойк/.test(s))return 'auto';
+  if(/клининг|уборк|химчист/.test(s))return 'cleaning';
+  if(/барбер|парикмах/.test(s))return 'barber';
+  if(/груминг|собак|стрижк/.test(s))return 'grooming';
+  if(/звук|студи|вокал/.test(s))return 'studio';
+  if(/лофт|праздник/.test(s))return 'loft';
+  if(/ремонт.*тел|iphone|сервисн/.test(s))return 'repair';
+  if(/потолк/.test(s))return 'ceilings';
+  return 'detailing';
 }
 
-document.documentElement.style.setProperty('--ac',theme.ac);
-document.documentElement.style.setProperty('--ac2',theme.ac2);
-document.title=n+(c?' — '+c:'');
-document.getElementById('bn').innerText=n;
-document.getElementById('bt').innerText='● '+(t||'Официальный сервис')+(c?' • '+c:'');
-document.getElementById('bh').innerText=n+(c?' — профессиональный сервис в г. '+c:'');
-document.getElementById('bc').innerText='📍 г. '+(c||'Ваш город')+(p?'  |  📞 '+p:'');
-document.getElementById('himg').src=theme.hero;
+let curKey=NICHES[t]?t:detectKey(cleanN+' '+t);
+let selVals=[0,0];
 
-const gg=document.getElementById('gal-grid');
-theme.gal.forEach(g=>{gg.innerHTML+=`<div class='gal'><img src='${g[0]}' alt='${g[1]}'><div class='gal-b'><b>${g[1]}</b><span>${g[2]}</span></div></div>`;});
-
-let cur=0;
-const tabsEl=document.getElementById('cat-tabs'),sl=document.getElementById('srv-list');
-function renderCat(cn){
-  sl.innerHTML='';const items=theme.cats[cn];cur=items[0][1];
-  items.forEach((s,i)=>{
-    let b=document.createElement('button');b.className='sb'+(i===0?' a':'');
-    b.innerHTML=`<span>${s[0]}</span><span>${s[1].toLocaleString('ru-RU')} ₽</span>`;
-    b.onclick=()=>{document.querySelectorAll('.sb').forEach(x=>x.classList.remove('a'));b.classList.add('a');cur=s[1];upd();};
-    sl.appendChild(b);
-  });upd();
+const nbar=document.getElementById('niche-bar');
+if(cleanN){nbar.style.display='none';}
+else{
+  Object.keys(NICHES).forEach(k=>{
+    let b=document.createElement('button');
+    b.className='nb-btn'+(k===curKey?' a':'');
+    b.innerText=NICHES[k].name;
+    b.onclick=()=>{document.querySelectorAll('.nb-btn').forEach(x=>x.classList.remove('a'));b.classList.add('a');applyNiche(k);};
+    nbar.appendChild(b);
+  });
 }
-Object.keys(theme.cats).forEach((cn,idx)=>{
-  let tb=document.createElement('button');tb.className='tab'+(idx===0?' a':'');tb.innerText=cn;
-  tb.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('a'));tb.classList.add('a');renderCat(cn);};
-  tabsEl.appendChild(tb);
-});
-renderCat(Object.keys(theme.cats)[0]);
 
+function applyNiche(k){
+  curKey=k;
+  const D=NICHES[k];
+  const brand=cleanN?cleanN[0].toUpperCase()+cleanN.slice(1):D.def;
+  const city=c?c[0].toUpperCase()+c.slice(1):'Москва';
+  document.documentElement.style.setProperty('--ac',D.ac);
+  document.documentElement.style.setProperty('--ac2',D.ac2);
+  document.title=brand+' — '+D.tag+' в г. '+city;
+  document.getElementById('bn').innerText=brand;
+  document.getElementById('bt').innerText='● '+D.tag+' • '+city;
+  document.getElementById('bh').innerText=brand+' — '+D.tag.toLowerCase()+' в г. '+city;
+  document.getElementById('himg').src=D.hero;
+  document.getElementById('bc').innerText='📍 г. '+city+(p?'  |  📞 '+p:'  |  Ежедневно 09:00–21:00');
+  document.getElementById('qlbl').innerText=D.qlbl;
+  document.getElementById('qr').value=k==='ceilings'?18:1;
+  document.getElementById('qr').max=k==='ceilings'?80:8;
+
+  document.getElementById('trust-box').innerHTML=D.trust.map(x=>`<div class='tr-i'><div class='tr-n'>${x[0]}</div><div class='tr-t'>${x[1]}</div></div>`).join('');
+  document.getElementById('gal-grid').innerHTML=D.gal.map(x=>`<div class='gal'><img src='${x[0]}' alt='${x[1]}'><div class='gal-b'><b>${x[1]}</b><span>${x[2]}</span></div></div>`).join('');
+  document.getElementById('rev-grid').innerHTML=D.revs.map(x=>`<div class='rev'><div class='rev-h'><span>${x[0]}</span><span style='color:var(--ac)'>★★★★★</span></div><p class='rev-p'>${x[1]}</p></div>`).join('');
+
+  selVals=[D.steps[0][1][0][1],D.steps[1][1][0][1]];
+  document.getElementById('steps-box').innerHTML=D.steps.map((st,si)=>`<div class='step-lbl'>${st[0]}</div><div class='opt-grid' id='sg-${si}'>${st[1].map((o,oi)=>`<button class='ob${oi===0?' a':''}' onclick='pick(${si},${oi},${o[1]})'>${o[0]}<small>${o[1]===0?'Включено':(o[1]>0?'+ ':'')+o[1].toLocaleString('ru-RU')+' ₽'}</small></button>`).join('')}</div>`).join('');
+  document.getElementById('extras-box').innerHTML=D.extras.map(ex=>`<label class='chk'><span><input type='checkbox' value='${ex[1]}' onchange='upd()'>${ex[0]}</span><b>+${ex[1].toLocaleString('ru-RU')} ₽</b></label>`).join('');
+  upd();
+}
+
+function pick(si,oi,val){
+  document.querySelectorAll('#sg-'+si+' .ob').forEach((b,idx)=>b.classList.toggle('a',idx===oi));
+  selVals[si]=val;upd();
+}
 function upd(){
   let q=parseInt(document.getElementById('qr').value),add=0;
-  document.querySelectorAll('.chk input:checked').forEach(x=>add+=parseInt(x.value));
-  document.getElementById('qv').innerText=q;document.getElementById('tp').innerText=(cur*q+add).toLocaleString('ru-RU')+' ₽';
+  document.querySelectorAll('#extras-box input:checked').forEach(x=>add+=parseInt(x.value));
+  document.getElementById('qv').innerText=q;
+  let base=curKey==='ceilings'?(selVals[0]*q+selVals[1]+add):((selVals[0]+selVals[1])*q+add);
+  document.getElementById('tp').innerText=base.toLocaleString('ru-RU')+' ₽';
 }
 function sendLead(){
-  let v=document.getElementById('inp-p').value.trim();if(!v){document.getElementById('inp-p').focus();return;}
-  document.getElementById('mtxt').innerText='Заявка для «'+n+'» на сумму '+document.getElementById('tp').innerText+' принята. Свяжемся: '+v;
+  let nm=document.getElementById('inp-n').value.trim()||'Клиент';
+  let ph=document.getElementById('inp-p').value.trim();
+  if(!ph){document.getElementById('inp-p').focus();return;}
+  let sum=document.getElementById('tp').innerText;
+  let brand=document.getElementById('bn').innerText;
+  document.getElementById('tg-preview').innerHTML=`<b>🔔 Новая заявка с сайта (${brand})</b><br>👤 <b>Клиент:</b> ${nm}<br>📞 <b>Контакт:</b> ${ph}<br>💰 <b>Расчёт калькулятора:</b> ${sum}<br>⏰ <b>Статус:</b> Ожидает подтверждения в Mini App`;
   document.getElementById('mod').style.display='flex';
 }
+applyNiche(curKey);
 </script></body></html>
