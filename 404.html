@@ -2209,7 +2209,7 @@ style="position:fixed;left:50%;bottom:max(24px,env(safe-area-inset-bottom));tran
   var t = (p.get('t') && DB[p.get('t')]) ? p.get('t') : 'detailing';
   var brand = p.get('n') || 'APEX STUDIO';
   var city = p.get('c') || 'Москва';
-  var s =;
+  var s = new Array(0, 0);
 
   function draw() {
     var d = DB[t];
