@@ -1,269 +1,2721 @@
-<!DOCTYPE html><html lang='ru'><head><meta charset='UTF-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Сервис</title><link href='https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700;800&family=Manrope:wght@400;500;600;700&display=swap' rel='stylesheet'><style>:root{--ac:#3B82F6;--ac2:#1D4ED8;--bg:#05070C;--card:#0D111A;--card2:#141A27;--txt:#F8FAFC;--mut:#94A3B8;--brd:rgba(255,255,255,0.09)}
-*{box-sizing:border-box;margin:0;padding:0}
-html,body{max-width:100%;overflow-x:hidden;scroll-behavior:smooth;background:var(--bg);color:var(--txt);font-family:'Manrope',sans-serif;line-height:1.55}
-.bg-grid{position:fixed;inset:0;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:42px 42px;pointer-events:none;z-index:0}
-.orb{position:fixed;border-radius:50%;filter:blur(95px);opacity:.22;pointer-events:none;z-index:0;animation:flt 11s ease-in-out infinite alternate}
-.orb1{width:440px;height:440px;background:var(--ac);top:-120px;left:-100px}
-.orb2{width:400px;height:400px;background:var(--ac2);bottom:-120px;right:-80px;animation-delay:-5s}
-@keyframes flt{0%{transform:translate(0,0) scale(1)}100%{transform:translate(45px,35px) scale(1.12)}}
-.niche-bar{position:relative;z-index:30;background:#0A0D14;border-bottom:1px solid var(--brd);padding:8px 12px;display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
-.nb-btn{background:var(--card2);border:1px solid var(--brd);color:var(--mut);padding:6px 11px;border-radius:9px;font-size:11px;font-weight:700;cursor:pointer}
-.nb-btn.a{background:var(--ac);color:#05070C;border-color:var(--ac)}
-.wrap{position:relative;z-index:1;max-width:1160px;margin:0 auto;padding:16px 16px 80px}
-.nav{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 18px;background:rgba(13,17,26,.86);backdrop-filter:blur(14px);border:1px solid var(--brd);border-radius:18px;margin-bottom:24px;position:sticky;top:10px;z-index:25}
-.logo{font-family:'Unbounded',sans-serif;font-size:14px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:210px}
-.nav-links{display:none;gap:18px}@media(min-width:820px){.nav-links{display:flex}}
-.nav-links a{color:var(--mut);text-decoration:none;font-size:13px;font-weight:600}.nav-links a:hover{color:var(--txt)}
-.nav-btn{background:var(--ac);color:#05070C;text-decoration:none;font-size:12px;font-weight:800;padding:9px 14px;border-radius:11px;white-space:nowrap}
-.hero{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;align-items:start}
-@media(min-width:920px){.hero{grid-template-columns:minmax(0,1.25fr) minmax(0,.95fr)}}
-.badge{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--ac);background:rgba(255,255,255,.04);border:1px solid var(--brd);padding:6px 13px;border-radius:99px;margin-bottom:12px}
-h1{font-family:'Unbounded',sans-serif;font-size:clamp(24px,4.2vw,42px);line-height:1.13;margin-bottom:12px;word-break:break-word}
-.sub{color:var(--mut);font-size:15px;margin-bottom:18px}
-.hero-btns{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
-.btn-p{background:linear-gradient(135deg,var(--ac),var(--ac2));color:#05070C;text-decoration:none;padding:12px 18px;border-radius:13px;font-family:'Unbounded',sans-serif;font-size:12px;font-weight:800}
-.btn-s{background:var(--card);border:1px solid var(--brd);color:var(--txt);text-decoration:none;padding:12px 16px;border-radius:13px;font-size:13px;font-weight:700}
-.hero-img{width:100%;height:210px;border-radius:18px;overflow:hidden;border:1px solid var(--brd);margin-bottom:16px;position:relative;background:var(--card2)}
-.hero-img img{width:100%;height:100%;object-fit:cover;display:block}
-.hero-cap{position:absolute;bottom:10px;left:10px;right:10px;background:rgba(5,7,12,.82);backdrop-filter:blur(8px);border:1px solid var(--brd);border-radius:11px;padding:8px 12px;font-size:12px;display:flex;justify-content:space-between}
-.trust{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:16px}
-.tr-i{background:var(--card);border:1px solid var(--brd);border-radius:14px;padding:12px 8px;text-align:center}
-.tr-n{font-family:'Unbounded',sans-serif;font-size:14px;font-weight:800;color:var(--ac);margin-bottom:3px}.tr-t{font-size:11px;color:var(--mut)}
-.card{background:rgba(13,17,26,.94);backdrop-filter:blur(10px);border:1px solid var(--brd);border-radius:20px;padding:20px;margin-bottom:16px;box-shadow:0 20px 45px rgba(0,0,0,.45);min-width:0}
-h2{font-family:'Unbounded',sans-serif;font-size:17px;margin-bottom:12px}
-.step-lbl{font-size:12px;color:var(--mut);font-weight:700;margin:12px 0 7px;text-transform:uppercase;letter-spacing:.04em}
-.opt-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
-.ob{background:var(--card2);border:1px solid var(--brd);color:var(--txt);padding:11px 12px;border-radius:12px;font-size:12px;font-weight:700;cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:3px;min-width:0}
-.ob small{font-size:11px;color:var(--ac);font-weight:700}
-.ob.a{border-color:var(--ac);background:rgba(255,255,255,.06);box-shadow:0 0 0 1px var(--ac)}
-.chk{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;background:var(--card2);border:1px solid var(--brd);border-radius:11px;margin-bottom:7px;font-size:12px;cursor:pointer;gap:8px}
-.chk input{accent-color:var(--ac);width:16px;height:16px;margin-right:8px;flex-shrink:0}
-.tb{display:flex;justify-content:space-between;align-items:center;background:rgba(0,0,0,.45);border:1px solid var(--brd);padding:14px;border-radius:13px;margin:14px 0}
-.tn{font-family:'Unbounded',sans-serif;font-size:22px;color:var(--ac)}
-input[type=text]{width:100%;padding:13px 14px;border-radius:12px;border:1px solid var(--brd);background:var(--card2);color:var(--txt);font-size:14px;margin-bottom:9px;outline:none}
-.cta{width:100%;padding:15px;border:none;border-radius:13px;background:linear-gradient(135deg,var(--ac),var(--ac2));color:#05070C;font-family:'Unbounded',sans-serif;font-size:13px;font-weight:800;cursor:pointer}
-.sec{margin-top:24px}.grid3{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}@media(min-width:760px){.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.gal{background:var(--card);border:1px solid var(--brd);border-radius:16px;overflow:hidden}.gal img{width:100%;height:145px;object-fit:cover;display:block}
-.gal-b{padding:13px}.gal-b b{display:block;font-size:13px;margin-bottom:3px}.gal-b span{font-size:12px;color:var(--mut)}
-.rev{background:var(--card);border:1px solid var(--brd);border-radius:16px;padding:16px}.rev-h{display:flex;justify-content:space-between;margin-bottom:6px;font-weight:700;font-size:13px}.rev-p{font-size:12px;color:var(--mut)}
-.foot{margin-top:22px;padding:16px 18px;background:var(--card);border:1px solid var(--brd);border-radius:16px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;font-size:13px;color:var(--mut)}
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.8);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:16px;z-index:60}
-.mbox{background:var(--card);border:1px solid var(--ac);border-radius:20px;padding:22px;max-width:390px;width:100%}
-.tg-mock{background:#17212B;border-radius:14px;padding:14px;margin:14px 0;text-align:left;font-size:12px;line-height:1.5;border-left:3px solid var(--ac)}
-</style></head><body><div class='bg-grid'></div><div class='orb orb1'></div><div class='orb orb2'></div>
-<div class='niche-bar' id='niche-bar'></div>
-<div class='wrap'>
-  <div class='nav'>
-    <div class='logo' id='bn'>Сервис</div>
-    <div class='nav-links'><a href='#calc'>Калькулятор</a><a href='#gallery'>Работы</a><a href='#reviews'>Отзывы</a></div>
-    <a href='#calc' class='nav-btn'>Рассчитать цену</a>
-  </div>
-  <div class='hero'>
-    <div>
-      <div class='badge' id='bt'>● Онлайн-расчёт</div>
-      <h1 id='bh'>Премиальный сервис</h1>
-      <p class='sub' id='bsub'>Точный расчёт стоимости за 30 секунд. Фиксируем цену до начала работ и даём официальную гарантию.</p>
-      <div class='hero-btns'><a href='#calc' class='btn-p'>Рассчитать стоимость</a><a href='#gallery' class='btn-s'>Примеры работ</a></div>
-      <div class='hero-img'><img id='himg' src='' alt='Фото'><div class='hero-cap'><span>★ 4.9 Рейтинг клиентов</span><span style='color:var(--ac);font-weight:700'>Свободные окна сегодня</span></div></div>
-      <div class='trust' id='trust-box'></div>
-    </div>
-    <div class='card' id='calc'>
-      <h2>Соберите услугу</h2>
-      <div id='steps-box'></div>
-      <div class='step-lbl'>Дополнительно</div>
-      <div id='extras-box'></div>
-      <div style='display:flex;justify-content:space-between;font-size:12px;color:var(--mut);margin-top:12px'><span id='qlbl'>Объём / часы:</span><b style='color:var(--txt)' id='qv'>1</b></div>
-      <input type='range' id='qr' min='1' max='8' value='1' style='width:100%;accent-color:var(--ac);margin:7px 0' oninput='upd()'>
-      <div class='tb'><span>Итоговая стоимость:</span><span class='tn' id='tp'>0 ₽</span></div>
-      <input type='text' id='inp-n' placeholder='Ваше имя'>
-      <input type='text' id='inp-p' placeholder='Телефон +7 (___) ___-__-__ или @Telegram'>
-      <button class='cta' onclick='sendLead()'>Зафиксировать цену и записаться</button>
-    </div>
-  </div>
-  <div class='sec' id='gallery'><h2>Примеры работ и пакеты</h2><div class='grid3' id='gal-grid'></div></div>
-  <div class='sec' id='reviews'><h2>Что говорят клиенты</h2><div class='grid3' id='rev-grid'></div></div>
-  <div class='foot'><span id='bc'>📍 Работаем ежедневно 09:00–21:00</span><a href='#calc' class='nav-btn'>Записаться онлайн</a></div>
-</div>
-<div class='modal' id='mod' onclick='this.style.display="none"'>
-  <div class='mbox' onclick='event.stopPropagation()'>
-    <div style='font-size:12px;color:var(--ac);font-weight:800;text-transform:uppercase;margin-bottom:4px'>Предпросмотр Telegram Mini App</div>
-    <h2 style='margin-bottom:6px'>Так заявка прилетит владельцу</h2>
-    <div class='tg-mock' id='tg-preview'></div>
-    <button class='cta' onclick='document.getElementById("mod").style.display="none"'>Понятно, закрыть</button>
-  </div>
-</div>
-<script>const IB="https://images."+"https://unsplash.com";
-const NICHES={
-  detailing:{name:"Детейлинг",def:"APEX DETAILING",tag:"Детейлинг-центр",ac:"#3B82F6",ac2:"#1D4ED8",
-    hero:IB+"1601362840469-51e4d8d58785?auto=format&fit=crop&w=900&q=80",
-    trust:[["До 5 лет","Гарантия на керамику"],["Фикс-прайс","Цена без сюрпризов"],["Фотоотчёт","По каждому этапу"]],
-    steps:[["Что делаем",[["Химчистка салона",6500],["Полировка кузова",12000],["Керамика 2 слоя",18000]]],["Класс авто",[["Седан",0],["Кроссовер",2500],["Внедорожник",4500]]]],
-    extras:[["Чистка потолка",2000],["Озонация салона",1500]],qlbl:"Доп. зоны / слои:",
-    gal:[[IB+"1607860108855-64acf2078ed9?auto=format&fit=crop&w=600&q=80","Керамика в 2 слоя • от 18 000 ₽","Глубокий глянец и гидрофоб"],[IB+"1507136566006-cfc505b114fc?auto=format&fit=crop&w=600&q=80","Химчистка салона • от 6 500 ₽","Кожа, алькантара и пластик"],[IB+"1492144534655-ae79c964c9d7?auto=format&fit=crop&w=600&q=80","Бронеплёнка • от 14 000 ₽","Защита зон риска полиуретаном"]],
-    revs:[["Андрей К.","Сделали керамику, вода скатывается, фотоотчёт присылали каждый этап."],["Мария С.","Цену назвали точно в калькуляторе, убрали все царапины."],["Дмитрий Л.","Химчистка после поездки с собакой — ни следа и ни запаха."]]
-  },
-  sauna:{name:"Бани / СПА",def:"ТАЁЖНЫЙ ПАР",tag:"Банный комплекс",ac:"#F59E0B",ac2:"#B45309",
-    hero:IB+"1544161515-4ab6ce6db874?auto=format&fit=crop&w=900&q=80",
-    trust:[["Печь на дровах","Мягкий кедровый пар"],["Банный чан","Под открытым небом"],["Пармастера","Старые традиции"]],
-    steps:[["Формат отдыха",[["Индивидуальный сруб",3500],["Сруб + банный чан",5500],["Общий разряд",1950]]],["Программа парения",[["Без пармастера",0],["Лёгкий пар (веники)",3500],["Медовый обряд",6500]]]],
-    extras:[["Самовар с травами",1200],["Дубовые веники (2 шт)",1400]],qlbl:"Количество часов:",
-    gal:[[IB+"1515377905703-c4788e51af15?auto=format&fit=crop&w=600&q=80","Сруб «Дух Тайги» • от 3 500 ₽/ч","Своя парная на дровах и купель"],[IB+"1540555700478-4be289fbecef?auto=format&fit=crop&w=600&q=80","Горячий чан • от 2 500 ₽","Хвойный запар на свежем воздухе"],[IB+"1600334089648-b0d9d3028eb2?auto=format&fit=crop&w=600&q=80","Авторское парение • от 3 500 ₽","Дубовые и пихтовые веники"]],
-    revs:[["Игорь В.","Лучший пар на дровах, после чана как заново родился."],["Ольга Т.","Брали сруб на 4 часа с медовым парением — полный восторг."],["Сергей Н.","Чистота идеальная, веники свежие, чай на травах топ."]]
-  },
-  auto:{name:"Автосервис",def:"PRO-MOTOR SERVICE",tag:"Автотехцентр",ac:"#F97316",ac2:"#C2410C",
-    hero:IB+"1486262715619-67b85e0b08d3?auto=format&fit=crop&w=900&q=80",
-    trust:[["Гарантия 1 год","На работы и запчасти"],["Диагностика","За 30 минут при вас"],["Свой склад","Расходники в наличии"]],
-    steps:[["Вид работ",[["Комплексная диагностика",1500],["Плановое ТО + масло",3800],["Ремонт ходовой",4500]]],["Класс авто",[["Легковой",0],["Кроссовер",1000],["Коммерческий",2000]]]],
-    extras:[["Развал-схождение 3D",2200],["Заправка кондиционера",2500]],qlbl:"Нормо-часы / узлы:",
-    gal:[[IB+"1530046339160-ce3e530c7d2f?auto=format&fit=crop&w=600&q=80","Компьютерная диагностика","Точный поиск неисправностей"],[IB+"1619642751034-765dfdf7c58e?auto=format&fit=crop&w=600&q=80","Плановое ТО • от 3 800 ₽","Оригинальные масла и фильтры"],[IB+"1517524008697-84bbe3c3fd98?auto=format&fit=crop&w=600&q=80","Ремонт подвески","Профессиональный инструмент и стенд"]],
-    revs:[["Максим Р.","Нашли стук за 15 минут, лишнего не накрутили."],["Виктор П.","Запчасти привезли за час, забрал машину в тот же день."],["Елена Д.","Всё показали на подъёмнике и согласовали смету заранее."]]
-  },
-  cleaning:{name:"Клининг",def:"ЧИСТОПРОФИ",tag:"Клининговая служба",ac:"#10B981",ac2:"#047857",
-    hero:IB+"1581578731548-c64695cc6952?auto=format&fit=crop&w=900&q=80",
-    trust:[["Эко-химия","Безопасно для детей"],["Страховка","Материальная защита"],["Оплата после","Приёмки результата"]],
-    steps:[["Тип уборки",[["Поддерживающая",2900],["Генеральная",5500],["После ремонта",7500]]],["Объект",[["Студия / 1-комн.",0],["2-комнатная",1500],["3+ комн. / дом",3200]]]],
-    extras:[["Мойка окон и балкона",2200],["Химчистка дивана",2800]],qlbl:"Кол-во санузлов / зон:",
-    gal:[[IB+"1584622650111-993a426fbf0a?auto=format&fit=crop&w=600&q=80","Генеральная уборка","Кухня, техника и санузлы до блеска"],[IB+"1527515637462-cff94eecc1ac?auto=format&fit=crop&w=600&q=80","Химчистка мебели","Удаление пятен и запахов на дому"],[IB+"1600585154340-be6161a56a0c?auto=format&fit=crop&w=600&q=80","После ремонта","Полное обеспыливание помещений"]],
-    revs:[["Анна К.","Отмыли квартиру после ремонта за один день, ни пылинки!"],["Светлана М.","Диван стал как новый, запаха химии вообще нет."],["Павел Г.","Пунктуальные клинеры, привезли весь инвентарь с собой."]]
-  },
-  barber:{name:"Барбершоп",def:"BLADE & GOLD",tag:"Барбершоп",ac:"#EAB308",ac2:"#A16207",
-    hero:IB+"1503951914875-452162b0f3f1?auto=format&fit=crop&w=900&q=80",
-    trust:[["Топ-мастера","Опыт от 5 лет"],["Косметика","Премиум-бренды"],["Атмосфера","Кофе и напитки включены"]],
-    steps:[["Услуга",[["Мужская стрижка",1800],["Стрижка + борода",2700],["Королевское бритьё",1600]]],["Мастер",[["Барбер",0],["Топ-барбер",600],["Бренд-барбер",1200]]]],
-    extras:[["Тонирование седины",1400],["Уход Black Mask",900]],qlbl:"Количество персон:",
-    gal:[[IB+"1599351431202-1e0f0137899a?auto=format&fit=crop&w=600&q=80","Классика и фейд","Идеальная геометрия стрижки"],[IB+"1621605815971-fbc98d665033?auto=format&fit=crop&w=600&q=80","Моделирование бороды","Опасная бритва и горячий компресс"],[IB+"1585747860715-2ba37e788b70?auto=format&fit=crop&w=600&q=80","Премиум уход","Стайлинг и подбор косметики"]],
-    revs:[["Артём С.","Лучший фейд в городе, стригусь только здесь."],["Денис В.","Бороду оформили идеально, сервис на уровне."],["Никита О.","Удобная запись без ожидания, отличный кофе."]]
-  },
-  grooming:{name:"Груминг",def:"PAW STUDIO",tag:"Груминг-студия",ac:"#EC4899",ac2:"#BE185D",
-    hero:IB+"1516734212186-a967f81ad0d7?auto=format&fit=crop&w=900&q=80",
-    trust:[["Без наркоза","Бережный подход"],["Косметика","Гипоаллергенная SPA"],["Фото питомца","После процедуры"]],
-    steps:[["Программа",[["Гигиенический уход",1600],["Полный комплекс",2500],["Экспресс-линька",2900]]],["Размер питомца",[["До 5 кг",0],["5–15 кг",600],["От 15 кг",1400]]]],
-    extras:[["УЗ-чистка зубов",1500],["SPA-маска для шерсти",800]],qlbl:"Количество питомцев:",
-    gal:[[IB+"1583511655857-d19b40a7a54e?auto=format&fit=crop&w=600&q=80","Комплексный груминг","Купание, сушка и породная стрижка"],[IB+"1560066984-138dadb4c035?auto=format&fit=crop&w=600&q=80","Экспресс-линька","До 90% меньше шерсти дома"],[IB+"1535930891776-0c2dfb7fda1a?auto=format&fit=crop&w=600&q=80","Уход за щенками","Мягкая адаптация без стресса"]],
-    revs:[["Марина Л.","Наш шпиц вышел как плюшевый мишка, ни капли стресса!"],["Юлия К.","После экспресс-линьки дома наконец-то нет шерсти."],["Ирина П.","Очень ласковые мастера, собака сама бежит в студию."]]
-  },
-  studio:{name:"Звукозапись",def:"NEON SOUND LAB",tag:"Студия звукозаписи",ac:"#D946EF",ac2:"#86198F",
-    hero:IB+"1598488035139-bdbb2231ce04?auto=format&fit=crop&w=900&q=80",
-    trust:[["Топ-тракт","Neumann & UAD"],["Звукорежиссёр","Помощь на записи"],["Релиз за 48ч","Сведение и мастеринг"]],
-    steps:[["Услуга",[["Запись вокала (1 ч)",1500],["Сведение + мастеринг",4500],["Песня под ключ",9500]]],["Пакет",[["Стандарт",0],["Тюн вокала вручную",2000],["Аналоговый мастеринг",3000]]]],
-    extras:[["Дистрибуция на площадки",1500],["Сниппет / видео для Reels",2500]],qlbl:"Часов в студии:",
-    gal:[[IB+"1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=600&q=80","Вокальная кабина","Идеальная акустика без отражений"],[IB+"1470225620780-dba8ba36b745?auto=format&fit=crop&w=600&q=80","Сведение и мастеринг","Коммерческое звучание трека"],[IB+"1514320291840-2e0a9bf2a9ae?auto=format&fit=crop&w=600&q=80","Песня в подарок","Текст, бит, запись и обработка"]],
-    revs:[["Кирилл Б.","Записали трек за 2 часа, звучит плотно как у топов."],["Алина Р.","Делала песню мужу на годовщину — звукорежиссёр всё вытянул!"],["Влад Т.","Лучший микрофонный тракт за эти деньги."]]
-  },
-  loft:{name:"Аренда лофта",def:"URBAN LOFT SPACE",tag:"Лофт-пространство",ac:"#FB923C",ac2:"#C2410C",
-    hero:IB+"1519167758481-83f550bb49b3?auto=format&fit=crop&w=900&q=80",
-    trust:[["Шуметь 24/7","Без ограничений"],["Своя еда","Без пробкового сбора"],["Звук и свет","Всё уже включено"]],
-    steps:[["Формат",[["День рождения",3000],["Вечеринка с друзьями",3500],["Корпоратив / съёмка",4500]]],["Зал",[["Loft 70 м² (до 20 чел)",0],["Grand 140 м² (до 45 чел)",2000]]]],
-    extras:[["Караоке + 2 микрофона",1500],["Уборка после праздника",2500]],qlbl:"Часов аренды:",
-    gal:[[IB+"1533174072545-7a4b6ad7a6c3?auto=format&fit=crop&w=600&q=80","Клубный звук и свет","Лазеры, дым и мощная акустика"],[IB+"1517457373958-b7bdd4587205?auto=format&fit=crop&w=600&q=80","Лаунж-зона и бар","Мягкие диваны, холодильник и посуда"],[IB+"1464366400600-7168b8af9bc3?auto=format&fit=crop&w=600&q=80","Игровая и проектор","PlayStation 5 и экран 3 метра"]],
-    revs:[["Дарья М.","Отмечали ДР до 4 утра, звук пушка, никто не мешал."],["Роман К.","Удобно, что можно со своей едой и напитками без доплат."],["Ксения В.","Стильный интерьер, фотки получились просто огонь."]]
-  },
-  repair:{name:"Ремонт телефонов",def:"ICEFIX SERVICE",tag:"Сервисный центр",ac:"#06B6D4",ac2:"#0E7490",
-    hero:IB+"1512499617640-c74ae3a79d37?auto=format&fit=crop&w=900&q=80",
-    trust:[["За 30 минут","Ремонт при вас"],["Гарантия 1 год","На экран и АКБ"],["Данные целы","Без сброса памяти"]],
-    steps:[["Поломка",[["Замена аккумулятора",2400],["Замена дисплея",4900],["Ремонт разъёма / воды",1900]]],["Устройство",[["iPhone",500],["Samsung / Android",0],["iPad / Планшет",1200]]]],
-    extras:[["Бронестекло в подарок",0],["Чистка динамиков",600]],qlbl:"Количество устройств:",
-    gal:[[IB+"1581092160607-ee22621dd758?auto=format&fit=crop&w=600&q=80","Замена дисплея • от 4 900 ₽","Оригинальные матрицы с True Tone"],[IB+"1591799264318-7e6ef8ddb7ea?auto=format&fit=crop&w=600&q=80","Замена АКБ • 25 минут","100% ёмкость без ошибок в настройках"],[IB+"1581092918056-0c4c3acd3789?auto=format&fit=crop&w=600&q=80","Пайка плат и BGA","Восстановление плат после попадания влаги"]],
-    revs:[["Тимур А.","Поменяли экран на iPhone за 25 минут прямо при мне."],["Евгений С.","Спасли телефон после воды, все фотки сохранились."],["Наталья Б.","Честная диагностика, почистили разъём за 500 руб вместо замены."]]
-  },
-  ceilings:{name:"Потолки",def:"SKYLINE ПОТОЛКИ",tag:"Монтаж потолков",ac:"#38BDF8",ac2:"#0369A1",
-    hero:IB+"1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=80",
-    trust:[["Без запаха","Премиум полотна MSD"],["Чистый монтаж","Перфораторы с пылесосом"],["Гарантия 15 лет","По договору"]],
-    steps:[["Профиль и полотно",[["Матовый классик",750],["Теневой EuroKRAAB",1250],["Световые линии",1850]]],["Сложность",[["Стандартная комната",0],["Парящий с подсветкой",3500]]]],
-    extras:[["Установка светильников (6 шт)",2400],["Ниша под карниз",1800]],qlbl:"Площадь потолка (м²):",
-    gal:[[IB+"1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=600&q=80","Теневой профиль EuroKRAAB","Идеально ровный зазор без плинтуса"],[IB+"1600210492486-724fe5c67fb0?auto=format&fit=crop&w=600&q=80","Световые линии","Современное основное освещение"],[IB+"1600585154526-990dced4db0d?auto=format&fit=crop&w=600&q=80","Парящий потолок","Мягкая контурная LED-подсветка"]],
-    revs:[["Олег Ж.","Сделали двушку за один день, после себя оставили чистоту."],["Татьяна К.","Теневой профиль смотрится как гипсокартон, но в 3 раза дешевле."],["Руслан М.","Замерщик приехал в день обращения, цена не изменилась."]]
-  }
-};
-const u=new URLSearchParams(location.search);
-let rawN=u.get('n')||'',c=u.get('c')||'',p=u.get('p')||'',t=u.get('t')||'',bid=u.get('bid')||'';
-if(!rawN){
-  let slug=decodeURIComponent(location.pathname.split('/').pop().replace('.html',''));
-  if(slug&&slug!=='index'&&slug!=='404'&&!/^\d+$/.test(slug)&&!slug.includes('download')){
-    let parts=slug.split('-');
-    if(!c&&parts[0])c=parts[0][0].toUpperCase()+parts[0].slice(1);
-    rawN=parts.slice(1).join(' ');
+```html
+1;
+    transform: translate(-50%, 0);
   }
 }
-let cleanN=rawN.split(/[|\/—–]/)[0].trim();
-if(cleanN.length<2)cleanN=rawN.trim();
 
-function detectKey(str){
-  let s=str.toLowerCase();
-  if(/детейлинг|керамик|полиров|оклейк/.test(s))return 'detailing';
-  if(/бан|саун|спа|пар/.test(s))return 'sauna';
-  if(/авто|сервис|сто|шино|мойк/.test(s))return 'auto';
-  if(/клининг|уборк|химчист/.test(s))return 'cleaning';
-  if(/барбер|парикмах/.test(s))return 'barber';
-  if(/груминг|собак|стрижк/.test(s))return 'grooming';
-  if(/звук|студи|вокал/.test(s))return 'studio';
-  if(/лофт|праздник/.test(s))return 'loft';
-  if(/ремонт.*тел|iphone|сервисн/.test(s))return 'repair';
-  if(/потолк/.test(s))return 'ceilings';
-  return 'detailing';
+#toast:not([hidden]) {
+  animation: toastIn .3s ease both;
 }
 
-let curKey=NICHES[t]?t:detectKey(cleanN+' '+t);
-let selVals=[0,0];
+#heroArt > .dynamic-art {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+}
 
-const nbar=document.getElementById('niche-bar');
-if(cleanN){nbar.style.display='none';}
-else{
-  Object.keys(NICHES).forEach(k=>{
-    let b=document.createElement('button');
-    b.className='nb-btn'+(k===curKey?' a':'');
-    b.innerText=NICHES[k].name;
-    b.onclick=()=>{document.querySelectorAll('.nb-btn').forEach(x=>x.classList.remove('a'));b.classList.add('a');applyNiche(k);};
-    nbar.appendChild(b);
+.dynamic-art svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.hero-art .dynamic-art {
+  animation: levitate 8s ease-in-out infinite;
+}
+
+.art-label {
+  z-index: 3;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 52px;
+  padding: 15px 20px;
+  border-radius: 16px;
+  text-decoration: none;
+  cursor: pointer;
+  font: 800 14px/1.4 "Manrope", sans-serif;
+  transition: transform .3s, filter .3s, background .3s;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+  color: var(--btn-text, #fff);
+  border: 1px solid color-mix(in srgb, var(--accent) 80%, white);
+  box-shadow: 0 10px 30px color-mix(in srgb, var(--accent) 19%, transparent);
+}
+
+.btn-secondary {
+  background: #ffffff07;
+  color: #fff;
+  border: 1px solid #ffffff1c;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text, #f5f7fc);
+  transition: background-color .6s ease;
+}
+
+body.modal-open {
+  overflow: hidden;
+}
+
+.option.active::after {
+  content: "✓";
+  color: var(--accent);
+  font-size: 15px;
+}
+
+.option {
+  flex-direction: column;
+  gap: 5px;
+}
+
+.option small {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.option.active small {
+  color: var(--accent);
+}
+
+#nicheSwitcher .niche-btn {
+  min-height: 42px;
+  padding: 10px 8px;
+}
+
+#heroTitleAccent {
+  background: linear-gradient(120deg, var(--accent), var(--accent-light));
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.calc-step:not([hidden]) {
+  animation: enter .35s ease both;
+}
+
+#totalPrice {
+  font-variant-numeric: tabular-nums;
+}
+
+#totalPrice.price-update {
+  animation: priceUpdate .32s ease;
+}
+
+@keyframes priceUpdate {
+  0% { opacity: .45; transform: translateY(5px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 480px) {
+  .btn {
+    padding: 14px 12px;
+    font-size: 13px;
+  }
+
+  .option {
+    min-height: 62px;
+    font-size: 12px;
+  }
+
+  .summary-row strong {
+    max-width: 60%;
+  }
+
+  .hero-art .dynamic-art {
+    padding-bottom: 28px;
+  }
+}
+</style>
+
+<script>
+(() => {
+  "use strict";
+
+  /* ==========================================================
+     БАЗОВЫЕ УТИЛИТЫ
+  ========================================================== */
+
+  const $ = id => document.getElementById(id);
+  const $$ = selector => Array.from(document.querySelectorAll(selector));
+
+  const money = value =>
+    new Intl.NumberFormat("ru-RU", {
+      maximumFractionDigits: 0
+    }).format(Math.round(value)) + " ₽";
+
+  const text = (id, value) => {
+    const element = $(id);
+    if (element) element.textContent = value ?? "";
+  };
+
+  const show = (id, visible = true) => {
+    const element = $(id);
+    if (element) element.hidden = !visible;
+  };
+
+  const icon = name =>
+    `<svg width="24" height="24" aria-hidden="true">
+      <use href="#i-${name}"/>
+    </svg>`;
+
+  const clean = value =>
+    String(value ?? "")
+      .replace(/[\u0000-\u001f\u007f]/g, "")
+      .replace(/[|/—]+/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+
+  const safeDecode = value => {
+    try {
+      return decodeURIComponent(value);
+    } catch {
+      return value;
+    }
+  };
+
+  const query = new URLSearchParams(location.search);
+
+  const pathParts = safeDecode(location.pathname)
+    .replace(/index\.html?$/i, "")
+    .split(/[|/—]+/)
+    .map(clean)
+    .filter(Boolean);
+
+  const pathAllowed = !location.search &&
+    location.protocol !== "file:";
+
+  const pathBrand = pathAllowed && pathParts.length >= 2
+    ? pathParts[pathParts.length - 2]
+    : "";
+
+  const pathCity = pathAllowed && pathParts.length >= 2
+    ? pathParts[pathParts.length - 1]
+    : "";
+
+  const urlBrand = clean(query.get("n")).slice(0, 100) || pathBrand;
+  const urlCity = clean(query.get("c")).slice(0, 80) || pathCity || "Москва";
+  const urlPhone = String(query.get("p") || "").trim();
+  const bid = String(query.get("bid") || "").trim();
+
+  const API_URL = "https://my-conveyor.onrender.com/api/lead";
+
+  /* ==========================================================
+     ВСТРОЕННАЯ SVG-ГРАФИКА
+  ========================================================== */
+
+  let svgCounter = 0;
+
+  function illustration(type, variant = 0) {
+    const uid = "art" + (++svgCounter);
+    const ref = name => `url(#${uid}-${name})`;
+    const accent = "var(--accent)";
+    const light = "var(--accent-light)";
+
+    const metal = ref("metal");
+    const glass = ref("glass");
+    const paint = ref("paint");
+    const dark = ref("dark");
+    const glow = ref("glow");
+    const floor = ref("floor");
+    const shine = ref("shine");
+    const soft = ref("soft");
+
+    const line = (d, color = accent, width = 2, opacity = 1) =>
+      `<path d="${d}" fill="none" stroke="${color}"
+        stroke-width="${width}" opacity="${opacity}"
+        stroke-linecap="round" stroke-linejoin="round"/>`;
+
+    const circle = (x, y, r, fill, stroke = "none", width = 1) =>
+      `<circle cx="${x}" cy="${y}" r="${r}"
+        fill="${fill}" stroke="${stroke}" stroke-width="${width}"/>`;
+
+    const rect = (x, y, w, h, radius, fill, stroke = "none") =>
+      `<rect x="${x}" y="${y}" width="${w}" height="${h}"
+        rx="${radius}" fill="${fill}" stroke="${stroke}"/>`;
+
+    const repeat = (count, fn) =>
+      Array.from({ length: count }, (_, i) => fn(i)).join("");
+
+    const wheel = (x, y, r = 45) =>
+      `<g transform="translate(${x} ${y})">
+        ${circle(0, 0, r, "#070a10", "#ffffff30", 2)}
+        ${circle(0, 0, r - 7, "#111722", metal, 3)}
+        ${circle(0, 0, r - 14, "#080b12", "#ffffff35", 1)}
+        ${repeat(10, i =>
+          `<path d="M-3 -8 L-7 -${r - 10} L3 -${r - 8} L5 -8Z"
+            fill="${metal}" transform="rotate(${i * 36})"/>`
+        )}
+        ${circle(0, 0, 10, metal)}
+        ${circle(0, 0, 5, accent)}
+      </g>`;
+
+    const steam = (x, y) =>
+      `<g opacity=".65">
+        ${line(`M${x} ${y}q-25-32 0-60t0-58`, light, 3)}
+        ${line(`M${x + 24} ${y - 12}q25-30 0-60t0-45`, "#ffffff", 1.6, .4)}
+      </g>`;
+
+    const bubble = (x, y, r) =>
+      `<g>
+        ${circle(x, y, r, glass, "#ffffff58", 1.2)}
+        ${line(`M${x - r * .6} ${y - r * .25}q${r * .25} -${r * .55} ${r * .65} -${r * .45}`, "#fff", 2.3, .75)}
+      </g>`;
+
+    const sparkle = (x, y, s = 1) =>
+      `<g transform="translate(${x} ${y}) scale(${s})">
+        <path d="M0-19Q1-1 19 0Q1 1 0 19Q-1 1-19 0Q-1-1 0-19Z"
+          fill="${light}"/>
+        ${circle(0, 0, 3, "#fff")}
+      </g>`;
+
+    const drawings = {
+
+      detailing: () => `
+        <g transform="translate(0 5)">
+          <ellipse cx="320" cy="385" rx="242" ry="29"
+            fill="${accent}" opacity=".14" filter="${soft}"/>
+          ${wheel(168, 338, 49)}
+          ${wheel(478, 338, 49)}
+
+          <path d="M65 322L82 270Q87 254 120 245L216 220
+            266 157Q280 140 321 139L396 142Q423 145 448 165
+            L495 215 552 240Q576 252 582 277L587 318
+            553 339 532 339Q524 282 478 282Q429 282 421 340
+            L224 340Q219 281 168 281Q116 281 111 338L77 334Z"
+            fill="${paint}" stroke="#ffffff70" stroke-width="1.6"/>
+
+          <path d="M232 217 278 160Q285 153 306 153L320 153
+            315 214Z" fill="${glass}" stroke="#ffffff60"/>
+          <path d="M330 153 392 155Q412 155 430 171L474 214
+            327 214Z" fill="${glass}" stroke="#ffffff60"/>
+
+          ${line("M326 157 322 320", "#ffffff", 1, .3)}
+          ${line("M229 230 475 227 551 247", light, 2, .8)}
+          ${line("M91 274Q267 249 412 260T573 274", "#ffffff", 1.5, .5)}
+          ${line("M235 326H411", accent, 4)}
+          ${line("M243 332H402", "#ffffff", 1, .6)}
+
+          <path d="M86 268 146 253 131 271 92 282Z"
+            fill="${shine}" stroke="${light}"/>
+          <path d="M522 245 568 260 574 275 538 267Z"
+            fill="${light}" opacity=".95"/>
+
+          ${rect(358, 239, 26, 5, 2.5, metal)}
+          ${rect(262, 239, 26, 5, 2.5, metal)}
+          ${line("M473 218 490 204 510 209 505 220Z", metal, 5)}
+
+          <path d="M121 245 216 220 266 157 232 217
+            Q159 235 121 245Z" fill="#fff" opacity=".25"/>
+
+          ${sparkle(223, 209, .9)}
+          ${sparkle(451, 164, .65)}
+          ${sparkle(548, 255, .8)}
+
+          ${variant === 1 ? `
+            <g transform="translate(350 105) rotate(-25)">
+              ${rect(-18, -19, 115, 35, 15, metal)}
+              ${rect(66, -12, 56, 22, 7, dark)}
+              ${circle(-15, 12, 33, dark, accent, 4)}
+              ${circle(-15, 12, 23, paint)}
+              ${circle(-15, 12, 9, metal)}
+            </g>` : ""}
+
+          ${variant === 2 ? `
+            <path d="M320 65 490 119V222Q490 350 320 413
+              Q150 350 150 222V119Z" fill="${glass}"
+              stroke="${light}" stroke-width="2"/>
+            ${line("M269 226 307 264 382 184", light, 8)}` : ""}
+
+          ${variant === 3 ? repeat(9, i =>
+            bubble(115 + i * 54, 112 + (i % 3) * 22, 8 + (i % 4) * 4)
+          ) : ""}
+        </g>`,
+
+      sauna: () => `
+        <g>
+          <ellipse cx="320" cy="385" rx="210" ry="35" fill="${floor}"/>
+          ${steam(242, 211)}
+          ${steam(320, 180)}
+          ${steam(392, 213)}
+
+          <path d="M120 211Q320 276 520 211L493 342
+            Q320 422 147 342Z" fill="${paint}" stroke="#ffffff35"/>
+
+          ${repeat(17, i => {
+            const x = 130 + i * 23.5;
+            const end = x + (320 - x) * .13;
+            return line(
+              `M${x} ${219 + Math.sin(i / 16 * Math.PI) * 32}
+               L${end} ${337 + Math.sin(i / 16 * Math.PI) * 48}`,
+              "#241407", 2, .6
+            );
+          })}
+
+          <ellipse cx="320" cy="208" rx="203" ry="68"
+            fill="${metal}" stroke="#fff" stroke-opacity=".3"/>
+          <ellipse cx="320" cy="207" rx="187" ry="57"
+            fill="#21180d" stroke="${accent}" stroke-width="3"/>
+          <ellipse cx="320" cy="212" rx="178" ry="49"
+            fill="${glass}"/>
+
+          ${repeat(5, i =>
+            `<ellipse cx="320" cy="211" rx="${155 - i * 25}"
+              ry="${37 - i * 6}" fill="none"
+              stroke="${light}" opacity="${.13 + i * .06}"/>`
+          )}
+
+          ${line("M134 260Q320 340 506 260", metal, 12)}
+          ${line("M145 319Q320 395 495 319", metal, 12)}
+          ${line("M134 256Q320 336 506 256", "#fff", 1.7, .45)}
+          ${line("M145 315Q320 391 495 315", "#fff", 1.7, .45)}
+
+          <g transform="translate(445 150) rotate(32)">
+            ${rect(-5, 4, 10, 143, 5, "#ad743b")}
+            ${repeat(12, i =>
+              `<ellipse cx="${(i % 3 - 1) * 15}" cy="${i * 6}"
+                rx="12" ry="29" transform="rotate(${i * 31})"
+                fill="${i % 2 ? "#569a59" : "#315f39"}"
+                stroke="#b5d58a" stroke-opacity=".35"/>`
+            )}
+            ${rect(-11, 76, 22, 15, 5, "#c39660")}
+          </g>
+
+          ${variant === 1 ? `
+            ${repeat(4, i =>
+              `<g transform="translate(${120 + i * 105} 102)">
+                ${circle(0, 0, 25, paint, "#c98745", 3)}
+                ${circle(0, 0, 17, "none", "#ffe1b660", 1)}
+                ${circle(0, 0, 9, "none", "#ffe1b660", 1)}
+              </g>`
+            )}` : ""}
+
+          ${variant === 2 ? `
+            ${steam(175, 170)}
+            ${steam(464, 172)}
+            ${sparkle(330, 111, 1.5)}` : ""}
+
+          ${variant === 3 ? `
+            <g transform="translate(82 290) rotate(-16)">
+              ${rect(0, 0, 90, 70, 12, paint, "#fff4")}
+              <ellipse cx="45" cy="0" rx="45" ry="12" fill="${metal}"/>
+              ${line("M5 0Q45-80 85 0", metal, 5)}
+            </g>` : ""}
+        </g>`,
+
+      auto: () => `
+        <g transform="translate(320 239)">
+          ${repeat(3, i =>
+            `<circle r="${170 + i * 18}" fill="none"
+              stroke="${accent}" stroke-opacity="${.28 - i * .07}"
+              stroke-dasharray="${i === 1 ? "12 12" : "2 14"}"/>`
+          )}
+
+          <g transform="rotate(${variant * 15})">
+            ${repeat(16, i =>
+              `<g transform="rotate(${i * 22.5})">
+                ${rect(-17, -164, 34, 53, 5, metal, "#ffffff40")}
+              </g>`
+            )}
+            ${circle(0, 0, 137, metal)}
+            ${circle(0, 0, 125, dark, "#fff6", 2)}
+            ${circle(0, 0, 112, paint, "#fff4", 2)}
+
+            ${repeat(8, i =>
+              `<g transform="rotate(${i * 45})">
+                ${rect(-12, -102, 24, 60, 9, dark, "#ffffff45")}
+                ${circle(0, -84, 6, metal)}
+              </g>`
+            )}
+
+            ${circle(0, 0, 52, metal)}
+            ${circle(0, 0, 40, dark)}
+            ${circle(0, 0, 33, paint)}
+            <path d="M0-22 19-11 19 11 0 22-19 11-19-11Z"
+              fill="${metal}" stroke="#fff7"/>
+          </g>
+
+          <g transform="rotate(${variant === 2 ? 58 : -42}) translate(6 0)">
+            <path d="M-17 15-17 134Q-18 160 0 163
+              18 160 17 134L17 15 36-15 34-48
+              15-62 15-30 0-18-15-30-15-62-34-48-36-15Z"
+              fill="${metal}" stroke="#ffffff90" stroke-width="1.5"/>
+            ${rect(-9, 22, 18, 100, 8, paint)}
+            ${circle(0, 143, 9, dark)}
+          </g>
+        </g>
+
+        ${variant === 1 ? `
+          <g transform="translate(108 108)">
+            ${rect(0, 0, 108, 70, 12, dark, accent)}
+            ${line("M12 38H24L33 19 47 51 61 29 77 38H95", light, 3)}
+          </g>` : ""}
+
+        ${variant === 3 ? `
+          ${repeat(3, i =>
+            `<g transform="translate(${445 + i * 34} ${270 + i * 18})">
+              ${rect(0, 0, 27, 88, 5, metal)}
+              ${rect(5, 15, 17, 25, 3, paint)}
+            </g>`
+          )}` : ""}`,
+
+      cleaning: () => `
+        <g transform="translate(0 10)">
+          <ellipse cx="320" cy="381" rx="195" ry="24" fill="${floor}"/>
+
+          <g transform="rotate(-12 317 260)">
+            <path d="M269 148H358L365 192Q394 218 396 252
+              V336Q396 365 363 367H259Q227 365 227 337
+              V254Q227 214 261 193Z"
+              fill="${glass}" stroke="${light}" stroke-width="2"/>
+            <path d="M237 258Q282 241 317 259T386 258V333
+              Q386 356 363 356H259Q237 356 237 333Z"
+              fill="${paint}" opacity=".92"/>
+            ${rect(265, 130, 98, 35, 10, metal)}
+            <path d="M260 85H341Q380 86 392 112L394 128
+              H332L318 139H272L259 118H209V92Z"
+              fill="${paint}" stroke="#ffffff66" stroke-width="1.5"/>
+            ${rect(196, 92, 33, 26, 7, dark, light)}
+            ${line("M321 130Q350 166 383 180", accent, 13)}
+            ${line("M274 198Q245 221 245 270V320", "#fff", 5, .42)}
+            ${circle(312, 292, 39, "#ffffff18", "#ffffff50", 1.5)}
+            <path d="M313 260Q287 290 296 305
+              Q312 323 329 305Q339 290 313 260Z" fill="${light}"/>
+          </g>
+
+          ${repeat(6, i =>
+            line(`M196 122L${100 + i * 12} ${64 + i * 19}`, light, 1.8, .4)
+          )}
+
+          ${bubble(160, 220, 30)}
+          ${bubble(449, 165, 38)}
+          ${bubble(480, 280, 21)}
+          ${bubble(412, 327, 12)}
+          ${bubble(190, 316, 18)}
+          ${sparkle(430, 94, 1.15)}
+          ${sparkle(160, 152, .8)}
+          ${sparkle(481, 231, .9)}
+
+          ${variant === 1 ? `
+            ${line("M100 95H540V359H100Z", "#fff", 2, .3)}
+            ${line("M320 95V359M100 227H540", light, 2, .35)}` : ""}
+
+          ${variant === 2 ? `
+            <g transform="translate(355 307) rotate(-12)">
+              ${rect(0, 0, 170, 52, 16, paint, "#ffffff55")}
+              ${repeat(8, i => line(`M${12 + i * 20} 7v38`, "#fff", 1, .3))}
+            </g>` : ""}
+
+          ${variant === 3 ? repeat(10, i =>
+            bubble(100 + i * 47, 107 + Math.sin(i) * 30, 6 + i % 4 * 5)
+          ) : ""}
+        </g>`,
+
+      barber: () => `
+        <g transform="translate(320 233)">
+          ${circle(0, 0, 174, "none", accent, 1)}
+          ${circle(0, 0, 161, "none", "#ffffff22", 1)}
+          ${repeat(48, i =>
+            `<g transform="rotate(${i * 7.5})">
+              ${line("M0-167V-158", accent, 1.2, .52)}
+            </g>`
+          )}
+
+          <g transform="rotate(${variant === 2 ? -27 : -41})">
+            ${line("M-30 89 8 4 21-146", metal, 15)}
+            ${line("M30 89-8 4-21-146", metal, 15)}
+
+            <path d="M0 4 15-156Q35-110 22-57L10 7Z"
+              fill="${metal}" stroke="#fff8"/>
+            <path d="M0 4-15-156Q-35-110-22-57L-10 7Z"
+              fill="${metal}" stroke="#fff8"/>
+
+            <ellipse cx="-38" cy="105" rx="28" ry="38"
+              fill="${dark}" stroke="${metal}" stroke-width="11"
+              transform="rotate(18 -38 105)"/>
+            <ellipse cx="38" cy="105" rx="28" ry="38"
+              fill="${dark}" stroke="${metal}" stroke-width="11"
+              transform="rotate(-18 38 105)"/>
+            ${circle(0, 0, 17, paint, "#fff8", 2)}
+            ${circle(0, 0, 7, metal)}
+          </g>
+
+          <g transform="rotate(43) translate(77 -105)">
+            ${rect(-15, -33, 30, 225, 10, paint, "#fff6")}
+            ${repeat(25, i =>
+              rect(8, -18 + i * 8, 28 + (i % 2) * 8, 3, 1.5, metal)
+            )}
+          </g>
+        </g>
+
+        ${sparkle(192, 119, 1)}
+        ${sparkle(449, 324, .8)}
+
+        ${variant === 1 ? `
+          <g transform="translate(405 109) rotate(19)">
+            ${rect(-29, 0, 58, 149, 20, dark, accent)}
+            ${rect(-32, -8, 64, 30, 6, metal)}
+            ${repeat(10, i => rect(-28 + i * 6, -12, 3, 19, 1, metal))}
+            ${circle(0, 62, 11, paint)}
+          </g>` : ""}
+
+        ${variant === 3 ? `
+          <g transform="translate(95 260)">
+            ${rect(0, 0, 103, 88, 15, glass, accent)}
+            ${rect(8, -14, 87, 23, 8, paint)}
+            ${line("M24 43H79M34 57H69", light, 2)}
+          </g>` : ""}`,
+
+      grooming: () => `
+        <g>
+          <ellipse cx="320" cy="384" rx="165" ry="26" fill="${floor}"/>
+
+          <path d="M219 225Q191 277 204 332
+            Q214 384 320 383Q426 384 436 332Q449 277 421 225Z"
+            fill="${paint}" stroke="#ffffff4d" stroke-width="2"/>
+
+          <path d="M216 124Q143 94 143 165Q137 239 188 264
+            Q229 266 247 211Z" fill="${paint}" stroke="#ffffff50"/>
+          <path d="M424 124Q497 94 497 165Q503 239 452 264
+            Q411 266 393 211Z" fill="${paint}" stroke="#ffffff50"/>
+
+          <path d="M168 146Q148 194 186 230L212 161Z"
+            fill="#ffffff23"/>
+          <path d="M472 146Q492 194 454 230L428 161Z"
+            fill="#ffffff23"/>
+
+          ${repeat(13, i => {
+            const a = i / 13 * Math.PI * 2;
+            return circle(
+              320 + Math.cos(a) * 105,
+              188 + Math.sin(a) * 82,
+              38,
+              paint
+            );
+          })}
+
+          <ellipse cx="320" cy="190" rx="122" ry="99"
+            fill="${paint}"/>
+          <ellipse cx="320" cy="219" rx="77" ry="57"
+            fill="#f8ebe4" opacity=".95"/>
+
+          ${circle(270, 178, 14, "#171222")}
+          ${circle(370, 178, 14, "#171222")}
+          ${circle(266, 173, 5, "#fff")}
+          ${circle(366, 173, 5, "#fff")}
+
+          <path d="M301 210Q320 199 339 210Q340 228 320 232
+            Q300 228 301 210Z" fill="#211927"/>
+          ${line("M320 228Q320 249 298 240M320 228Q320 249 342 240", "#452535", 3)}
+
+          <path d="M306 245Q320 276 334 245Z" fill="#df738f"/>
+
+          ${line("M224 284Q320 321 416 284", accent, 15)}
+          ${circle(320, 309, 19, metal)}
+          ${circle(320, 309, 13, paint)}
+          ${sparkle(320, 309, .5)}
+
+          <ellipse cx="247" cy="355" rx="42" ry="28" fill="${paint}"/>
+          <ellipse cx="393" cy="355" rx="42" ry="28" fill="${paint}"/>
+
+          ${bubble(156, 280, 22)}
+          ${bubble(469, 291, 27)}
+          ${bubble(460, 90, 15)}
+          ${sparkle(184, 85, .8)}
+          ${sparkle(492, 216, .9)}
+
+          ${variant === 1 ? `
+            <g transform="translate(321 93)">
+              <path d="M0 0Q-70-48-63-3T0 0Q70-48 63-3T0 0"
+                fill="${light}" stroke="#fff8"/>
+              ${circle(0, 0, 12, accent)}
+            </g>` : ""}
+
+          ${variant === 2 ? repeat(6, i =>
+            bubble(125 + i * 77, 78 + Math.sin(i) * 22, 13 + i % 3 * 5)
+          ) : ""}
+
+          ${variant === 3 ? `
+            ${steam(158, 195)}
+            ${steam(474, 188)}
+            ${sparkle(320, 75, 1.5)}` : ""}
+        </g>`,
+
+      studio: () => `
+        <g>
+          ${repeat(43, i => {
+            const height = 18 + Math.abs(
+              Math.sin(i * .69 + variant) * Math.cos(i * .23) * 155
+            );
+            return `<rect x="${65 + i * 12}" y="${230 - height / 2}"
+              width="5" height="${height}" rx="2.5"
+              fill="${accent}" opacity="${.2 + (i % 5) * .07}"/>`;
+          })}
+
+          <ellipse cx="320" cy="393" rx="135" ry="22" fill="${floor}"/>
+
+          <g transform="rotate(${variant === 2 ? 13 : -8} 320 214)">
+            ${rect(249, 65, 142, 227, 71, metal, "#fff7")}
+            ${rect(258, 74, 124, 207, 62, dark, "#fff4")}
+
+            <clipPath id="${uid}-mic">
+              <rect x="261" y="77" width="118" height="201" rx="59"/>
+            </clipPath>
+
+            <g clip-path="url(#${uid}-mic)">
+              ${repeat(26, i =>
+                line(`M251 ${80 + i * 8}H389`, "#ffffff", 1.4, .34)
+              )}
+              ${repeat(15, i =>
+                line(`M${267 + i * 8} 70V283`, "#ffffff", .9, .2)
+              )}
+              ${rect(260, 72, 119, 210, 51, glass)}
+            </g>
+
+            ${rect(249, 195, 142, 56, 10, paint, "#fff5")}
+            ${circle(320, 223, 17, dark, "#fff6", 2)}
+            ${circle(320, 223, 10, metal)}
+
+            ${line("M223 207V227Q223 321 320 321T417 227V207", metal, 13)}
+            ${circle(224, 210, 15, paint, "#fff7", 2)}
+            ${circle(416, 210, 15, paint, "#fff7", 2)}
+          </g>
+
+          ${rect(311, 313, 18, 65, 9, metal)}
+          <ellipse cx="320" cy="378" rx="89" ry="15"
+            fill="${metal}" stroke="#fff5"/>
+          ${line("M238 377H402", accent, 4)}
+
+          ${sparkle(405, 88, .9)}
+
+          ${variant === 1 ? `
+            ${circle(320, 190, 156, "none", accent, 1.5)}
+            ${circle(320, 190, 170, "none", "#ffffff20", 1)}` : ""}
+
+          ${variant === 2 ? `
+            ${repeat(6, i =>
+              `<g transform="translate(${104 + i * 86} 345)">
+                ${rect(-3, -42, 6, 84, 3, "#ffffff28")}
+                ${rect(-14, -30 + (i % 3) * 24, 28, 12, 4, paint)}
+              </g>`
+            )}` : ""}
+
+          ${variant === 3 ? `
+            ${line("M163 224V174Q163 45 320 45T477 174V224", metal, 13)}
+            ${rect(134, 176, 57, 113, 23, paint, "#fff7")}
+            ${rect(449, 176, 57, 113, 23, paint, "#fff7")}` : ""}
+        </g>`,
+
+      loft: () => `
+        <g>
+          <path d="M78 141 319 55 562 141 562 329
+            319 426 78 329Z" fill="${dark}" stroke="#fff3"/>
+
+          <path d="M78 141 319 55 319 246 78 329Z"
+            fill="${paint}" opacity=".47"/>
+          <path d="M319 55 562 141 562 329 319 246Z"
+            fill="${glass}"/>
+          <path d="M78 329 319 246 562 329 319 426Z"
+            fill="${paint}" opacity=".68"/>
+
+          ${repeat(10, i =>
+            line(`M81 ${152 + i * 18} 318 ${68 + i * 18}`, "#ffffff", 1, .16)
+          )}
+          ${repeat(8, i =>
+            line(`M${92 + i * 31} ${333 + i * 11}
+              ${330 + i * 31} ${250 + i * 11}`, "#ffffff", 1, .19)
+          )}
+
+          <path d="M357 107 518 164V289L357 231Z"
+            fill="${glass}" stroke="#ffffff60" stroke-width="3"/>
+          ${line("M410 126V250M463 146V268M357 168 518 225", metal, 4)}
+
+          <path d="M109 240 267 184 307 201 150 260Z"
+            fill="${paint}" stroke="#ffffff50"/>
+          <path d="M109 240V293L150 314V260Z"
+            fill="${dark}" stroke="#ffffff30"/>
+          <path d="M150 260 307 201V254L150 314Z"
+            fill="${paint}" stroke="#ffffff50"/>
+
+          <path d="M177 290 318 238 408 272 266 326Z"
+            fill="${metal}" stroke="#ffffff50"/>
+          ${line("M188 295V344M265 324V371M397 278V325", metal, 7)}
+
+          ${repeat(3, i => {
+            const x = 194 + i * 116;
+            const y = 122 + (i % 2) * 36;
+            return `
+              ${line(`M${x} ${58 + Math.abs(i - 1) * 30}V${y}`, "#fff", 1.5, .5)}
+              <path d="M${x - 31} ${y + 18}Q${x} ${y - 36} ${x + 31} ${y + 18}Z"
+                fill="${paint}" stroke="${light}"/>
+              ${circle(x, y + 19, 7, "#fff4cf")}
+              ${circle(x, y + 19, 34, glow)}
+            `;
+          })}
+
+          ${variant === 1 ? repeat(12, i =>
+            circle(108 + i * 38, 125 + Math.sin(i * .8) * 20, 4, light)
+          ) : ""}
+
+          ${variant === 2 ? `
+            ${rect(360, 155, 125, 74, 8, dark, accent)}
+            ${line("M377 208 399 184 417 201 438 173 470 209", light, 3)}` : ""}
+
+          ${variant === 3 ? repeat(5, i =>
+            `<g transform="translate(${230 + i * 40} ${213 + i * 5})">
+              ${line("M0 30V76", "#ffffff", 1, .5)}
+              <ellipse rx="20" ry="28" fill="${i % 2 ? paint : metal}"/>
+            </g>`
+          ) : ""}
+        </g>`,
+
+      repair: () => `
+        <g transform="rotate(-15 320 230)">
+          <ellipse cx="326" cy="385" rx="150" ry="29" fill="${floor}"/>
+
+          <g transform="translate(42 16)">
+            ${rect(233, 45, 189, 367, 32, metal, "#fff7")}
+            ${rect(240, 52, 175, 353, 27, dark, "#fff3")}
+            ${rect(251, 150, 153, 219, 13, "#16212c", "#ffffff55")}
+            ${rect(261, 165, 133, 186, 8, paint, "#ffffff40")}
+            ${line("M328 196V250M306 224H350", "#fff", 3, .55)}
+            ${repeat(5, i =>
+              rect(254 + i * 30, 73, 22, 48, 5, metal)
+            )}
+            ${repeat(9, i =>
+              line(`M${260 + i * 16} 132V146`, accent, 2, .8)
+            )}
+          </g>
+
+          <g transform="translate(-36 -8)">
+            ${rect(225, 44, 195, 369, 34, metal, "#fff8")}
+            ${rect(231, 50, 183, 357, 29, "#040710")}
+            ${rect(238, 57, 169, 343, 23, paint)}
+            ${rect(283, 65, 80, 19, 10, "#080c14")}
+
+            <path d="M239 236Q301 106 407 158V345
+              Q339 286 239 358Z" fill="${glass}"/>
+            <path d="M239 281Q304 185 407 222V376
+              Q407 400 382 400H260Q238 400 238 376Z"
+              fill="${dark}" opacity=".55"/>
+
+            ${line("M253 89V345Q253 385 286 385", "#fff", 2, .28)}
+            ${rect(293, 385, 60, 4, 2, "#ffffffbf")}
+
+            ${variant === 1 ? `
+              ${line("M322 82 300 142 326 192 291 240 332 276 302 346", "#fff", 2, .8)}
+              ${line("M326 192 387 167M291 240 244 221M332 276 392 302", "#fff", 1.5, .6)}
+            ` : `
+              ${circle(322, 225, 50, "#ffffff12", "#ffffff66", 1.5)}
+              ${line("M295 226 314 245 350 207", light, 7)}
+            `}
+          </g>
+
+          ${variant === 2 ? `
+            <g transform="translate(413 210)">
+              ${rect(0, 0, 95, 151, 12, paint, light)}
+              ${rect(31, -10, 33, 10, 3, metal)}
+              ${line("M51 32 28 81H48L40 115 69 64H49Z", "#fff", 5)}
+            </g>` : ""}
+        </g>
+
+        ${variant === 3 ? `
+          <g transform="translate(448 73) rotate(31)">
+            ${rect(0, 0, 33, 132, 13, paint, "#fff5")}
+            ${rect(12, 126, 9, 95, 4, metal)}
+            ${line("M7 17V110", "#fff", 2, .35)}
+          </g>` : ""}
+
+        ${sparkle(473, 124, .9)}
+        ${sparkle(170, 326, .7)}`,
+
+      ceilings: () => `
+        <g>
+          <path d="M56 93 583 93 521 339 119 339Z"
+            fill="${glass}" stroke="#ffffff35"/>
+          <path d="M56 93 119 339 220 278 220 168Z"
+            fill="${dark}" stroke="#ffffff30"/>
+          <path d="M583 93 521 339 420 278 420 168Z"
+            fill="${paint}" opacity=".4"/>
+          <path d="M119 339 220 278 420 278 521 339
+            320 412Z" fill="${dark}" stroke="#ffffff30"/>
+
+          <path d="M56 93H583L420 168H220Z"
+            fill="${metal}" opacity=".75"/>
+
+          <path d="M81 102H558L416 159H224Z"
+            fill="${glass}" stroke="${light}" stroke-width="3"/>
+
+          ${line("M84 105H554L415 157H225Z", accent, 14, .2)}
+          ${line("M85 103H555L416 158H224Z", "#fff", 2.5, .9)}
+
+          ${line("M220 168V278H420V168", "#ffffff", 1.5, .3)}
+          ${rect(247, 186, 146, 79, 4, glass, "#ffffff60")}
+          ${line("M320 186V265M247 225H393", metal, 3)}
+
+          ${repeat(5, i => {
+            const x = 162 + i * 79;
+            return `
+              <ellipse cx="${x}" cy="120" rx="12" ry="5"
+                fill="${dark}" stroke="${light}"/>
+              <ellipse cx="${x}" cy="121" rx="7" ry="3" fill="#fff"/>
+              <path d="M${x - 5} 123 ${x - 34} 245H${x + 34}L${x + 5} 123Z"
+                fill="${glow}" opacity=".27"/>
+            `;
+          })}
+
+          <path d="M210 293 357 293 415 324 260 324Z"
+            fill="${paint}" stroke="#fff5"/>
+          <path d="M260 324H415V348H260Z" fill="${dark}" stroke="#fff3"/>
+          ${line("M210 293V317L260 348", metal, 2)}
+
+          ${variant === 1 ? `
+            ${line("M66 97H574L423 165H217Z", "#05090e", 7)}
+            ${line("M78 101H561", light, 2)}` : ""}
+
+          ${variant === 2 ? `
+            ${line("M163 97 266 162M480 97 374 162", light, 9)}
+            ${line("M163 97 266 162M480 97 374 162", "#fff", 3)}` : ""}
+
+          ${variant === 3 ? `
+            ${line("M320 118V187", metal, 3)}
+            <ellipse cx="320" cy="195" rx="74" ry="23"
+              fill="none" stroke="${light}" stroke-width="9"/>
+            <ellipse cx="320" cy="195" rx="74" ry="23"
+              fill="none" stroke="#fff" stroke-width="3"/>` : ""}
+        </g>`
+    };
+
+    return `
+      <svg xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 640 460" preserveAspectRatio="xMidYMid meet"
+        aria-hidden="true">
+        <defs>
+          <linearGradient id="${uid}-metal" x1="0" y1="0" x2=".9" y2="1">
+            <stop offset="0" stop-color="#ffffff"/>
+            <stop offset=".18" stop-color="#c9d1df"/>
+            <stop offset=".4" stop-color="#667284"/>
+            <stop offset=".58" stop-color="#e3eaf5"/>
+            <stop offset=".78" stop-color="#475568"/>
+            <stop offset="1" stop-color="#99aabc"/>
+          </linearGradient>
+
+          <linearGradient id="${uid}-paint" x1=".1" y1="0" x2=".9" y2="1">
+            <stop offset="0" style="stop-color:${light}"/>
+            <stop offset=".32" style="stop-color:${accent}"/>
+            <stop offset=".68" style="stop-color:var(--accent-dark)"/>
+            <stop offset="1" style="stop-color:var(--bg)"/>
+          </linearGradient>
+
+          <linearGradient id="${uid}-glass" x1="0" y1="0" x2=".8" y2="1">
+            <stop offset="0" stop-color="#fff" stop-opacity=".38"/>
+            <stop offset=".45" style="stop-color:${accent}" stop-opacity=".32"/>
+            <stop offset="1" stop-color="#09111e" stop-opacity=".82"/>
+          </linearGradient>
+
+          <linearGradient id="${uid}-dark" x1=".2" y1="0" x2=".8" y2="1">
+            <stop offset="0" stop-color="#303947"/>
+            <stop offset=".55" stop-color="#111823"/>
+            <stop offset="1" stop-color="#05080d"/>
+          </linearGradient>
+
+          <linearGradient id="${uid}-shine">
+            <stop offset="0" stop-color="#fff"/>
+            <stop offset="1" style="stop-color:${light}"/>
+          </linearGradient>
+
+          <radialGradient id="${uid}-glow">
+            <stop offset="0" style="stop-color:${light}" stop-opacity=".75"/>
+            <stop offset="1" style="stop-color:${accent}" stop-opacity="0"/>
+          </radialGradient>
+
+          <radialGradient id="${uid}-floor">
+            <stop offset="0" style="stop-color:${accent}" stop-opacity=".36"/>
+            <stop offset="1" style="stop-color:${accent}" stop-opacity="0"/>
+          </radialGradient>
+
+          <filter id="${uid}-soft" x="-50%" y="-100%" width="200%" height="300%">
+            <feGaussianBlur stdDeviation="13"/>
+          </filter>
+
+          <pattern id="${uid}-dots" width="22" height="22"
+            patternUnits="userSpaceOnUse">
+            <circle cx="2" cy="2" r="1" fill="#ffffff" opacity=".12"/>
+          </pattern>
+        </defs>
+
+        <ellipse cx="320" cy="220" rx="290" ry="215"
+          fill="${glow}" opacity=".24"/>
+        <rect width="640" height="460" fill="${ref("dots")}" opacity=".6"/>
+
+        <g opacity=".15" fill="none" stroke="${accent}">
+          <circle cx="320" cy="224" r="189"/>
+          <circle cx="320" cy="224" r="203" stroke-dasharray="3 13"/>
+          <ellipse cx="320" cy="231" rx="279" ry="146"
+            transform="rotate(-18 320 231)"/>
+        </g>
+
+        <g transform="${variant ? "translate(-12 -8) scale(1.035)" : ""}">
+          ${(drawings[type] || drawings.detailing)()}
+        </g>
+      </svg>`;
+  }
+
+  /* ==========================================================
+     СЛОВАРЬ 10 НИШ
+
+     services: [название, базовая стоимость]
+     categories: [название, коэффициент]
+     extras: [название, стоимость]
+     range: [заголовок, минимум, максимум, шаг, значение, единица, цена]
+     mode: add / multiply / area
+  ========================================================== */
+
+  const NICHES = {
+    detailing: {
+      brand: "APEX Detailing",
+      category: "Детейлинг-центр",
+      colors: ["#3B82F6", "#82B5FF", "#194CB2", "#080D16", "#9BAFCB", "#FFFFFF"],
+      title: ["Ваш автомобиль.", "В идеальной форме."],
+      description: "Возвращаем глубину цвета, чистоту салона и удовольствие от каждой поездки. Подберите индивидуальную программу ухода за автомобилем.",
+      art: ["Эстетика в деталях", "Детейлинг · Защита · Уход"],
+      heading: ["Результат,", "который заметен."],
+      portfolio: ["Эстетика", "без компромиссов."],
+      portfolioDescription: "Восстановление внешнего вида и бережная защита автомобиля.",
+      cta: "Рассчитать уход",
+      guarantees: [
+        ["shield", "Бережная обработка", "Подбор материалов с учётом состояния кузова, покрытия и элементов салона."],
+        ["spark", "Контроль результата", "Проверка обработанных поверхностей при направленном профессиональном освещении."],
+        ["calc", "Согласованная смета", "Обсуждаем объём работ и дополнительные зоны до начала обслуживания."]
+      ],
+      works: [
+        ["Экстерьер", "Полировка кузова", "Восстановление глубины цвета и уменьшение видимости мелких дефектов."],
+        ["Защита", "Керамическое покрытие", "Выразительный глянец и дополнительная защита поверхности кузова."],
+        ["Интерьер", "Химчистка салона", "Деликатная очистка кожи, текстиля и труднодоступных элементов."]
+      ],
+      reviews: [
+        ["Александр П.", "Полировка кузова", "После полировки чёрный кузов снова выглядит глубоким и насыщенным. Особенно понравилось, что заранее объяснили каждый этап."],
+        ["Екатерина М.", "Химчистка салона", "Привозила машину после поездки с детьми. Салон чистый, светлая обивка заметно посвежела."],
+        ["Дмитрий К.", "Керамическое покрытие", "Подобрали защиту под мои условия эксплуатации. Всё спокойно, по делу и без навязывания лишнего."]
+      ],
+      calc: {
+        serviceLabel: "Выберите услугу",
+        categoryLabel: "Класс автомобиля",
+        services: [
+          ["Полировка кузова", 7900],
+          ["Керамика", 14900],
+          ["Химчистка салона", 8900]
+        ],
+        categories: [
+          ["Седан", 1],
+          ["Кроссовер", 1.25],
+          ["Внедорожник", 1.5]
+        ],
+        extras: [
+          ["Антидождь на стёкла", 1800],
+          ["Полировка фар", 2500],
+          ["Защита кожи", 3200]
+        ],
+        range: ["Дополнительные зоны", 0, 8, 1, 0, "зон", 900],
+        hint: "Дополнительные зоны: пороги, стойки, зеркала и элементы кузова.",
+        mode: "add"
+      }
+    },
+
+    sauna: {
+      brand: "ХВОЯ",
+      category: "Банный комплекс",
+      colors: ["#F59E0B", "#FFD18B", "#AE5B08", "#100F0B", "#BDB29B", "#171006"],
+      title: ["Время выдохнуть.", "И почувствовать тепло."],
+      description: "Аромат натурального дерева, мягкий пар и тёплая вода под открытым небом. Соберите собственный сценарий отдыха.",
+      art: ["Ритуал настоящего отдыха", "Дерево · Пар · Тишина"],
+      heading: ["Забота", "в каждом ритуале."],
+      portfolio: ["Пространство", "для перезагрузки."],
+      portfolioDescription: "От камерного отдыха вдвоём до полноценной банной программы для компании.",
+      cta: "Рассчитать отдых",
+      guarantees: [
+        ["heart", "Приватная атмосфера", "Отдельное пространство для вашей компании и спокойного отдыха."],
+        ["spark", "Подготовка комплекса", "Уборка и подготовка парной перед началом вашего визита."],
+        ["clock", "Удобный сценарий", "Продолжительность и порядок процедур подбираются под ваши пожелания."]
+      ],
+      works: [
+        ["Сруб", "Русская парная", "Натуральное дерево, мягкое тепло и традиционный банный ритуал."],
+        ["Релакс", "Банный чан", "Тёплая вода и неспешный отдых на свежем воздухе."],
+        ["Ритуал", "Авторское парение", "Индивидуальная программа с вениками и ароматными травами."]
+      ],
+      reviews: [
+        ["Марина В.", "Банный чан", "Очень уютный вечер. Больше всего запомнился чан на свежем воздухе и спокойная атмосфера."],
+        ["Игорь Н.", "Русская парная", "Отдыхали компанией. Пар мягкий, внутри приятно пахнет деревом, всё было подготовлено к приезду."],
+        ["Ольга С.", "Авторское парение", "Мастер внимательно отнёсся к пожеланиям. Получился действительно расслабляющий отдых."]
+      ],
+      calc: {
+        serviceLabel: "Формат отдыха",
+        categoryLabel: "Программа парения",
+        services: [
+          ["Русский сруб", 2500],
+          ["Сруб и чан", 3900],
+          ["Весь комплекс", 5500]
+        ],
+        categories: [
+          ["Без парения", 1],
+          ["Берёзовый веник", 1.2],
+          ["Дубовый ритуал", 1.4]
+        ],
+        extras: [
+          ["Травяной чай и мёд", 700],
+          ["Комплект полотенец", 500],
+          ["Ароматные травы", 900]
+        ],
+        range: ["Продолжительность отдыха", 2, 12, 1, 3, "ч", 0],
+        hint: "Стоимость аренды рассчитывается за каждый выбранный час.",
+        mode: "multiply"
+      }
+    },
+
+    auto: {
+      brand: "TORQUE",
+      category: "Автосервис",
+      colors: ["#F97316", "#FFB080", "#B94309", "#101114", "#A9AFBB", "#FFFFFF"],
+      title: ["Уверенность", "на каждом километре."],
+      description: "Диагностика, техническое обслуживание и ремонт автомобиля. Понятная смета и согласование работ до начала ремонта.",
+      art: ["Точность механизмов", "Диагностика · ТО · Ремонт"],
+      heading: ["Техническая", "точность."],
+      portfolio: ["Забота", "о вашем автомобиле."],
+      portfolioDescription: "Основные направления обслуживания и восстановления автомобиля.",
+      cta: "Рассчитать ремонт",
+      guarantees: [
+        ["calc", "Прозрачная смета", "Разделяем стоимость работ и запасных частей, согласовываем дополнительные расходы."],
+        ["shield", "Проверка после ремонта", "Контролируем работу обслуженного узла перед передачей автомобиля."],
+        ["layers", "Подбор комплектующих", "Предлагаем варианты деталей с учётом бюджета и технических требований."]
+      ],
+      works: [
+        ["Диагностика", "Проверка двигателя", "Анализ параметров работы двигателя и поиск причин неисправностей."],
+        ["Ходовая", "Ремонт подвески", "Проверка состояния узлов и замена изношенных элементов."],
+        ["Сервис", "Техническое обслуживание", "Регламентные работы и замена расходных материалов."]
+      ],
+      reviews: [
+        ["Сергей Д.", "Диагностика двигателя", "Быстро разобрались с причиной ошибки. Перед ремонтом показали проблемное место и объяснили варианты."],
+        ["Николай А.", "Ремонт подвески", "Понравилось, что не стали менять всё подряд. Согласовали конкретные детали и стоимость."],
+        ["Анна В.", "Плановое ТО", "Записалась через сайт. Удобно, что можно заранее понять примерную стоимость обслуживания."]
+      ],
+      calc: {
+        serviceLabel: "Узел или вид обслуживания",
+        categoryLabel: "Класс автомобиля",
+        services: [
+          ["Двигатель", 4500],
+          ["Подвеска", 2900],
+          ["Плановое ТО", 3500],
+          ["Тормозная система", 2600]
+        ],
+        categories: [
+          ["Легковой", 1],
+          ["Кроссовер", 1.25],
+          ["Коммерческий", 1.5]
+        ],
+        extras: [
+          ["Компьютерная диагностика", 1500],
+          ["Проверка подвески", 900],
+          ["Диагностика аккумулятора", 600]
+        ],
+        range: ["Дополнительные нормо-часы", 0, 12, 1, 0, "ч", 1800],
+        hint: "Расчёт ориентировочный, без стоимости запасных частей.",
+        mode: "add"
+      }
+    },
+
+    cleaning: {
+      brand: "MINT HOME",
+      category: "Клининговая служба",
+      colors: ["#10B981", "#77F2CD", "#057C56", "#071410", "#A0BCB2", "#071B14"],
+      title: ["Чистый дом.", "Больше времени для себя."],
+      description: "Заберём заботы об уборке на себя. Выберите подходящий формат, количество комнат и дополнительные услуги.",
+      art: ["Чистота без лишних забот", "Дом · Уют · Свежесть"],
+      heading: ["Чистота,", "которую чувствуешь."],
+      portfolio: ["Порядок", "в каждом уголке."],
+      portfolioDescription: "От регулярной уборки до комплексной подготовки квартиры после ремонта.",
+      cta: "Рассчитать уборку",
+      guarantees: [
+        ["spark", "Внимание к мелочам", "Проверяем труднодоступные места, поверхности и сантехнику по списку задач."],
+        ["shield", "Бережное отношение", "Подбираем средства с учётом материалов мебели и отделки."],
+        ["clock", "Удобное время", "Согласовываем визит и продолжительность уборки заранее."]
+      ],
+      works: [
+        ["Регулярная", "Поддерживающая уборка", "Чистые поверхности и порядок для комфортной повседневной жизни."],
+        ["Глубокая", "Генеральная уборка", "Комплексная очистка кухни, ванной и жилых помещений."],
+        ["После ремонта", "Финишная уборка", "Удаление строительной пыли и подготовка помещения к заселению."]
+      ],
+      reviews: [
+        ["Алина Р.", "Генеральная уборка", "Кухня и ванная стали заметно свежее. Особенно порадовало внимание к мелочам."],
+        ["Максим Л.", "После ремонта", "После ремонта было очень много пыли. Команда помогла подготовить квартиру к переезду."],
+        ["Светлана О.", "Регулярная уборка", "Удобно выбирать дополнительные услуги. Теперь выходные действительно остаются для отдыха."]
+      ],
+      calc: {
+        serviceLabel: "Тип уборки",
+        categoryLabel: "Тип помещения",
+        services: [
+          ["Поддерживающая", 2400],
+          ["Генеральная", 4900],
+          ["После ремонта", 6900]
+        ],
+        categories: [
+          ["Квартира", 1],
+          ["Частный дом", 1.35],
+          ["Офис", 1.2]
+        ],
+        extras: [
+          ["Мойка окон", 1800],
+          ["Химчистка дивана", 2400],
+          ["Очистка духовки", 700],
+          ["Мытьё холодильника", 650]
+        ],
+        range: ["Количество комнат", 1, 10, 1, 2, "комн.", 1100],
+        hint: "Первая комната включена в базовую стоимость.",
+        mode: "add",
+        offset: 1
+      }
+    },
+
+    barber: {
+      brand: "NOBLE",
+      category: "Барбершоп",
+      colors: ["#EAB308", "#FFE08A", "#9A6905", "#0F0E0B", "#BDB49F", "#191307"],
+      title: ["Характер.", "Выраженный в деталях."],
+      description: "Точная форма, индивидуальный стиль и особое внимание к деталям. Подберите услугу и уровень мастера.",
+      art: ["Персональный стиль", "Стрижка · Борода · Уход"],
+      heading: ["Больше,", "чем просто стрижка."],
+      portfolio: ["Ваш стиль.", "Наше мастерство."],
+      portfolioDescription: "Классические техники и современные формы для индивидуального образа.",
+      cta: "Подобрать услугу",
+      guarantees: [
+        ["spark", "Индивидуальная форма", "Учитываем особенности волос, форму лица и ваши привычки в укладке."],
+        ["shield", "Чистые инструменты", "Обработка инструментов и подготовка рабочего места перед процедурой."],
+        ["heart", "Внимание к образу", "Помогаем подобрать форму и рекомендуем подходящий домашний уход."]
+      ],
+      works: [
+        ["Стиль", "Мужская стрижка", "Чёткий силуэт, аккуратные переходы и удобная укладка."],
+        ["Контур", "Оформление бороды", "Подбор формы и точная проработка контура."],
+        ["Ритуал", "Королевское бритьё", "Тёплые полотенца, традиционная техника и завершающий уход."]
+      ],
+      reviews: [
+        ["Артём В.", "Мужская стрижка", "Мастер сразу понял, какую форму я хочу. Даже без сложной укладки всё выглядит аккуратно."],
+        ["Роман К.", "Оформление бороды", "Отлично подобрали форму бороды и объяснили, как поддерживать контур дома."],
+        ["Павел Н.", "Королевское бритьё", "Понравилась спокойная атмосфера. Сам процесс — отдельный приятный ритуал."]
+      ],
+      calc: {
+        serviceLabel: "Выберите процедуру",
+        categoryLabel: "Уровень мастера",
+        services: [
+          ["Мужская стрижка", 1600],
+          ["Борода", 1100],
+          ["Королевское бритьё", 1500],
+          ["Стрижка + борода", 2400]
+        ],
+        categories: [
+          ["Барбер", 1],
+          ["Старший барбер", 1.25],
+          ["Топ-мастер", 1.5]
+        ],
+        extras: [
+          ["Камуфляж седины", 1200],
+          ["Уход за лицом", 800],
+          ["Воск и коррекция", 450]
+        ],
+        range: ["Количество гостей", 1, 5, 1, 1, "чел.", 0],
+        hint: "Для групповой записи выбранные услуги рассчитываются на каждого гостя.",
+        mode: "multiply",
+        extrasMultiply: true
+      }
+    },
+
+    grooming: {
+      brand: "PÚFF",
+      category: "Груминг-студия",
+      colors: ["#EC4899", "#FFADDA", "#A52968", "#100D20", "#C1B1D7", "#FFFFFF"],
+      title: ["Забота,", "которую видно."],
+      description: "Бережный уход за шерстью, комфортная атмосфера и индивидуальный подход к каждому пушистому гостю.",
+      art: ["С любовью к питомцам", "Груминг · Забота · SPA"],
+      heading: ["Бережно.", "С любовью."],
+      portfolio: ["Преображение", "без лишнего стресса."],
+      portfolioDescription: "Уходовые процедуры с учётом породы, характера и состояния шерсти.",
+      cta: "Рассчитать груминг",
+      guarantees: [
+        ["heart", "Мягкая адаптация", "Даём питомцу время освоиться и подбираем комфортный темп процедуры."],
+        ["spark", "Уход по типу шерсти", "Подбираем косметику и инструменты индивидуально для каждого гостя."],
+        ["shield", "Гигиена рабочего места", "Подготавливаем и обрабатываем инструменты перед приёмом питомца."]
+      ],
+      works: [
+        ["Комплекс", "Полный груминг", "Купание, сушка и аккуратное оформление шерсти."],
+        ["Шерсть", "Экспресс-линька", "Бережное удаление выпавшего подшёрстка и вычёсывание."],
+        ["SPA", "Уходовая программа", "Мягкое очищение и дополнительный уход за шерстью."]
+      ],
+      reviews: [
+        ["Виктория С.", "Груминг шпица", "Наш малыш обычно переживает, но здесь к нему отнеслись очень аккуратно. Получился пушистый красавец."],
+        ["Ирина А.", "Экспресс-линька", "После вычёсывания дома стало заметно меньше шерсти. Питомец выглядел спокойным."],
+        ["Лев М.", "Комплексный уход", "Заранее обсудили длину и форму стрижки. Всё сделали именно так, как мы просили."]
+      ],
+      calc: {
+        serviceLabel: "Программа ухода",
+        categoryLabel: "Размер питомца",
+        services: [
+          ["Полный комплекс", 2500],
+          ["Экспресс-линька", 1900],
+          ["SPA-программа", 2200]
+        ],
+        categories: [
+          ["До 5 кг", 1],
+          ["5–15 кг", 1.35],
+          ["15–30 кг", 1.7],
+          ["Более 30 кг", 2.1]
+        ],
+        extras: [
+          ["SPA-маска", 650],
+          ["Чистка зубов", 500],
+          ["Обработка лап", 400]
+        ],
+        range: ["Разбор колтунов", 0, 90, 15, 0, "мин", 25],
+        hint: "Дополнительное время на распутывание шерсти оплачивается поминутно.",
+        mode: "add"
+      }
+    },
+
+    studio: {
+      brand: "WAVEFORM",
+      category: "Студия звукозаписи",
+      colors: ["#D946EF", "#F59BFF", "#8E20AF", "#10091C", "#C1ABD2", "#FFFFFF"],
+      title: ["Ваш звук.", "Без границ."],
+      description: "От первой демозаписи до готового релиза. Создайте собственное звучание вместе с командой студии.",
+      art: ["В центре вашего звучания", "Запись · Сведение · Продакшн"],
+      heading: ["Слышим", "вашу идею."],
+      portfolio: ["От демо", "до релиза."],
+      portfolioDescription: "Запись вокала, обработка материала и производство музыки под ключ.",
+      cta: "Рассчитать сессию",
+      guarantees: [
+        ["layers", "Работа с исходниками", "Сохраняем структуру проекта и согласовываем формат передачи материалов."],
+        ["spark", "Персональное звучание", "Подбираем обработку с учётом жанра и особенностей голоса."],
+        ["clock", "Понятные этапы", "Заранее обсуждаем продолжительность сессии и объём постобработки."]
+      ],
+      works: [
+        ["REC", "Запись вокала", "Работа с микрофоном, дублями и эмоциональной подачей."],
+        ["MIX", "Сведение трека", "Баланс инструментов, пространственная и динамическая обработка."],
+        ["PRO", "Продакшн под ключ", "Сопровождение проекта от музыкальной идеи до готового мастера."]
+      ],
+      reviews: [
+        ["Егор М.", "Запись вокала", "Записывался впервые, но быстро освоился. Звукорежиссёр помог с подачей и выбором дублей."],
+        ["Анастасия К.", "Сведение", "Хотелось сохранить естественный голос. В итоге получили объёмное звучание без лишней обработки."],
+        ["Михаил Р.", "Продакшн", "Обсудили референсы и собрали трек с нуля. Особенно понравилась работа с деталями аранжировки."]
+      ],
+      calc: {
+        serviceLabel: "Что создаём?",
+        categoryLabel: "Пакет студии",
+        services: [
+          ["Запись вокала", 1800],
+          ["Сведение", 2400],
+          ["Трек под ключ", 3900]
+        ],
+        categories: [
+          ["Standard", 1],
+          ["Professional", 1.4],
+          ["Premium", 1.9]
+        ],
+        extras: [
+          ["Мастеринг", 2500],
+          ["Тюнинг вокала", 1800],
+          ["Экспорт дорожек", 900]
+        ],
+        range: ["Продолжительность сессии", 1, 12, 1, 2, "ч", 0],
+        hint: "Базовая ставка указана за один час работы студии.",
+        mode: "multiply"
+      }
+    },
+
+    loft: {
+      brand: "TERRA LOFT",
+      category: "Лофт-пространство",
+      colors: ["#FB923C", "#FFCF9E", "#B85419", "#170F0C", "#C6AEA0", "#1E1008"],
+      title: ["Ваш праздник.", "Ваши правила."],
+      description: "Свет, фактуры и пространство для ваших идей. Создайте атмосферу, которая останется в воспоминаниях.",
+      art: ["Пространство для событий", "Свет · Музыка · Атмосфера"],
+      heading: ["Свобода", "для ваших идей."],
+      portfolio: ["События", "с характером."],
+      portfolioDescription: "Пространство для камерных встреч, вечеринок и деловых мероприятий.",
+      cta: "Рассчитать аренду",
+      guarantees: [
+        ["layers", "Гибкая расстановка", "Подбираем расположение мебели и зон под формат мероприятия."],
+        ["spark", "Атмосфера события", "Обсуждаем свет, музыку и дополнительные элементы оформления."],
+        ["clock", "Планирование времени", "Согласовываем продолжительность аренды и подготовку площадки заранее."]
+      ],
+      works: [
+        ["Party", "День рождения", "Свободная планировка, музыка и уютные зоны для гостей."],
+        ["Business", "Деловые встречи", "Пространство для презентаций, мастер-классов и командных мероприятий."],
+        ["Special", "Частное событие", "Индивидуальное оформление для вашего особенного дня."]
+      ],
+      reviews: [
+        ["Полина К.", "День рождения", "Пространство оказалось очень уютным. Удалось сделать отдельную фотозону и место для танцев."],
+        ["Кирилл Т.", "Корпоратив", "Заранее обсудили расстановку столов и оборудование. Для нашей команды формат подошёл отлично."],
+        ["Дарья В.", "Частное событие", "Красивый свет, приятные фактуры и много возможностей для собственного оформления."]
+      ],
+      calc: {
+        serviceLabel: "Формат мероприятия",
+        categoryLabel: "Выберите зал",
+        services: [
+          ["День рождения", 2500],
+          ["Корпоратив", 3200],
+          ["Частное событие", 3800]
+        ],
+        categories: [
+          ["Small · 15 гостей", 1],
+          ["Medium · 30 гостей", 1.45],
+          ["Grand · 60 гостей", 2.2]
+        ],
+        extras: [
+          ["Световое оборудование", 2500],
+          ["Караоке", 1900],
+          ["Финальная уборка", 1800],
+          ["Проектор", 1500]
+        ],
+        range: ["Количество часов аренды", 2, 16, 1, 4, "ч", 0],
+        hint: "Итог зависит от выбранного зала и продолжительности мероприятия.",
+        mode: "multiply"
+      }
+    },
+
+    repair: {
+      brand: "PIXEL LAB",
+      category: "Сервис ремонта смартфонов",
+      colors: ["#06B6D4", "#86F3FF", "#087C97", "#071017", "#A1BBC6", "#06151C"],
+      title: ["Вернём устройство", "к жизни."],
+      description: "Ремонт смартфонов, замена компонентов и диагностика неисправностей. Предварительный расчёт без визита в сервис.",
+      art: ["Технологии снова в деле", "Диагностика · Ремонт · Сервис"],
+      heading: ["Точно.", "Аккуратно. Понятно."],
+      portfolio: ["Решения", "для вашего устройства."],
+      portfolioDescription: "От повреждённого дисплея до сложных неисправностей электроники.",
+      cta: "Рассчитать ремонт",
+      guarantees: [
+        ["shield", "Бережное обращение", "Согласовываем необходимые действия и предупреждаем о возможных рисках для данных."],
+        ["calc", "Цена до ремонта", "После диагностики обсуждаем стоимость деталей и работ до начала ремонта."],
+        ["check", "Финальная проверка", "Проверяем работу заменённых компонентов и основных функций устройства."]
+      ],
+      works: [
+        ["Дисплей", "Замена экрана", "Восстановление изображения и сенсорного управления."],
+        ["Питание", "Замена аккумулятора", "Диагностика питания и установка подходящей батареи."],
+        ["Электроника", "Ремонт разъёма", "Восстановление зарядки и подключения устройства."]
+      ],
+      reviews: [
+        ["Владислав Н.", "Замена экрана", "После диагностики предложили несколько вариантов дисплея. Выбрал подходящий по бюджету."],
+        ["Елена П.", "Замена батареи", "Телефон снова нормально держит заряд. Перед ремонтом объяснили, что будут делать."],
+        ["Антон И.", "Разъём зарядки", "Сначала проверили разъём и кабель, затем согласовали ремонт. Всё понятно и без лишних услуг."]
+      ],
+      calc: {
+        serviceLabel: "Что случилось?",
+        categoryLabel: "Тип устройства",
+        services: [
+          ["Разбит экран", 4900],
+          ["Быстро разряжается", 2300],
+          ["Не заряжается", 1900],
+          ["Попала вода", 2900]
+        ],
+        categories: [
+          ["iPhone", 1.45],
+          ["Android", 1],
+          ["Флагман Android", 1.6]
+        ],
+        extras: [
+          ["Защитное стекло", 900],
+          ["Перенос данных", 1400],
+          ["Чистка устройства", 700]
+        ],
+        range: ["Приоритет ремонта", 0, 3, 1, 0, "", 700],
+        rangeNames: ["Обычный", "Приоритетный", "Срочный", "Экспресс"],
+        hint: "Срок зависит от модели устройства и наличия запчастей.",
+        mode: "add"
+      }
+    },
+
+    ceilings: {
+      brand: "AIR LINE",
+      category: "Натяжные потолки",
+      colors: ["#38BDF8", "#A0E7FF", "#147EB2", "#08111F", "#A3BBD3", "#071523"],
+      title: ["Архитектура", "вашего света."],
+      description: "Натяжные потолки, теневые профили и световые линии. Создаём чистую геометрию и выразительное освещение интерьера.",
+      art: ["Пространство и свет", "Потолки · Профили · Освещение"],
+      heading: ["Точность", "каждой линии."],
+      portfolio: ["Новая высота", "вашего интерьера."],
+      portfolioDescription: "Современные системы монтажа и интегрированные сценарии освещения.",
+      cta: "Рассчитать потолок",
+      guarantees: [
+        ["layers", "Индивидуальный проект", "Подбираем полотно, профиль и освещение под геометрию помещения."],
+        ["shield", "Аккуратный монтаж", "Продумываем расположение креплений и защиту элементов интерьера."],
+        ["calc", "Детальная смета", "Уточняем стоимость материалов и работ после замера помещения."]
+      ],
+      works: [
+        ["Профиль", "Теневой EuroKRAAB", "Ровный теневой зазор по периметру и визуально чистые примыкания."],
+        ["Геометрия", "Световые линии", "Встроенные линии освещения с индивидуальной геометрией."],
+        ["Свет", "Контурная подсветка", "Мягкий рассеянный свет и эффект парящего потолка."]
+      ],
+      reviews: [
+        ["Андрей С.", "Теневой профиль", "Очень понравились аккуратные примыкания. Потолок выглядит частью архитектуры комнаты."],
+        ["Ксения Л.", "Световые линии", "Помогли продумать расположение света над кухней. Смотрится современно и удобно в быту."],
+        ["Денис В.", "Контурная подсветка", "Вечером включаем только подсветку по периметру. Получилась именно та атмосфера, которую хотели."]
+      ],
+      calc: {
+        serviceLabel: "Система потолка",
+        categoryLabel: "Сценарий освещения",
+        services: [
+          ["Теневой EuroKRAAB", 1450],
+          ["Световые линии", 2100],
+          ["Парящий потолок", 1750],
+          ["Классический", 850]
+        ],
+        categories: [
+          ["Без подсветки", 1],
+          ["Точечный свет", 1.15],
+          ["Трековая система", 1.4]
+        ],
+        extras: [
+          ["Скрытый карниз", 4500],
+          ["Монтаж люстры", 1500],
+          ["Дополнительный контур", 5900]
+        ],
+        range: ["Площадь помещения", 5, 200, 1, 20, "м²", 0],
+        hint: "Цена рассчитана по площади. Периметр, углы и выводы уточняются при замере.",
+        mode: "area"
+      }
+    }
+  };
+
+  /* ==========================================================
+     ПАЛИТРЫ И SVG ДЛЯ КАЖДОЙ НИШИ
+  ========================================================== */
+
+  Object.entries(NICHES).forEach(([key, niche]) => {
+    const [accent, light, dark, bg, muted, buttonText] = niche.colors;
+
+    niche.css = {
+      "--accent": accent,
+      "--accent-light": light,
+      "--accent-dark": dark,
+      "--accent2": light,
+      "--accent-rgb": accent
+        .slice(1)
+        .match(/.{2}/g)
+        .map(hex => parseInt(hex, 16))
+        .join(", "),
+      "--bg": bg,
+      "--bg2": dark,
+      "--muted": muted,
+      "--text": "#F5F7FC",
+      "--btn-text": buttonText,
+      "--surface": `color-mix(in srgb, ${bg} 89%, white)`,
+      "--card": `color-mix(in srgb, ${bg} 93%, white)`,
+      "--border": "#ffffff16",
+      "--line": "#ffffff16",
+      "--glow": accent + "30"
+    };
+
+    niche.heroSVG = () => illustration(key, 0);
+    niche.workSVG = [1, 2, 3].map(index =>
+      () => illustration(key, index)
+    );
   });
-}
 
-function applyNiche(k){
-  curKey=k;
-  const D=NICHES[k];
-  const brand=cleanN?cleanN[0].toUpperCase()+cleanN.slice(1):D.def;
-  const city=c?c[0].toUpperCase()+c.slice(1):'Москва';
-  document.documentElement.style.setProperty('--ac',D.ac);
-  document.documentElement.style.setProperty('--ac2',D.ac2);
-  document.title=brand+' — '+D.tag+' в г. '+city;
-  document.getElementById('bn').innerText=brand;
-  document.getElementById('bt').innerText='● '+D.tag+' • '+city;
-  document.getElementById('bh').innerText=brand+' — '+D.tag.toLowerCase()+' в г. '+city;
-  document.getElementById('himg').src=D.hero;
-  document.getElementById('bc').innerText='📍 г. '+city+(p?'  |  📞 '+p:'  |  Ежедневно 09:00–21:00');
-  document.getElementById('qlbl').innerText=D.qlbl;
-  document.getElementById('qr').value=k==='ceilings'?18:1;
-  document.getElementById('qr').max=k==='ceilings'?80:8;
+  /* ==========================================================
+     СОСТОЯНИЕ САЙТА
+  ========================================================== */
 
-  document.getElementById('trust-box').innerHTML=D.trust.map(x=>`<div class='tr-i'><div class='tr-n'>${x[0]}</div><div class='tr-t'>${x[1]}</div></div>`).join('');
-  document.getElementById('gal-grid').innerHTML=D.gal.map(x=>`<div class='gal'><img src='${x[0]}' alt='${x[1]}'><div class='gal-b'><b>${x[1]}</b><span>${x[2]}</span></div></div>`).join('');
-  document.getElementById('rev-grid').innerHTML=D.revs.map(x=>`<div class='rev'><div class='rev-h'><span>${x[0]}</span><span style='color:var(--ac)'>★★★★★</span></div><p class='rev-p'>${x[1]}</p></div>`).join('');
+  const aliases = {
+    "детейлинг": "detailing",
+    "детейлинг-центр": "detailing",
+    "баня": "sauna",
+    "сауна": "sauna",
+    "банный комплекс": "sauna",
+    "автосервис": "auto",
+    "сто": "auto",
+    "клининг": "cleaning",
+    "уборка": "cleaning",
+    "барбершоп": "barber",
+    "груминг": "grooming",
+    "груминг-студия": "grooming",
+    "студия": "studio",
+    "звукозапись": "studio",
+    "студия звукозаписи": "studio",
+    "лофт": "loft",
+    "ремонт": "repair",
+    "ремонт телефонов": "repair",
+    "потолки": "ceilings",
+    "натяжные потолки": "ceilings"
+  };
 
-  selVals=[D.steps[0][1][0][1],D.steps[1][1][0][1]];
-  document.getElementById('steps-box').innerHTML=D.steps.map((st,si)=>`<div class='step-lbl'>${st[0]}</div><div class='opt-grid' id='sg-${si}'>${st[1].map((o,oi)=>`<button class='ob${oi===0?' a':''}' onclick='pick(${si},${oi},${o[1]})'>${o[0]}<small>${o[1]===0?'Включено':(o[1]>0?'+ ':'')+o[1].toLocaleString('ru-RU')+' ₽'}</small></button>`).join('')}</div>`).join('');
-  document.getElementById('extras-box').innerHTML=D.extras.map(ex=>`<label class='chk'><span><input type='checkbox' value='${ex[1]}' onchange='upd()'>${ex[0]}</span><b>+${ex[1].toLocaleString('ru-RU')} ₽</b></label>`).join('');
-  upd();
-}
+  const requestedNiche = String(query.get("t") || "")
+    .trim()
+    .toLowerCase();
 
-function pick(si,oi,val){
-  document.querySelectorAll('#sg-'+si+' .ob').forEach((b,idx)=>b.classList.toggle('a',idx===oi));
-  selVals[si]=val;upd();
-}
-function upd(){
-  let q=parseInt(document.getElementById('qr').value),add=0;
-  document.querySelectorAll('#extras-box input:checked').forEach(x=>add+=parseInt(x.value));
-  document.getElementById('qv').innerText=q;
-  let base=curKey==='ceilings'?(selVals[0]*q+selVals[1]+add):((selVals[0]+selVals[1])*q+add);
-  document.getElementById('tp').innerText=base.toLocaleString('ru-RU')+' ₽';
-}
-function sendLead(){
-  let nm=document.getElementById('inp-n').value.trim()||'Клиент';
-  let ph=document.getElementById('inp-p').value.trim();
-  if(!ph){document.getElementById('inp-p').focus();return;}
-  let sum=document.getElementById('tp').innerText;
-  let brand=document.getElementById('bn').innerText;
-  document.getElementById('tg-preview').innerHTML=`<b>🔔 Новая заявка с сайта (${brand})</b><br>👤 <b>Клиент:</b> ${nm}<br>📞 <b>Контакт:</b> ${ph}<br>💰 <b>Расчёт калькулятора:</b> ${sum}<br>⏰ <b>Статус:</b> Ожидает подтверждения в Mini App`;
-  document.getElementById('mod').style.display='flex';
-}
-applyNiche(curKey);
-</script></body></html>
+  const initialNiche = Object.hasOwn(NICHES, requestedNiche)
+    ? requestedNiche
+    : aliases[requestedNiche] || "detailing";
+
+  let currentKey = initialNiche;
+  let niche = NICHES[currentKey];
+  let brand = urlBrand || niche.brand;
+  let city = urlCity;
+  let sending = false;
+  let toastTimer = 0;
+  let previousFocus = null;
+
+  const state = {
+    step: 1,
+    service: 0,
+    category: 0,
+    range: 0,
+    extras: new Set(),
+    total: 0
+  };
+
+  const prefersReducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches;
+
+  const scrollToElement = element => {
+    if (!element) return;
+    element.scrollIntoView({
+      behavior: prefersReducedMotion ? "instant" : "smooth",
+      block: "start"
+    });
+  };
+
+  function toast(message) {
+    clearTimeout(toastTimer);
+    text("toastText", message);
+    show("toast");
+
+    toastTimer = window.setTimeout(() => {
+      show("toast", false);
+    }, 3500);
+  }
+
+  function setHeading(id, content) {
+    const title = $(id);
+    if (!title) return;
+
+    const span = document.createElement("span");
+    span.style.color = "var(--accent)";
+    span.textContent = content[1];
+
+    title.replaceChildren(
+      document.createTextNode(content[0] + " "),
+      span
+    );
+  }
+
+  function formatPhone(input) {
+    let digits = String(input).replace(/\D/g, "");
+
+    if (!digits) return "";
+
+    if (digits.length === 10 && digits[0] === "9") {
+      digits = "7" + digits;
+    }
+
+    if (digits[0] === "8" && digits.length === 11) {
+      digits = "7" + digits.slice(1);
+    }
+
+    if (digits[0] === "7" && digits.length === 11) {
+      return `+7 (${digits.slice(1, 4)}) ${digits.slice(4, 7)}-${digits.slice(7, 9)}-${digits.slice(9, 11)}`;
+    }
+
+    return "+" + digits;
+  }
+
+  function renderContacts() {
+    const digits = urlPhone.replace(/\D/g, "");
+    const valid = digits.length >= 10 && digits.length <= 15;
+    const formatted = formatPhone(urlPhone);
+    const number = formatted.replace(/\D/g, "");
+
+    $$("[data-brand]").forEach(el => el.textContent = brand);
+    $$("[data-city]").forEach(el => el.textContent = city);
+    $$("[data-phone]").forEach(el => el.textContent = formatted);
+
+    $$("[data-phone-link]").forEach(el => {
+      el.hidden = !valid;
+
+      if (valid) {
+        el.href = "tel:+" + number;
+
+        if (el.id === "headerPhone") {
+          el.style.display = "inline-flex";
+        }
+      }
+    });
+
+    text("currentYear", new Date().getFullYear());
+
+    document.title = `${brand} — ${niche.category} · ${city}`;
+
+    let description = document.querySelector('meta[name="description"]');
+
+    if (!description) {
+      description = document.createElement("meta");
+      description.name = "description";
+      document.head.append(description);
+    }
+
+    description.content =
+      `${brand}, ${city}. ${niche.description}`;
+
+    let theme = document.querySelector('meta[name="theme-color"]');
+
+    if (!theme) {
+      theme = document.createElement("meta");
+      theme.name = "theme-color";
+      document.head.append(theme);
+    }
+
+    theme.content = niche.colors[3];
+  }
+
+  /* ==========================================================
+     ОТРИСОВКА КОНТЕНТА
+  ========================================================== */
+
+  function renderHero() {
+    text("heroCategory", niche.category);
+    text("heroTitleMain", niche.title[0]);
+    text("heroTitleAccent", niche.title[1]);
+    text("heroDescription", niche.description);
+    text("heroCta", niche.cta);
+    text("heroSecondaryCta", "Посмотреть услуги");
+    text("heroFootOne", "Расчёт за 30 секунд");
+    text("heroFootTwo", "Без регистрации");
+    text("heroFootThree", "Без оплаты на сайте");
+
+    text("artTitle", niche.art[0]);
+    text("artSubtitle", niche.art[1]);
+
+    const art = $("heroArt");
+
+    art.querySelector(".dynamic-art")?.remove();
+
+    const graphic = document.createElement("div");
+    graphic.className = "dynamic-art";
+    graphic.setAttribute("aria-hidden", "true");
+    graphic.innerHTML = niche.heroSVG();
+
+    art.prepend(graphic);
+    art.setAttribute("aria-label", niche.art.join(". "));
+
+    setHeading("advantagesTitle", niche.heading);
+    setHeading("worksTitle", niche.portfolio);
+
+    text("worksEyebrow", "Направления услуг");
+    text("navWorks", "Услуги");
+    text("worksDescription", niche.portfolioDescription);
+
+    text(
+      "advantagesDescription",
+      `Наш подход к работе в ${brand}: внимание к деталям, понятные этапы и индивидуальные решения.`
+    );
+
+    text(
+      "contactDescription",
+      `Подберите услугу в ${brand}, получите предварительный расчёт и оставьте заявку на удобное время.`
+    );
+
+    setHeading("contactTitle", ["Готовы", "начать?"]);
+  }
+
+  function renderGuarantees() {
+    $$("[data-guarantee]").forEach((card, index) => {
+      const [symbol, title, description] = niche.guarantees[index];
+
+      card.querySelector("[data-guarantee-icon]").innerHTML = icon(symbol);
+      card.querySelector("[data-guarantee-title]").textContent = title;
+      card.querySelector("[data-guarantee-text]").textContent = description;
+    });
+  }
+
+  function renderWorks() {
+    $$("[data-work]").forEach((card, index) => {
+      const [tag, title, description] = niche.works[index];
+
+      card.querySelector("[data-work-svg]").innerHTML =
+        niche.workSVG[index]();
+
+      card.querySelector("[data-work-tag]").textContent =
+        `0${index + 1} / ${tag}`;
+
+      card.querySelector("[data-work-title]").textContent = title;
+      card.querySelector("[data-work-text]").textContent = description;
+
+      const cta = card.querySelector("[data-work-cta]");
+
+      if (cta) {
+        cta.setAttribute("aria-label", `Рассчитать: ${title}`);
+      }
+    });
+  }
+
+  function renderReviews() {
+    $$("[data-review]").forEach((card, index) => {
+      const [name, service, review] = niche.reviews[index];
+
+      card.querySelector("[data-review-name]").textContent = name;
+      card.querySelector("[data-review-service]").textContent = service;
+      card.querySelector("[data-review-text]").textContent =
+        `«${review}»`;
+
+      card.querySelector("[data-review-avatar]").textContent =
+        name.split(" ").map(part => part[0]).join("").slice(0, 2);
+    });
+
+    show("reviewsNotice", true);
+  }
+
+  /* ==========================================================
+     ДВУХШАГОВЫЙ КАЛЬКУЛЯТОР
+  ========================================================== */
+
+  function resetState() {
+    state.step = 1;
+    state.service = 0;
+    state.category = 0;
+    state.range = niche.calc.range[4];
+    state.extras.clear();
+    state.total = 0;
+
+    $("leadForm").reset();
+
+    show("leadForm", true);
+    show("leadSuccess", false);
+    show("formStatus", false);
+    show("leadFormDescription", true);
+
+    text("submitText", "Отправить заявку");
+    $("submitLead").disabled = false;
+  }
+
+  function renderOptionButtons(containerId, list, field) {
+    const container = $(containerId);
+    container.replaceChildren();
+
+    list.forEach(([title, value], index) => {
+      const button = document.createElement("button");
+
+      button.type = "button";
+      button.className = "option";
+      button.dataset.option = index;
+      button.dataset.field = field;
+
+      const label = document.createElement("span");
+      label.textContent = title;
+
+      const price = document.createElement("small");
+
+      if (field === "service") {
+        const unit =
+          niche.calc.mode === "area"
+            ? " / м²"
+            : niche.calc.mode === "multiply"
+              ? currentKey === "barber" ? " / чел." : " / ч"
+              : "";
+
+        price.textContent = "от " + money(value) + unit;
+      } else {
+        price.textContent =
+          value === 1
+            ? "Базовая цена"
+            : "+" + Math.round((value - 1) * 100) + "%";
+      }
+
+      button.append(label, price);
+
+      button.addEventListener("click", () => {
+        if (sending) return;
+
+        state[field] = index;
+
+        refreshOptionButtons();
+        calculate();
+      });
+
+      container.append(button);
+    });
+  }
+
+  function refreshOptionButtons() {
+    $$("#serviceOptions .option, #categoryOptions .option")
+      .forEach(button => {
+        const selected =
+          state[button.dataset.field] === Number(button.dataset.option);
+
+        button.classList.toggle("active", selected);
+        button.setAttribute("aria-pressed", String(selected));
+      });
+  }
+
+  function renderExtras() {
+    const container = $("extraOptions");
+    container.replaceChildren();
+
+    niche.calc.extras.forEach(([title, amount], index) => {
+      const label = document.createElement("label");
+      label.className = "check";
+
+      const input = document.createElement("input");
+      input.type = "checkbox";
+      input.value = String(index);
+      input.checked = state.extras.has(index);
+
+      const caption = document.createElement("span");
+      caption.textContent = title;
+
+      const price = document.createElement("b");
+      price.textContent = "+" + money(amount);
+
+      input.addEventListener("change", () => {
+        if (input.checked) {
+          state.extras.add(index);
+        } else {
+          state.extras.delete(index);
+        }
+
+        calculate();
+      });
+
+      label.append(input, caption, price);
+      container.append(label);
+    });
+  }
+
+  function formatRange(value) {
+    const calc = niche.calc;
+
+    if (calc.rangeNames) {
+      return calc.rangeNames[value] || String(value);
+    }
+
+    return `${value} ${calc.range[5]}`.trim();
+  }
+
+  function renderRange() {
+    const [title, min, max, step] = niche.calc.range;
+    const input = $("calcRange");
+
+    input.min = min;
+    input.max = max;
+    input.step = step;
+    input.value = state.range;
+
+    text("rangeLabel", title);
+    text("rangeMin", formatRange(min));
+    text("rangeMax", formatRange(max));
+    text("rangeHint", niche.calc.hint);
+
+    updateRange();
+  }
+
+  function updateRange() {
+    const input = $("calcRange");
+    const min = Number(input.min);
+    const max = Number(input.max);
+
+    state.range = Number(input.value);
+
+    const percentage =
+      max > min ? ((state.range - min) / (max - min)) * 100 : 0;
+
+    input.style.setProperty("--progress", percentage + "%");
+
+    text("rangeValue", formatRange(state.range));
+
+    input.setAttribute(
+      "aria-valuetext",
+      formatRange(state.range)
+    );
+  }
+
+  function calculate() {
+    const calc = niche.calc;
+    const service = calc.services[state.service];
+    const category = calc.categories[state.category];
+
+    const base = service[1] * category[1];
+
+    let extrasTotal = [...state.extras].reduce((sum, index) => {
+      return sum + (calc.extras[index]?.[1] || 0);
+    }, 0);
+
+    let result;
+
+    switch (calc.mode) {
+      case "multiply":
+      case "area":
+        result = base * state.range;
+
+        if (calc.extrasMultiply) {
+          extrasTotal *= state.range;
+        }
+        break;
+
+      default:
+        result = base +
+          Math.max(0, state.range - (calc.offset || 0)) *
+          calc.range[6];
+    }
+
+    state.total = Math.round(result + extrasTotal);
+
+    renderSummary();
+  }
+
+  function summaryRow(label, value) {
+    const row = document.createElement("div");
+    row.className = "summary-row";
+
+    const left = document.createElement("span");
+    const right = document.createElement("strong");
+
+    left.textContent = label;
+    right.textContent = value;
+
+    row.append(left, right);
+    return row;
+  }
+
+  function renderSummary() {
+    const calc = niche.calc;
+
+    text("summaryServiceLabel", "Услуга");
+    text("summaryService", calc.services[state.service][0]);
+
+    text("summaryCategoryLabel", calc.categoryLabel);
+    text("summaryCategory", calc.categories[state.category][0]);
+
+    text("summaryRangeLabel", calc.range[0]);
+    text("summaryRange", formatRange(state.range));
+
+    const container = $("summaryExtras");
+    container.replaceChildren();
+
+    [...state.extras].forEach(index => {
+      const [name, price] = calc.extras[index];
+
+      const amount = calc.extrasMultiply
+        ? price * state.range
+        : price;
+
+      container.append(
+        summaryRow(name, "+" + money(amount))
+      );
+    });
+
+    const total = $("totalPrice");
+    const formatted = money(state.total);
+
+    if (total.textContent.trim() !== formatted) {
+      total.textContent = formatted;
+
+      if (!prefersReducedMotion) {
+        total.classList.remove("price-update");
+        void total.offsetWidth;
+        total.classList.add("price-update");
+      }
+    }
+
+    text(
+      "priceNote",
+      currentKey === "auto"
+        ? "Предварительный расчёт работ без запчастей."
+        : "Итоговую стоимость согласуем после уточнения деталей."
+    );
+  }
+
+  function setStep(step, scroll = false) {
+    state.step = step;
+
+    show("calcStep1", step === 1);
+    show("calcStep2", step === 2);
+
+    show("leadFormWrap", step === 2);
+    show("summaryPrompt", step === 1);
+
+    $("stepBar1").classList.add("active");
+    $("stepBar2").classList.toggle("active", step === 2);
+
+    text("stepCounter", `Шаг ${step} из 2`);
+
+    $("calcSteps").setAttribute("aria-valuenow", String(step));
+
+    if (scroll) {
+      scrollToElement($("calculator"));
+    }
+  }
+
+  function renderCalculator() {
+    const calc = niche.calc;
+
+    text("serviceLabel", calc.serviceLabel);
+    text("categoryLabel", calc.categoryLabel);
+
+    text("step1Title", "Выберите услугу");
+    text("step2Title", "Настройте детали");
+
+    text("serviceHintText", calc.hint);
+    text("extrasLabel", "Дополнительные опции");
+
+    text(
+      "calculatorDescription",
+      "Два простых шага — и вы узнаете предварительную стоимость выбранного варианта."
+    );
+
+    renderOptionButtons("serviceOptions", calc.services, "service");
+    renderOptionButtons("categoryOptions", calc.categories, "category");
+
+    refreshOptionButtons();
+    renderExtras();
+    renderRange();
+
+    setStep(1);
+    calculate();
+  }
+
+  /* ==========================================================
+     ПЕРЕКЛЮЧЕНИЕ ДИЗАЙНОВ
+  ========================================================== */
+
+  function selectNiche(key, updateUrl = false) {
+    if (!Object.hasOwn(NICHES, key) || sending) return;
+
+    currentKey = key;
+    niche = NICHES[key];
+
+    brand = urlBrand || niche.brand;
+    city = urlCity;
+
+    const root = document.documentElement;
+
+    Object.entries(niche.css).forEach(([property, value]) => {
+      root.style.setProperty(property, value);
+    });
+
+    document.body.dataset.niche = key;
+
+    const keys = Object.keys(NICHES);
+    const position = keys.indexOf(key) + 1;
+
+    text("demoCounter", `${String(position).padStart(2, "0")} / 10`);
+
+    $$("#nicheSwitcher [data-niche]").forEach(button => {
+      const active = button.dataset.niche === key;
+
+      button.classList.toggle("active", active);
+      button.setAttribute("aria-pressed", String(active));
+    });
+
+    resetState();
+
+    renderContacts();
+    renderHero();
+    renderGuarantees();
+    renderWorks();
+    renderReviews();
+    renderCalculator();
+
+    if (updateUrl && !query.has("n")) {
+      try {
+        const updated = new URL(location.href);
+        updated.searchParams.set("t", key);
+        history.replaceState(null, "", updated);
+      } catch {
+        /* Локальное открытие файла без History API. */
+      }
+    }
+  }
+
+  /* ==========================================================
+     СБОРКА ЗАЯВКИ
+  ========================================================== */
+
+  function getServiceDescription() {
+    const calc = niche.calc;
+
+    const selectedExtras = [...state.extras]
+      .map(index => calc.extras[index][0]);
+
+    const details = [
+      calc.services[state.service][0],
+      `${calc.categoryLabel}: ${calc.categories[state.category][0]}`,
+      `${calc.range[0]}: ${formatRange(state.range)}`
+    ];
+
+    if (selectedExtras.length) {
+      details.push("Дополнительно: " + selectedExtras.join(", "));
+    }
+
+    return details.join(" • ");
+  }
+
+  function getLead() {
+    return {
+      bid,
+      brand,
+      city,
+      client_name: $("clientName").value.trim(),
+      phone: formatPhone($("clientPhone").value),
+      service: getServiceDescription(),
+      total: state.total
+    };
+  }
+
+  function validateLead() {
+    const name = $("clientName");
+    const phone = $("clientPhone");
+
+    name.setCustomValidity("");
+    phone.setCustomValidity("");
+
+    if (name.value.trim().length < 2) {
+      name.setCustomValidity("Пожалуйста, укажите ваше имя.");
+      name.reportValidity();
+      return false;
+    }
+
+    const digits = phone.value.replace(/\D/g, "");
+
+    if (digits.length < 10 || digits.length > 15) {
+      phone.setCustomValidity("Введите корректный номер телефона.");
+      phone.reportValidity();
+      return false;
+    }
+
+    if (
+      (digits[0] === "7" || digits[0] === "8") &&
+      digits.length !== 11
+    ) {
+      phone.setCustomValidity("Введите номер телефона полностью.");
+      phone.reportValidity();
+      return false;
+    }
+
+    return $("leadForm").reportValidity();
+  }
+
+  /* ==========================================================
+     TELEGRAM MINI APP — ДЕМО-ПРЕДПРОСМОТР
+  ========================================================== */
+
+  function openDemoModal(lead) {
+    const calc = niche.calc;
+    const modal = $("demoModal");
+
+    previousFocus = document.activeElement;
+
+    text("tgClientName", lead.client_name);
+    text("tgAvatar", lead.client_name.charAt(0).toUpperCase());
+
+    text("tgPhone", lead.phone);
+
+    $("tgPhone").href =
+      "tel:+" + lead.phone.replace(/\D/g, "");
+
+    text("tgBrand", lead.brand);
+    text("tgCity", lead.city);
+
+    text("tgService", calc.services[state.service][0]);
+
+    text("tgCategoryLabel", calc.categoryLabel);
+    text("tgCategory", calc.categories[state.category][0]);
+
+    text("tgRangeLabel", calc.range[0]);
+    text("tgRange", formatRange(state.range));
+
+    const selectedExtras = [...state.extras]
+      .map(index => calc.extras[index][0]);
+
+    show("tgExtrasRow", selectedExtras.length > 0);
+
+    text(
+      "tgExtras",
+      selectedExtras.length ? selectedExtras.join(", ") : "Нет"
+    );
+
+    text("tgTotal", money(lead.total));
+
+    const now = new Date();
+
+    text(
+      "tgTime",
+      now.toLocaleTimeString("ru-RU", {
+        hour: "2-digit",
+        minute: "2-digit"
+      }) + " · сейчас"
+    );
+
+    $("tgTime").dateTime = now.toISOString();
+
+    modal.hidden = false;
+    document.body.classList.add("modal-open");
+
+    requestAnimationFrame(() => {
+      $("demoModalBox").scrollTop = 0;
+      $("closeModal").focus({ preventScroll: true });
+    });
+  }
+
+  function closeDemoModal() {
+    show("demoModal", false);
+    document.body.classList.remove("modal-open");
+
+    if (previousFocus instanceof HTMLElement) {
+      previousFocus.focus({ preventScroll: true });
+    }
+
+    previousFocus = null;
+  }
+
+  function modalKeyboard(event) {
+    if ($("demoModal").hidden) return;
+
+    if (event.key === "Escape") {
+      closeDemoModal();
+      return;
+    }
+
+    if (event.key !== "Tab") return;
+
+    const focusable = Array.from(
+      $("demoModalBox").querySelectorAll(
+        'button:not([disabled]),a[href],input:not([disabled]),[tabindex="0"]'
+      )
+    );
+
+    if (!focusable.length) return;
+
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  }
+
+  /* ==========================================================
+     ОТПРАВКА НА BACKEND
+  ========================================================== */
+
+  function setSending(value) {
+    sending = value;
+
+    $("submitLead").disabled = value;
+    $("leadForm").setAttribute("aria-busy", String(value));
+
+    text(
+      "submitText",
+      value ? "Отправляем заявку…" : "Отправить заявку"
+    );
+
+    show("submitIcon", !value);
+
+    $$(
+      "#calculator .option, #calculator input, #prevStep, #goToForm, #nextStep, #nicheSwitcher button"
+    ).forEach(element => {
+      element.disabled = value;
+    });
+  }
+
+  function formMessage(message, error = false) {
+    const status = $("formStatus");
+
+    status.textContent = message;
+    status.hidden = !message;
+    status.classList.toggle("error", error);
+  }
+
+  async function submitLead(event) {
+    event.preventDefault();
+
+    if (sending) return;
+
+    if (state.step !== 2) {
+      setStep(2);
+      return;
+    }
+
+    if (!validateLead()) return;
+
+    calculate();
+
+    const lead = getLead();
+
+    formMessage("");
+
+    if (!bid) {
+      openDemoModal(lead);
+      return;
+    }
+
+    setSending(true);
+
+    const controller = new AbortController();
+
+    const timeout = window.setTimeout(() => {
+      controller.abort();
+    }, 45000);
+
+    try {
+      const response = await fetch(API_URL, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Accept": "application/json"
+        },
+        body: JSON.stringify(lead),
+        signal: controller.signal,
+        credentials: "omit",
+        referrerPolicy: "no-referrer"
+      });
+
+      const rawResponse = await response.text();
+
+      let result = null;
+
+      if (rawResponse) {
+        try {
+          result = JSON.parse(rawResponse);
+        } catch {
+          result = null;
+        }
+      }
+
+      if (
+        !response.ok ||
+        result?.success === false ||
+        result?.ok === false ||
+        result?.error
+      ) {
+        throw new Error("LEAD_REJECTED");
+      }
+
+      text("successName", lead.client_name);
+
+      show("leadForm", false);
+      show("leadFormDescription", false);
+      show("leadSuccess", true);
+
+      toast("Заявка успешно отправлена!");
+
+    } catch (error) {
+      const message = error.name === "AbortError"
+        ? "Сервер не успел ответить. Статус отправки неизвестен. Свяжитесь с нами или повторите попытку позднее."
+        : "Не удалось подтвердить отправку заявки. Проверьте соединение и попробуйте ещё раз.";
+
+      formMessage(message, true);
+
+    } finally {
+      clearTimeout(timeout);
+      setSending(false);
+    }
+  }
+
+  /* ==========================================================
+     РАБОТА С ТЕЛЕФОНОМ
+  ========================================================== */
+
+  function phoneInputHandler(event) {
+    const input = event.target;
+
+    input.setCustomValidity("");
+
+    const raw = input.value;
+    let digits = raw.replace(/\D/g, "");
+
+    if (!digits) {
+      input.value = "";
+      return;
+    }
+
+    if (event.inputType?.startsWith("delete")) {
+      return;
+    }
+
+    if (digits[0] === "8") {
+      digits = "7" + digits.slice(1);
+    }
+
+    if (digits[0] === "9" && !raw.trim().startsWith("+")) {
+      digits = "7" + digits;
+    }
+
+    if (digits[0] !== "7") {
+      input.value = "+" + digits.slice(0, 15);
+      return;
+    }
+
+    digits = digits.slice(0, 11);
+
+    let value = "+7";
+
+    if (digits.length > 1) {
+      value += " (" + digits.slice(1, 4);
+    }
+
+    if (digits.length >= 4) {
+      value += ") ";
+    }
+
+    if (digits.length > 4) {
+      value += digits.slice(4, 7);
+    }
+
+    if (digits.length > 7) {
+      value += "-" + digits.slice(7, 9);
+    }
+
+    if (digits.length > 9) {
+      value += "-" + digits.slice(9, 11);
+    }
+
+    input.value = value;
+  }
+
+  /* ==========================================================
+     МИКРОАНИМАЦИИ И СВЕТОВЫЕ ЭФФЕКТЫ
+  ========================================================== */
+
+  function initEffects() {
+    if (prefersReducedMotion) return;
+
+    const pointerFine = window.matchMedia(
+      "(hover: hover) and (pointer: fine)"
+    ).matches;
+
+    if (pointerFine) {
+      $$(".card,.guarantee,.review,.calc-panel,.summary").forEach(card => {
+        card.addEventListener("pointermove", event => {
+          const bounds = card.getBoundingClientRect();
+
+          card.style.setProperty(
+            "--mx",
+            `${event.clientX - bounds.left}px`
+          );
+
+          card.style.setProperty(
+            "--my",
+            `${event.clientY - bounds.top}px`
+          );
+        });
+
+        card.addEventListener("pointerleave", () => {
+          card.style.setProperty("--mx", "10%");
+          card.style.setProperty("--my", "0%");
+        });
+      });
+    }
+
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+
+          entry.target.animate(
+            [
+              { opacity: 0, transform: "translateY(20px)" },
+              { opacity: 1, transform: "translateY(0)" }
+            ],
+            {
+              duration: 650,
+              easing: "cubic-bezier(.2,.8,.2,1)"
+            }
+          );
+
+          observer.unobserve(entry.target);
+        });
+      }, {
+        threshold: .08,
+        rootMargin: "0px 0px -30px 0px"
+      });
+
+      $$(".guarantee,.work-card,.review,.calc-panel,.summary")
+        .forEach(element => observer.observe(element));
+    }
+  }
+
+  /* ==========================================================
+     СОБЫТИЯ
+  ========================================================== */
+
+  function bindEvents() {
+    $("nicheSwitcher").addEventListener("click", event => {
+      const button = event.target.closest("[data-niche]");
+
+      if (!button || sending) return;
+
+      const key = button.dataset.niche;
+
+      if (key !== currentKey) {
+        selectNiche(key, true);
+      }
+    });
+
+    $("nextStep").addEventListener("click", () => {
+      setStep(2, true);
+
+      setTimeout(() => {
+        $("step2Title").focus({ preventScroll: true });
+      }, 100);
+    });
+
+    $("prevStep").addEventListener("click", () => {
+      setStep(1, true);
+
+      setTimeout(() => {
+        $("step1Title").focus({ preventScroll: true });
+      }, 100);
+    });
+
+    $("goToForm").addEventListener("click", () => {
+      if (!$("leadSuccess").hidden) {
+        scrollToElement($("leadSuccess"));
+        return;
+      }
+
+      scrollToElement($("leadFormWrap"));
+
+      setTimeout(() => {
+        $("clientName").focus({ preventScroll: true });
+      }, prefersReducedMotion ? 0 : 420);
+    });
+
+    $("calcRange").addEventListener("input", () => {
+      updateRange();
+      calculate();
+    });
+
+    $("clientPhone").addEventListener("input", phoneInputHandler);
+
+    $("clientPhone").addEventListener("blur", event => {
+      const digits = event.target.value.replace(/\D/g, "");
+
+      if (digits.length >= 10) {
+        event.target.value = formatPhone(digits);
+      }
+    });
+
+    $("clientName").addEventListener("input", event => {
+      event.target.setCustomValidity("");
+    });
+
+    $("leadForm").addEventListener("submit", submitLead);
+
+    $("newCalculation").addEventListener("click", () => {
+      resetState();
+      renderCalculator();
+      scrollToElement($("calculator"));
+    });
+
+    $("closeModal").addEventListener("click", closeDemoModal);
+    $("modalDone").addEventListener("click", closeDemoModal);
+
+    $("demoModal").addEventListener("click", event => {
+      if (event.target === $("demoModal")) {
+        closeDemoModal();
+      }
+    });
+
+    document.addEventListener("keydown", modalKeyboard);
+
+    $$("[data-work-cta]").forEach(link => {
+      link.addEventListener("click", event => {
+        event.preventDefault();
+
+        if (sending) return;
+
+        const index = Number(link.dataset.workCta);
+
+        state.service = Math.min(
+          index,
+          niche.calc.services.length - 1
+        );
+
+        if (!$("leadSuccess").hidden) {
+          resetState();
+          state.service = Math.min(
+            index,
+            niche.calc.services.length - 1
+          );
+
+          renderCalculator();
+        }
+
+        refreshOptionButtons();
+        calculate();
+        setStep(1);
+
+        scrollToElement($("calculator"));
+      });
+    });
+
+    $$('a[href^="#"]:not([data-work-cta])').forEach(link => {
+      link.addEventListener("click", event => {
+        const href = link.getAttribute("href");
+
+        if (!href || href === "#") return;
+
+        const target = document.getElementById(href.slice(1));
+
+        if (!target) return;
+
+        event.preventDefault();
+        scrollToElement(target);
+      });
+    });
+  }
+
+  /* ==========================================================
+     ИНИЦИАЛИЗАЦИЯ
+  ========================================================== */
+
+  function init() {
+    if (!$("heroArt") || !$("calculator")) return;
+
+    show("demoPanel", !query.has("n"));
+
+    selectNiche(initialNiche);
+
+    bindEvents();
+    initEffects();
+
+    if (location.hash) {
+      const target = document.getElementById(
+        safeDecode(location.hash.slice(1))
+      );
+
+      if (target) {
+        requestAnimationFrame(() => scrollToElement(target));
+      }
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init, { once: true });
+  } else {
+    init();
+  }
+})();
+</script>
+</body>
+</html>
+```
