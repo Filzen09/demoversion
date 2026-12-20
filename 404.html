@@ -2203,6 +2203,7 @@ style="position:fixed;left:50%;bottom:max(24px,env(safe-area-inset-bottom));tran
 <script>
 
 
+
 (() => {
 'use strict';
 
@@ -2210,7 +2211,8 @@ style="position:fixed;left:50%;bottom:max(24px,env(safe-area-inset-bottom));tran
 01. УТИЛИТЫ
 ========================================================= */
 
-const   = selector => [...document.querySelectorAll(selector)];
+const $ = id => document.getElementById(id);
+const $$ = selector => [...document.querySelectorAll(selector)];
 
 const text = (id, value) => {
 const el = $`(id);
@@ -2237,8 +2239,7 @@ return value;
 }
 };
 
-const icon = name =>
-<svg width="24" height="24" aria-hidden="true"&gt;&lt;use href="#i-${name}"/></svg>`;
+const icon = name => '<svg width="24" height="24" aria-hidden="true"><use href="#i-' + name + '"/></svg>';
 
 const repeat = (count, callback) =>
 Array.from({ length: count }, (_, i) => callback(i)).join('');
@@ -2257,7 +2258,7 @@ let submitting = false;
 ========================================================= */
 
 function artwork(type, accent, variant = 0) {
-const uid = art${++svgCounter}; const id = name =&gt; ``${uid}-${name}; const paint = name =&gt;url(#${id(name)});
+  const uid = `art${++svgCounter}`; const id = name => `${uid}-${name}`; const paint = name => `url(#${id(name)})`;
 
 const A = paint('accent');
 const M = paint('metal');
@@ -2266,42 +2267,40 @@ const G = paint('glass');
 const W = paint('warm');
 const B = paint('beam');
 
-const line = (d, color = accent, width = 2, opacity = 1) =>
-<path d="${d}" fill="none" stroke="${color}" stroke-width="${width}"
-stroke-linecap="round" stroke-linejoin="round" opacity="${opacity}"/>;
+const line = (d, color = accent, width = 2, opacity = 1) => `<path d="${d}" fill="none" stroke="${color}" stroke-width="${width}"
+stroke-linecap="round" stroke-linejoin="round" opacity="${opacity}"/>`;
 
 const circle = (x, y, r, fill, stroke = 'none', sw = 1) =>
-<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>;
+  `<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>`;
 
-const rect = (x, y, w, h, r, fill, stroke = 'none', sw = 1) =>
-<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}"
-fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>;
+const rect = (x, y, w, h, r, fill, stroke = 'none', sw = 1) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}"
+fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>`;
 
 const glow = content =>
-<g filter="${paint('glow')}">${content}&lt;/g&gt;${content}`;
+<g filter="${paint('glow')}">${content}</g>${content}`;
 
-const star = (x, y, size = 12) => &lt;g transform="translate(${x}  {size / 12})">
+const star = (x, y, size = 12) => <g transform="translate(${x}  {size / 12})">
 <path d="M0-12Q1-1 12 0Q1 1 0 12Q-1 1-12 0Q-1-1 0-12Z"
 fill="#fff"/>
-${circle(0, 0, 3, accent)} &lt;/g>;
+${circle(0, 0, 3, accent)} </g>`;
 
-const wheel = (x, y, r = 37) => &lt;g transform="translate(${x}  {circle(0, 0, r, '#080b11', '#424c5a', 3)}
+const wheel = (x, y, r = 37) => `<g transform="translate(${x}  {circle(0, 0, r, '#080b11', '#424c5a', 3)}
 latex
 {circle(0, 0, r - 7, D, '#a1aab9', 2)} 
 
 {circle(0, 0, r - 12, '#111824', '#667080', 1)}
 latex
-{repeat(10, i =&gt; ` &lt;g transform="rotate(
+{repeat(10, i => ` <g transform="rotate(
 
 {i * 36})">
 <path d="M-3-5L-5- {r - 8}L4-5Z"
 fill="latex
-{M}"/&gt; &lt;/g>`)} 
+{M}"/> </g>`)} 
 
 {circle(0, 0, 10, D, accent, 2)}
-${circle(0, 0, 4, M)} &lt;/g>;
+${circle(0, 0, 4, M)} </g>`;
 
-const bubble = (x, y, r) => &lt;g&gt;${circle(x, y, r, G, '#ffffff65', 1.2)}
+const bubble = (x, y, r) => `<g>${circle(x, y, r, G, '#ffffff65', 1.2)}
 latex
 {line(`M
 
@@ -2311,13 +2310,13 @@ latex
 {circle(x + r * .4, y + r * .45, r * .09, '#ffffff80')}
 </g>`;
 
-const leaf = (x, y, angle, scale = 1) => &lt;g transform="translate(${x} ${y}) rotate(${angle}) scale(${scale})"&gt; &lt;path d="M0 0Q-34-20-8-58Q22-34 0 0Z" fill="${A}" stroke="#ffffff35"/>
+const leaf = (x, y, angle, scale = 1) => `<g transform="translate(${x} ${y}) rotate(${angle}) scale(${scale})"> <path d="M0 0Q-34-20-8-58Q22-34 0 0Z" fill="${A}" stroke="#ffffff35"/>
 ${line('M0 0Q-7-27-8-49', '#ffffff90', 1.3)} ${line('M-5-24L-17-35M-5-31L3-42', '#ffffff50', 1)}
 </g>`;
 
 const scenes = {
 
-detailing: () => &lt;g transform="translate(0${variant === 2 ? -7 : 0})">
+detailing: () => `<g transform="translate(0${variant === 2 ? -7 : 0})">
 <ellipse cx="300" cy="348" rx="220" ry="28" fill="#000" opacity=".56"/>
 <ellipse cx="300" cy="346" rx="199" ry="16" fill=" {glow(line('M104 334H491', accent, 3, .7))}
 
@@ -2344,12 +2343,12 @@ $`{line('M275 217L267 286M378 218L391 249', '#8996ab', 1, .6)}
 
 ${rect(296, 231, 26, 5, 2.5, M)} ${rect(399, 230, 21, 5, 2.5, M)}
 
-<path d="M460 220L513 234L527 250L473 244Z" fill="${A}"/&gt; ${glow(line('M471 231L517 243', '#d9f3ff', 3))}
+<path d="M460 220L513 234L527 250L473 244Z" fill="${A}"/> ${glow(line('M471 231L517 243', '#d9f3ff', 3))}
 `${glow(line('M78 250L116 240', '#f87171', 3))}
 
 <path d="M486 266H534L529 289H485Z" fill="#080b13"/>
 latex
-{repeat(5, i =&gt; line(`M
+{repeat(5, i => line(`M
 
 {491 + i * 8} 269L${488 + i * 8} 286, '#606c7e', 2))}
 
@@ -2371,7 +2370,7 @@ latex
 ${glow(line('M218 137Q306 87 400 139', accent, 2))} : ''}
 
 ${variant === 3 ?
-${repeat(5, i =&gt; bubble(170 + i * 55, 115 + (i % 2) * 20, 10 + i * 2))} : ''}
+${repeat(5, i => bubble(170 + i * 55, 115 + (i % 2) * 20, 10 + i * 2))} : ''}
 
 ${star(451, 198, 15)} ${star(246, 153, 9)}
 </g>`,
@@ -2379,7 +2378,7 @@ ${star(451, 198, 15)} ${star(246, 153, 9)}
 sauna: () => `
 <ellipse cx="299" cy="361" rx="185" ry="32" fill="#000" opacity=".4"/>
 
-${repeat(5, i =&gt;
+${repeat(5, i =>
 <path d="M {105 + (i % 2) * 20}"
 stroke="#bc8750" stroke-width="78" opacity=".08"/>
 latex
@@ -2392,7 +2391,7 @@ latex
 fill="`${W}" stroke="#d9a46a" stroke-width="2"/>
 
 latex
-{repeat(15, i =&gt; { const x = 152 + i * 21; return line(`M
+{repeat(15, i => { const x = 152 + i * 21; return line(`M
 
 {x} 227L${176 + i * 17.6} 337,
 i % 2 ? '#3e2218' : '#ffcc87', 2, .5);
@@ -2400,13 +2399,13 @@ i % 2 ? '#3e2218' : '#ffcc87', 2, .5);
 
 ${line('M158 268Q300 318 442 268M168 310Q300 360 432 310', '#342921', 12)} ${line('M158 265Q300 315 442 265M168 307Q300 357 432 307', '#b9a18b', 2, .7)}
 
-<ellipse cx="300" cy="219" rx="153" ry="53" fill="${W}" stroke="#ffd395" stroke-width="2"/&gt; &lt;ellipse cx="300" cy="219" rx="137" ry="42" fill="#142d2b" stroke="#57391f" stroke-width="5"/&gt; &lt;ellipse cx="300" cy="222" rx="131" ry="36" fill="${G}"/>
+<ellipse cx="300" cy="219" rx="153" ry="53" fill="${W}" stroke="#ffd395" stroke-width="2"/> <ellipse cx="300" cy="219" rx="137" ry="42" fill="#142d2b" stroke="#57391f" stroke-width="5"/> <ellipse cx="300" cy="222" rx="131" ry="36" fill="${G}"/>
 
-${repeat(5, i =&gt;
+${repeat(5, i =>
 <ellipse cx=" {214 + (i % 2) * 11}"
-rx="${22 + i * 3}" ry="5" fill="none" stroke="#ffffff60" stroke-width="1"/&gt;)}
+rx="${22 + i * 3}" ry="5" fill="none" stroke="#ffffff60" stroke-width="1"/>)}
 
-${repeat(4, i =&gt;
+${repeat(4, i =>
 <g opacity=" {line(M${220 + i * 52} 206
 C${180 + i * 52} 164 ${263 + i * 52} 144 ${221 + i * 52} 103 Q${201 + i * 52} 81 ${231 + i * 52} 58,
 '#fff4de', 3)}
@@ -2422,7 +2421,7 @@ latex
 
 {rect(92, 191, 64, 87, 10, W, '#ffdc9a')}
 latex
-{repeat(4, i =&gt; line(`M
+{repeat(4, i => line(`M
 
 {104 + i * 13} 200V268, '#6a4327', 2))} ${glow(circle(124, 231, 17, accent))}
 ` : ''}
@@ -2430,20 +2429,20 @@ latex
 ${star(175, 184, 10)} ${star(392, 101, 8)}
 ${variant === 3 ? bubble(303, 184, 17) : ''},
 
-auto: () => &lt;g transform="translate(298 222) rotate(${variant * 16 - 12})">
-${repeat(16, i =&gt;
+auto: () => <g transform="translate(298 222) rotate(${variant * 16 - 12})">
+${repeat(16, i =>
 <g transform="rotate( {rect(-19, -153, 38, 47, 6, M, '#ffffff45')}
-${rect(-13, -149, 26, 7, 3, '#ffffff40')} &lt;/g&gt;)}
+${rect(-13, -149, 26, 7, 3, '#ffffff40')} </g>)}
 
 ${circle(0, 0, 127, M, '#d6e0eb', 2)} ${circle(0, 0, 112, D, '#8290a0', 3)}
 ${circle(0, 0, 99, M, '#e6eaf0', 1)} ${circle(0, 0, 89, D, '#080d13', 3)}
 
-${repeat(8, i =&gt;
+${repeat(8, i =>
 <g transform="rotate( {M}" stroke="#ffffff50"/>
-${circle(0, -72, 6, '#10151c', '#c8d4e3', 1.5)} &lt;/g&gt;)}
+${circle(0, -72, 6, '#10151c', '#c8d4e3', 1.5)} </g>)}
 
 ${circle(0, 0, 52, M, '#fff', 1)} ${circle(0, 0, 41, D, accent, 4)}
-${glow(circle(0, 0, 31, 'none', accent, 2))} &lt;path d="M0-23L20-12V12L0 23L-20 12V-12Z" fill="${M}" stroke="#ffffff90" stroke-width="1.5"/>
+${glow(circle(0, 0, 31, 'none', accent, 2))} <path d="M0-23L20-12V12L0 23L-20 12V-12Z" fill="${M}" stroke="#ffffff90" stroke-width="1.5"/>
 `${circle(0, 0, 10, '#263140')}
 </g>
 
@@ -2452,7 +2451,7 @@ ${glow(circle(0, 0, 31, 'none', accent, 2))} &lt;path d="M0-23L20-12V12L0 23L-20
 Q37 266 53 266H62Q78 266 78 250V83
 Q106 64 95 34L73 55L50 49L44 28Z"
 fill="latex
-{M}" stroke="#dae2e9" stroke-width="1.5"/&gt; 
+{M}" stroke="#dae2e9" stroke-width="1.5"/> 
 
 {rect(45, 91, 25, 145, 10, D)}
  {circle(57, 249, 7, '#10151e')}
@@ -2462,7 +2461,7 @@ fill="latex
 $`{line('M406 327L455 352H513', '#ffffff65', 1.5)}
 
 ${variant === 1 ?
- {repeat(12, i => <g transform="rotate(${i * 30} 449 281)">${circle(449, 245, 3, M)}&lt;/g>)}
+ {repeat(12, i => <g transform="rotate(${i * 30} 449 281)">${circle(449, 245, 3, M)}</g>)}
 ` : ''}
 
  {variant === 3 ? star(436, 171, 20) : ''}
@@ -2492,13 +2491,13 @@ L257 133Z" fill="`${D}" stroke="#c1d1df" stroke-width="1.5"/>
  {line('M264 123Q261 152 284 159', '#d6e8ed', 8)}
 $`{line('M190 216Q178 241 181 305', '#fff', 4, .65)}
 
-${rect(192, 226, 99, 70, 16, '#ffffffd9')} &lt;path d="M242 238Q219 263 227 276Q241 292 256 276Q264 263 242 238Z" fill="${A}"/>
+${rect(192, 226, 99, 70, 16, '#ffffffd9')} <path d="M242 238Q219 263 227 276Q241 292 256 276Q264 263 242 238Z" fill="${A}"/>
 `${line('M236 273L242 279L251 266', '#fff', 2.5)}
 </g>
 
 <g transform="translate(0  {A}" stroke="#b7ffed" stroke-width="1.5"/>
 latex
-{repeat(7, i =&gt; line(`M
+{repeat(7, i => line(`M
 
 {326 + i * 18} 319Llatex
 {393 + i * 9} 294`, '#ffffff55', 2))} 
@@ -2511,7 +2510,7 @@ latex
  {bubble(119, 274, 12)}
 
 latex
-{repeat(6, i =&gt; circle(352 + i * 12, 103 - i * 5, 2.6 - i * .25, '#d5fff6'))} 
+{repeat(6, i => circle(352 + i * 12, 103 - i * 5, 2.6 - i * .25, '#d5fff6'))} 
 
 {star(392, 144, 19)}
  {star(137, 212, 13)}
@@ -2522,19 +2521,19 @@ ${variant === 3 ? star(267, 192, 20) : ''},
 barber: () => `
 <ellipse cx="300" cy="350" rx="175" ry="24" fill="#000" opacity=".4"/>
 
-<g transform="translate(289 215) rotate(${variant * 7 - 10})"&gt; &lt;g transform="rotate(-32)"&gt; &lt;path d="M-8 8L-13-110Q-8-143 1-166 Q9-126 10-93L8 9Z" fill="${M}" stroke="#fff" stroke-width="1"/>
+<g transform="translate(289 215) rotate(${variant * 7 - 10})"> <g transform="rotate(-32)"> <path d="M-8 8L-13-110Q-8-143 1-166 Q9-126 10-93L8 9Z" fill="${M}" stroke="#fff" stroke-width="1"/>
 ${line('M0-148V-6', '#fff', 1, .8)} ${line('M0 7Q-7 45 2 72', M, 12)}
 <ellipse cx="2" cy="97" rx="28" ry="38"
-fill="none" stroke="${M}" stroke-width="12"/&gt; &lt;ellipse cx="2" cy="97" rx="20" ry="30" fill="none" stroke="${accent}" stroke-width="2"/>
+fill="none" stroke="${M}" stroke-width="12"/> <ellipse cx="2" cy="97" rx="20" ry="30" fill="none" stroke="${accent}" stroke-width="2"/>
 </g>
 
 <g transform="rotate(32)">
 <path d="M-8 8L-13-110Q-8-143 1-166
 Q9-126 10-93L8 9Z"
-fill="${M}" stroke="#fff" stroke-width="1"/&gt; ${line('M0-148V-6', '#fff', 1, .8)}
-${line('M0 7Q7 45-2 72', M, 12)} &lt;ellipse cx="-2" cy="97" rx="28" ry="38" fill="none" stroke="${M}" stroke-width="12"/>
+fill="${M}" stroke="#fff" stroke-width="1"/> ${line('M0-148V-6', '#fff', 1, .8)}
+${line('M0 7Q7 45-2 72', M, 12)} <ellipse cx="-2" cy="97" rx="28" ry="38" fill="none" stroke="${M}" stroke-width="12"/>
 <ellipse cx="-2" cy="97" rx="20" ry="30"
-fill="none" stroke="${accent}" stroke-width="2"/&gt; ${line('M23 119Q38 132 48 115', M, 7)}
+fill="none" stroke="${accent}" stroke-width="2"/> ${line('M23 119Q38 132 48 115', M, 7)}
 </g>
 
 ${circle(0, 0, 16, A, '#fce59f', 2)} ${circle(0, 0, 8, D)}
@@ -2551,7 +2550,7 @@ $`{line('M16 12V176', '#ffd984', 1.5, .7)}
 
 <g transform="translate(114 111) rotate(-12)">
 ${rect(0, 0, 48, 169, 16, D, '#a4acbb')} ${rect(6, 26, 36, 99, 10, '#101217', '#ffffff20')}
-${repeat(10, i =&gt; line(M10 latex
+${repeat(10, i => line(M10 latex
 {34 + i * 8}H38`, '#ffffff20', 2))} 
 
 {rect(-5, -11, 58, 24, 4, M)}
@@ -2601,12 +2600,12 @@ Q300 307 290 292Z" fill="`${A}"/>
 
 <path d="M236 304Q300 334 364 304L369 321Q300 352 231 321Z"
 fill="latex
-{A}" stroke="#ffd9f1" stroke-width="1.5"/&gt; 
+{A}" stroke="#ffd9f1" stroke-width="1.5"/> 
 
 {circle(300, 333, 15, W, '#ffe3a3', 2)}
 $`{star(300, 333, 8)}
 
-${repeat(5, i =&gt; bubble(220 + i * 39, 128 - (i % 2) * 22, 18 + (i % 3) * 5))} ${bubble(145, 111, 24)}
+${repeat(5, i => bubble(220 + i * 39, 128 - (i % 2) * 22, 18 + (i % 3) * 5))} ${bubble(145, 111, 24)}
 ${bubble(468, 100, 17)} ${bubble(474, 268, 27)}
 
 ${star(177, 271, 13)} ${star(430, 165, 11)}
@@ -2626,18 +2625,18 @@ return rect(73 + i * 12.4, 225 - h / 2, 5, h, 2.5, accent);
 
 <ellipse cx="300" cy="356" rx="128" ry="18" fill="#000" opacity=".4"/>
 
-<g transform="rotate(${variant === 2 ? 8 : -8} 300 195)"&gt; ${rect(222, 63, 156, 232, 75, M, '#e2d6f5', 2)}
+<g transform="rotate(${variant === 2 ? 8 : -8} 300 195)"> ${rect(222, 63, 156, 232, 75, M, '#e2d6f5', 2)}
 `${rect(229, 69, 142, 155, 69, D, '#8e7fa2', 2)}
 
 latex
-{repeat(15, i =&gt; { const inset = Math.max(0, 32 - Math.min(i, 14 - i) * 6); return line(`M
+{repeat(15, i => { const inset = Math.max(0, 32 - Math.min(i, 14 - i) * 6); return line(`M
 
 {243 + inset}  {357 - inset}`,
 '#ab99c7', 2.1, .8);
 })}
 
 latex
-{repeat(11, i =&gt; line(`M
+{repeat(11, i => line(`M
 
 {255 + i * 9} 87V205`, '#e9d8ff', 1, .25))}
 
@@ -2653,7 +2652,7 @@ $`{circle(300, 281, 3, accent)}
 ${line('M194 172V233Q194 314 300 314Q406 314 406 233V172', M, 13)} ${line('M194 172V233Q194 314 300 314Q406 314 406 233V172', '#ffffff70', 2)}
 ${circle(195, 186, 14, D, accent, 2)} ${circle(405, 186, 14, D, accent, 2)}
 
-${rect(291, 310, 18, 42, 6, M)} &lt;ellipse cx="300" cy="352" rx="86" ry="13" fill="${M}"/>
+${rect(291, 310, 18, 42, 6, M)} <ellipse cx="300" cy="352" rx="86" ry="13" fill="${M}"/>
 <ellipse cx="300" cy="351" rx="73" ry="7" fill="`${D}"/>
 
  {line('M145 164Q117 211 145 258M455 164Q483 211 455 258', '#fff', 2, .4)}
@@ -2661,10 +2660,10 @@ ${rect(291, 310, 18, 42, 6, M)} &lt;ellipse cx="300" cy="352" rx="86" ry="13" fi
  {variant === 1 ? star(203, 138, 18) : ''}
 ${variant === 3 ? glow(circle(300, 201, 158, 'none', accent, 1)) : ''},
 
-loft: () => &lt;path d="M80 103L300 52L520 103V294L300 370L80 294Z" fill="#34201d" stroke="#9a6754" stroke-width="1.5"/&gt; &lt;path d="M80 103L300 52V280L80 294Z" fill="#583326"/&gt; &lt;path d="M300 52L520 103V294L300 280Z" fill="#3d2923"/&gt; &lt;path d="M80 294L300 240L520 294L300 370Z" fill="${W}"/>
+loft: () => <path d="M80 103L300 52L520 103V294L300 370L80 294Z" fill="#34201d" stroke="#9a6754" stroke-width="1.5"/> <path d="M80 103L300 52V280L80 294Z" fill="#583326"/> <path d="M300 52L520 103V294L300 280Z" fill="#3d2923"/> <path d="M80 294L300 240L520 294L300 370Z" fill="${W}"/>
 
 latex
-{repeat(10, i =&gt; line(`M84 
+{repeat(10, i => line(`M84 
 
 {117 + i * 17}L299 latex
 {67 + i * 17}`, '#f1b393', 1, .2))} 
@@ -2675,18 +2674,18 @@ latex
 fill="#111d31" stroke="#bc927b" stroke-width="5"/>
 
 latex
-{repeat(4, i =&gt; line(`M
+{repeat(4, i => line(`M
 
 {147 + i * 28}  {250 - i * 4}, '#987c6e', 3))} ${line('M120 192L256 167', '#987c6e', 3)}
 
 `${repeat(14, i => circle(126 + (i * 31) % 124, 143 + (i * 47) % 83, 1.3, '#ffdb9c'))}
 
 latex
-{repeat(3, i =&gt; ` 
+{repeat(3, i => ` 
 
-{line(M${322 + i * 65} ${63 + i * 15}V${115 + i * 18}, '#201514', 3)} &lt;path d="M${301 + i * 65}  {322 + i * 65}  {343 + i * 65}  {W}" stroke="#f6bc82"/>
+{line(M${322 + i * 65} ${63 + i * 15}V${115 + i * 18}, '#201514', 3)} <path d="M${301 + i * 65}  {322 + i * 65}  {343 + i * 65}  {W}" stroke="#f6bc82"/>
 latex
-{glow(circle(322 + i * 65, 138 + i * 18, 8, '#ffe3a2'))} &lt;path d="M
+{glow(circle(322 + i * 65, 138 + i * 18, 8, '#ffe3a2'))} <path d="M
 
 {309 + i * 65}  {353 + i * 65} 265H {B}" opacity=".24"/>
 `)}
@@ -2716,7 +2715,7 @@ repair: () => `
 <g transform="translate(300 207) rotate( {rect(-80, -142, 160, 284, 28, D, '#8999aa', 2)}
 $`{rect(-69, -129, 138, 258, 20, '#172631', '#3f6572')}
 
-${repeat(5, i =&gt;
+${repeat(5, i =>
 latex
 {rect(-56, -113 + i * 44, 111, 35, 5, '#233b45', '#4f7780')} 
 
@@ -2738,7 +2737,7 @@ ${rect(-85, -153, 170, 306, 30, M, '#e8f5ff', 1.5)} ${rect(-80, -149, 160, 298, 
 fill=" {rect(-30, -133, 60, 13, 7, '#070b11')}
 $`{circle(19, -126, 3, '#27475a')}
 
-${repeat(3, i =&gt; line(M-55  {35 - i * 13}, '#d4f9ff', 3, .55))} ${rect(-28, 129, 56, 4, 2, '#fff')}
+${repeat(3, i => line(M-55  {35 - i * 13}, '#d4f9ff', 3, .55))} ${rect(-28, 129, 56, 4, 2, '#fff')}
 
 ${glow(circle(0, -21, 42, 'none', accent, 3))} ${line('M-17-22L-5-9L20-36', '#fff', 5)}
 
@@ -2752,10 +2751,10 @@ latex
 </g>
 
 latex
-{repeat(4, i =&gt; ` &lt;g transform="translate(
+{repeat(4, i => ` <g transform="translate(
 
 {107 + (i % 2) * 364}  {circle(0, 0, 9, M)}
-${line('M-4 0H4M0-4V4', '#2b3441', 1.5)} &lt;/g&gt;)}
+${line('M-4 0H4M0-4V4', '#2b3441', 1.5)} </g>)}
 
 ${glow(line('M408 100L463 72H510', accent, 2))} ${circle(510, 72, 4, accent)}
 ${variant === 2 ? star(422, 248, 18) : ''} ${variant === 3 ? glow(circle(300, 205, 165, 'none', accent, 1)) : ''}
@@ -2769,18 +2768,18 @@ fill="#142136" stroke="#4f769b" stroke-width="1.5"/>
 <path d="M535 105L300 165V378L535 315Z" fill="#1b2e43"/>
 <path d="M65 315L300 253L535 315L300 378Z" fill="#24364a"/>
 
-${repeat(7, i =&gt; line(M {310 - i * 8}L {373 - i * 8}`, '#ffffff12', 1))}
+${repeat(7, i => line(M {310 - i * 8}L {373 - i * 8}`, '#ffffff12', 1))}
 
 <path d="M65 105L300 45L535 105L300 165Z"
 fill="latex
-{M}" stroke="#e4f5ff" stroke-width="2"/&gt; &lt;path d="M86 105L300 52L514 105L300 158Z" fill="#354961" stroke="#142434" stroke-width="6"/&gt; &lt;path d="M97 105L300 58L503 105L300 152Z" fill="
+{M}" stroke="#e4f5ff" stroke-width="2"/> <path d="M86 105L300 52L514 105L300 158Z" fill="#354961" stroke="#142434" stroke-width="6"/> <path d="M97 105L300 58L503 105L300 152Z" fill="
 
 {G}" stroke="#d8f5ff" stroke-width="2"/>
 
  {glow(line('M174 87L390 133M224 75L440 121', '#e4faff', 4))}
 
 latex
-{repeat(5, i =&gt; ` &lt;ellipse cx="
+{repeat(5, i => ` <ellipse cx="
 
 {140 + i * 53}" cy="latex
 {111 + i * 12}" rx="9" ry="4" fill="#fff" stroke="
@@ -2789,7 +2788,7 @@ latex
 <path d="M {115 + i * 12}
 L {173 + i * 53}
 L {115 + i * 12}Z"
-fill="${B}" opacity=".14"/&gt;)}
+fill="${B}" opacity=".14"/>)}
 
 <path d="M99 145L223 177V277L99 249Z"
 fill="#122c43" stroke="#7995ad" stroke-width="4"/>
@@ -2814,9 +2813,9 @@ const body = scenestype;
 const angles = [0, -4, 3, -2];
 const scales = [1, 1.13, 1.08, 1.15];
 
-return &lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 440" preserveAspectRatio="xMidYMid meet" width="100%" height="100%" aria-hidden="true" focusable="false"&gt; &lt;defs&gt; &lt;linearGradient id="${id('accent')}" x1="0" y1="0" x2=".8" y2="1">
+return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 440" preserveAspectRatio="xMidYMid meet" width="100%" height="100%" aria-hidden="true" focusable="false"> <defs> <linearGradient id="${id('accent')}" x1="0" y1="0" x2=".8" y2="1">
 <stop stop-color="#fff" stop-opacity=".95"/>
-<stop offset=".21" stop-color="${accent}"/&gt; &lt;stop offset=".72" stop-color="${accent}" stop-opacity=".86"/>
+<stop offset=".21" stop-color="${accent}"/> <stop offset=".72" stop-color="${accent}" stop-opacity=".86"/>
 <stop offset="1" stop-color="#101624"/>
 </linearGradient>
 
@@ -2836,7 +2835,7 @@ return &lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 440" preserve
 <stop offset="1" stop-color="#070b12"/>
 </linearGradient>
 
-<linearGradient id="${id('glass')}" x1="0" y1="0" x2="1" y2="1"&gt; &lt;stop stop-color="#fff" stop-opacity=".38"/&gt; &lt;stop offset=".34" stop-color="${accent}" stop-opacity=".3"/>
+<linearGradient id="${id('glass')}" x1="0" y1="0" x2="1" y2="1"> <stop stop-color="#fff" stop-opacity=".38"/> <stop offset=".34" stop-color="${accent}" stop-opacity=".3"/>
 <stop offset=".76" stop-color="#131d32" stop-opacity=".72"/>
 <stop offset="1" stop-color="`${accent}" stop-opacity=".4"/>
 </linearGradient>
@@ -2848,11 +2847,11 @@ return &lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 440" preserve
 <stop offset="1" stop-color="#4d2b1a"/>
 </linearGradient>
 
-<linearGradient id="${id('beam')}" x1="0" y1="0" x2="0" y2="1"&gt; &lt;stop stop-color="#fff"/&gt; &lt;stop offset="1" stop-color="${accent}" stop-opacity="0"/>
+<linearGradient id="${id('beam')}" x1="0" y1="0" x2="0" y2="1"> <stop stop-color="#fff"/> <stop offset="1" stop-color="${accent}" stop-opacity="0"/>
 </linearGradient>
 
-<radialGradient id="${id('halo')}"&gt; &lt;stop stop-color="${accent}" stop-opacity=".32"/>
-<stop offset=".6" stop-color="${accent}" stop-opacity=".1"/&gt; &lt;stop offset="1" stop-color="${accent}" stop-opacity="0"/>
+<radialGradient id="${id('halo')}"> <stop stop-color="${accent}" stop-opacity=".32"/>
+<stop offset=".6" stop-color="${accent}" stop-opacity=".1"/> <stop offset="1" stop-color="${accent}" stop-opacity="0"/>
 </radialGradient>
 
 <filter id="`${id('glow')}" x="-100%" y="-100%" width="300%" height="300%">
@@ -2864,7 +2863,7 @@ return &lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 440" preserve
 </pattern>
 </defs>
 
-<ellipse cx="300" cy="220" rx="287" ry="216" fill="${paint('halo')}"/&gt; &lt;rect x="30" y="25" width="540" height="390" fill="${paint('dots')}" opacity=".5"/>
+<ellipse cx="300" cy="220" rx="287" ry="216" fill="${paint('halo')}"/> <rect x="30" y="25" width="540" height="390" fill="${paint('dots')}" opacity=".5"/>
 
 <g opacity=".24" fill="none" stroke="`${accent}">
 <circle cx="300" cy="215" r="179" stroke-width=".8"/>
@@ -2886,7 +2885,7 @@ i % 3 === 0 ? accent : '#ffffff99'
 </g>
 
 <g transform="translate(300 220) rotate( {scales[variant]}) translate(-300 -220)">
-${body} &lt;/g&gt; &lt;/svg>;
+${body} </g> </svg>`;
 }
 
 /* =========================================================
@@ -3623,7 +3622,7 @@ document.head.append(themeMeta);
 
 themeMeta.content = current.colors['--bg'];
 
-document.title = ``${brand} —  {urlCity}`;
+document.title = `${brand} —  {urlCity}`;
 
 let description = document.querySelector('meta[name="description"]');
 
@@ -3671,7 +3670,7 @@ button.setAttribute('aria-pressed', String(active));
 });
 
 text('demoCounter',
-``${String(nicheKeys.indexOf(currentType) + 1).padStart(2, '0')} / 10`
+`${String(nicheKeys.indexOf(currentType) + 1).padStart(2, '0')} / 10`
 );
 
 text('currentYear', new Date().getFullYear());
@@ -3700,13 +3699,13 @@ art.insertAdjacentHTML('afterbegin', current.heroSVG());
 
 art.setAttribute(
 'aria-label',
-``${current.name}: ${current.art[0]}
+`${current.name}: ${current.art[0]}
 );
 
 setHeading('advantagesTitle', ['Продумано', 'до мелочей.']);
 
 text('advantagesDescription',
-``${brand} — внимание к вашим пожеланиям на каждом этапе.`
+`${brand} — внимание к вашим пожеланиям на каждом этапе.`
 );
 
 setHeading('worksTitle', current.section);
@@ -3895,10 +3894,10 @@ const ending = value === 1
 ? 'зоны'
 : 'зон';
 
-return ``${value} ${ending};
+return `${value} ${ending};
 }
 
-return ``${value} ${range[5]}.trim();
+return `${value} ${range[5]}.trim();
 }
 
 function renderCalculator() {
@@ -4108,7 +4107,7 @@ if (!latex
 });
 
 latex
-('newCalculation').addEventListener('click', () =&gt; { resetCalculator(); scrollToElement(
+('newCalculation').addEventListener('click', () => { resetCalculator(); scrollToElement(
 
 ('calculator'));
 });
@@ -4373,7 +4372,7 @@ previousFocus.focus({ preventScroll: true });
  ('modalDone').addEventListener('click', closeDemoModal);
 
 latex
-('demoModal').addEventListener('click', event =&gt; { if (event.target === 
+('demoModal').addEventListener('click', event => { if (event.target === 
 
 ('demoModal')) {
 closeDemoModal();
@@ -4582,7 +4581,7 @@ const y = event.clientY - bounds.top;
 cancelAnimationFrame(frame);
 
 frame = requestAnimationFrame(() => {
-card.style.setProperty('--mx', ${x}px); card.style.setProperty('--my', ``${y}px);
+card.style.setProperty('--mx', ${x}px); card.style.setProperty('--my', `${y}px);
 });
 });
 
@@ -4606,7 +4605,7 @@ const svg = heroArt.querySelector(':scope > svg');
 
 if (svg) {
 svg.style.transition = 'translate .55s cubic-bezier(.2,.8,.2,1)';
-svg.style.translate = ``${x * 10}px ${y * 10}px`;
+svg.style.translate = `${x * 10}px ${y * 10}px`;
 }
 });
 
@@ -4952,7 +4951,6 @@ width: 100%;
 height: 100%;
 display: block;
 }
-
 </script>
 </body>
 </html>
