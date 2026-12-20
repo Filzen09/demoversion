@@ -2247,7 +2247,7 @@ Array.from({ length: count }, (_, i) => callback(i)).join('');
 const params = new URLSearchParams(location.search);
 const root = document.documentElement;
 
-let svgCounter = 0;
+  const uid = 'art' + (++svgCounter); const id = name => uid + '-' + name; const paint = name => 'url(#' + id(name) + ')';
 let toastTimer;
 let previousFocus = null;
 let previousOverflow = '';
@@ -2267,8 +2267,9 @@ const G = paint('glass');
 const W = paint('warm');
 const B = paint('beam');
 
-const line = (d, color = accent, width = 2, opacity = 1) => `<path d="${d}" fill="none" stroke="${color}" stroke-width="${width}"
+const line = (d, color = accent, width = 2, opacity = 1) => <path d="${d}" fill="none" stroke="${color}" stroke-width="${width}"
 stroke-linecap="round" stroke-linejoin="round" opacity="${opacity}"/>`;
+
 
 const circle = (x, y, r, fill, stroke = 'none', sw = 1) =>
   `<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>`;
@@ -2276,32 +2277,275 @@ const circle = (x, y, r, fill, stroke = 'none', sw = 1) =>
 const rect = (x, y, w, h, r, fill, stroke = 'none', sw = 1) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}"
 fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>`;
 
-const glow = content =>
-<g filter="${paint('glow')}">${content}</g>${content}`;
+const glow = content => `<g filter="${paint('glow')}">${content}</g>${content}`;
 
-const star = (x, y, size = 12) => <g transform="translate(${x}  {size / 12})">
+
+const star = (x, y, size = 12) => `<g transform="translate(${x}  {size / 12})">
 <path d="M0-12Q1-1 12 0Q1 1 0 12Q-1 1-12 0Q-1-1 0-12Z"
 fill="#fff"/>
 ${circle(0, 0, 3, accent)} </g>`;
 
+
+
+
+
+
+
 const wheel = (x, y, r = 37) => `<g transform="translate(${x}  {circle(0, 0, r, '#080b11', '#424c5a', 3)}
-latex
+latex`
+
+
+
+
+
+
+
+
+
 {circle(0, 0, r - 7, D, '#a1aab9', 2)} 
 
 {circle(0, 0, r - 12, '#111824', '#667080', 1)}
 latex
-{repeat(10, i => ` <g transform="rotate(
+{repeat(10, i => `<g transform="rotate(`
 
-{i * 36})">
+// {i * 36})">
 <path d="M-3-5L-5- {r - 8}L4-5Z"
-fill="latex
-{M}"/> </g>`)} 
+// fill="latex
+// {M}"/> </g>)} 
 
-{circle(0, 0, 10, D, accent, 2)}
-${circle(0, 0, 4, M)} </g>`;
+// {circle(0, 0, 10, D, accent, 2)}
+// ${circle(0, 0, 4, M)} </g>;
 
-const bubble = (x, y, r) => `<g>${circle(x, y, r, G, '#ffffff65', 1.2)}
-latex
+const bubble = (x, y, r) => <g>${circle(x, y, r, G, '#ffffff65', 1.2)}
+latex`
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 {line(`M
 
 {x - r * .62}  {x - r * .5}  {x} latex
